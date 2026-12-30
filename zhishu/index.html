@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="智枢 · 用大白话写下目标，动态看懂三路并行、自动查错、打回重修与验收交付全流程，一键生成开工任务书与交稿自查表。">
+  <meta property="og:title" content="智枢 · 从想法到完美成品">
+  <meta property="og:description" content="不用装软件，微信和手机电脑打开就能用：可视化流程推演 + 大白话任务书 + 交稿前四向自查表。">
+  <meta name="format-detection" content="telephone=no">
   <title>智枢 · 从想法到完美成品</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20256%20256%22%20width=%22256%22%20height=%22256%22%3E%0A%20%20%3Ctitle%3E%E6%99%BA%E6%9E%A2%20%C2%B7%20%E4%B8%87%E8%83%BDAI%E9%A1%B9%E7%9B%AE%E6%80%BB%E6%8E%A7%E5%8F%B0%3C/title%3E%0A%20%20%3Crect%20width=%22256%22%20height=%22256%22%20rx=%2256%22%20fill=%22%231D4ED8%22/%3E%0A%20%20%3Cpath%20d=%22M%20128%20124.43%20L%20200%20166%20L%20128%20207.57%20L%2056%20166%20Z%22%20fill=%22%23FFFFFF%22/%3E%0A%20%20%3Cpath%20d=%22M%20128%20104.43%20L%20200%20146%20L%20128%20187.57%20L%2056%20146%20Z%22%20fill=%22%231D4ED8%22/%3E%0A%20%20%3Cpath%20d=%22M%20128%2082.43%20L%20200%20124%20L%20128%20165.57%20L%2056%20124%20Z%22%20fill=%22%23FFFFFF%22/%3E%0A%20%20%3Cpath%20d=%22M%20128%20105.52%20L%20160%20124%20L%20128%20142.48%20L%2096%20124%20Z%22%20fill=%22%231D4ED8%22/%3E%0A%20%20%3Crect%20x=%22174%22%20y=%2244%22%20width=%2234%22%20height=%2234%22%20rx=%2210%22%20fill=%22%23FBBF24%22/%3E%0A%3C/svg%3E">
   <style>
@@ -877,18 +881,907 @@ h2 {
   word-break: break-all;
 }
 
-/* SECTION 2: 7-STEP EDITORIAL ROADMAP */
+/* SECTION 2: INTERACTIVE VISUAL FLOW STUDIO */
 .roadmap-card {
-  padding: 24px;
+  padding: 20px 22px 22px;
   margin-bottom: 18px;
 }
 
-.roadmap-toolbar {
+.flow-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.flow-sim-group,
+.flow-view-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-rework {
+  background: #FFF1F2;
+  color: #BE123C;
+  border-color: #FECDD3;
+  box-shadow: 0 2px 8px -2px rgba(190, 18, 60, 0.14);
+}
+
+.btn-rework:hover:not(:disabled) {
+  background: #FFE4E6;
+  border-color: #FDA4AF;
+  color: #9F1239;
+  transform: translateY(-1px);
+}
+
+.btn-rework.is-playing,
+.btn-primary.is-playing {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+}
+
+.btn-rework.is-playing {
+  background: #E11D48;
+  border-color: #E11D48;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
+}
+
+.flow-zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.flow-zoom-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.flow-zoom-btn:hover {
+  background: var(--surface);
+  color: var(--sapphire-700);
+}
+
+.flow-zoom-readout {
+  min-width: 48px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-narration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  background: #F4F8FF;
+  border: 1px solid #D5E4FB;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.flow-narration.tone-amber {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+}
+
+.flow-narration.tone-rose {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+}
+
+.flow-narration.tone-emerald {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+}
+
+.flow-narration-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.flow-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--sapphire-700);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+}
+
+.flow-narration.tone-amber .flow-pulse-dot {
+  background: #D97706;
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.2);
+}
+
+.flow-narration.tone-rose .flow-pulse-dot {
+  background: #E11D48;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.2);
+}
+
+.flow-narration.tone-emerald .flow-pulse-dot {
+  background: #059669;
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.2);
+}
+
+.flow-narration.is-running .flow-pulse-dot {
+  animation: flowPulseDot 1.15s ease-in-out infinite;
+}
+
+@keyframes flowPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.28); opacity: 0.72; }
+}
+
+.flow-narration-text {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.flow-narration-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sapphire-700);
+  white-space: nowrap;
+}
+
+.flow-narration.tone-amber .flow-narration-badge {
+  color: #B45309;
+  border-color: #FCD34D;
+}
+
+.flow-narration.tone-rose .flow-narration-badge {
+  color: #BE123C;
+  border-color: #FDA4AF;
+}
+
+.flow-narration.tone-emerald .flow-narration-badge {
+  color: #047857;
+  border-color: #6EE7B7;
+}
+
+/* Interactive Dot-Grid Flow Viewport */
+.flow-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-lg);
+  border: 1px solid #D8E3F2;
+  background-color: #F8FAFE;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(37, 99, 235, 0.08) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(rgba(148, 163, 184, 0.36) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 20px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 26px rgba(15, 23, 42, 0.04);
+}
+
+.flow-scale-box {
+  position: relative;
+  width: 1044px;
+  height: 590px;
+  margin: 0 auto;
+}
+
+.flow-world {
+  position: relative;
+  width: 1044px;
+  height: 590px;
+  transform-origin: 0 0;
+  user-select: none;
+}
+
+.flow-parallel-zone {
+  position: absolute;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(239, 246, 255, 0.72) 0%, rgba(240, 249, 255, 0.52) 100%);
+  border: 1.5px dashed #93C5FD;
+  pointer-events: none;
+  z-index: 1;
+  transition: border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.flow-parallel-zone.is-hot {
+  border-color: #2563EB;
+  background: linear-gradient(180deg, rgba(219, 234, 254, 0.72) 0%, rgba(239, 246, 255, 0.56) 100%);
+}
+
+.flow-parallel-zone.is-rework {
+  border-color: #E11D48;
+  background: linear-gradient(180deg, rgba(255, 228, 230, 0.55) 0%, rgba(255, 241, 242, 0.44) 100%);
+}
+
+.flow-parallel-zone-label {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.flow-edges-svg {
+  position: absolute;
+  inset: 0;
+  width: 1044px;
+  height: 590px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Dim inactive future paths while simulating so active path stands out */
+.flow-world.is-simulating .flow-edge-path {
+  opacity: 0.22;
+}
+
+.flow-world.is-simulating [data-edge-label] {
+  opacity: 0.42;
+  transition: opacity 200ms ease;
+}
+
+.flow-world.is-simulating .flow-edge-path.is-done,
+.flow-world.is-simulating .flow-edge-path.is-active,
+.flow-world.is-simulating [data-edge-label].is-lit {
+  opacity: 1 !important;
+}
+
+/* Mobile Native Vertical Flow Switcher & Timeline (WeChat-First Readability) */
+.flow-mobile-switcher {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.flow-mode-btn {
+  flex: 1 1 0;
+  min-height: 38px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.flow-mode-btn.is-active {
+  background: #FFFFFF;
+  color: var(--sapphire-700);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.flow-mobile-vertical {
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  padding: 14px 12px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid #D8E3F2;
+  background: #F8FAFE;
+}
+
+.mflow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #D7E2F0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.mflow-card.is-active {
+  border-color: #1D4ED8;
+  background: #F4F8FF;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+}
+
+.mflow-card.tone-emerald {
+  border-color: #6EE7B7;
+  background: linear-gradient(180deg, #F0FDF9 0%, #FFFFFF 100%);
+}
+
+.mflow-card.tone-amber {
+  border-color: #FCD34D;
+  background: #FFFDF5;
+}
+
+.mflow-card.sim-running {
+  border-color: #2563EB;
+  background: #EFF6FF;
+}
+
+.mflow-card.sim-warn {
+  border-color: #D97706;
+  background: #FFFBEB;
+}
+
+.mflow-card.sim-reject {
+  border-color: #E11D48;
+  background: #FFF1F2;
+}
+
+.mflow-card.sim-done {
+  border-color: #10B981;
+  background: #F4FDF9;
+}
+
+.mflow-card.sim-victory {
+  border-color: #059669;
+  background: #ECFDF5;
+}
+
+.mflow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mflow-code {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sapphire-700);
+}
+
+.mflow-card.tone-amber .mflow-code { color: #B45309; }
+.mflow-card.tone-rose .mflow-code { color: #BE123C; }
+.mflow-card.tone-emerald .mflow-code { color: #047857; }
+
+.mflow-status {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.mflow-card.sim-running .mflow-status { background: #1D4ED8; color: #FFFFFF; }
+.mflow-card.sim-warn .mflow-status { background: #D97706; color: #FFFFFF; }
+.mflow-card.sim-reject .mflow-status { background: #E11D48; color: #FFFFFF; }
+.mflow-card.sim-done .mflow-status,
+.mflow-card.sim-victory .mflow-status { background: #059669; color: #FFFFFF; }
+
+.mflow-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.mflow-desc {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.mflow-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sapphire-700);
+}
+
+.mflow-connector::before,
+.mflow-connector::after {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  background: #CBD5E1;
+}
+
+.mflow-connector.is-emerald { color: #047857; }
+
+.mflow-parallel-box {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(239, 246, 255, 0.72);
+  border: 1.5px dashed #93C5FD;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mflow-parallel-box.is-rework {
+  border-color: #E11D48;
+  background: rgba(255, 241, 242, 0.6);
+}
+
+.mflow-parallel-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1D4ED8;
+  padding: 0 2px;
+}
+
+.mflow-loop-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mflow-loop-banner.is-amber {
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #92400E;
+}
+
+.mflow-loop-banner.is-rose {
+  background: #FFE4E6;
+  border: 1px solid #FB7185;
+  color: #BE123C;
+}
+
+.mflow-loop-banner.is-blue {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+}
+
+.flow-edge-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 200ms ease, stroke-width 200ms ease, opacity 200ms ease;
+}
+
+.flow-edge-path.edge-main {
+  stroke: #94B4E8;
+  stroke-width: 2.3;
+}
+
+.flow-edge-path.edge-autofix {
+  stroke: #F59E0B;
+  stroke-width: 2.3;
+  stroke-dasharray: 6 4;
+}
+
+.flow-edge-path.edge-reject {
+  stroke: #F43F5E;
+  stroke-width: 2.4;
+  stroke-dasharray: 6 4;
+}
+
+.flow-edge-path.edge-pass {
+  stroke: #10B981;
+  stroke-width: 2.8;
+}
+
+.flow-edge-path.edge-escalate {
+  stroke: #D97706;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
+}
+
+.flow-edge-path.edge-reuse {
+  stroke: #60A5FA;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.82;
+}
+
+.flow-edge-path.is-active {
+  opacity: 1 !important;
+  stroke-width: 3.4 !important;
+}
+
+.flow-edge-path.edge-main.is-active {
+  stroke: #1D4ED8;
+}
+
+.flow-edge-path.edge-autofix.is-active {
+  stroke: #D97706;
+}
+
+.flow-edge-path.edge-reject.is-active {
+  stroke: #E11D48;
+}
+
+.flow-edge-path.edge-pass.is-active {
+  stroke: #059669;
+  stroke-width: 3.8 !important;
+}
+
+.flow-edge-path.is-done {
+  stroke: #2563EB;
+  stroke-width: 2.6;
+  opacity: 0.92;
+}
+
+.flow-edge-path.edge-pass.is-done {
+  stroke: #059669;
+  stroke-width: 3.2;
+}
+
+.flow-nodes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.flow-node {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 13px 11px;
+  border-radius: 15px;
+  background: #FFFFFF;
+  border: 1.5px solid #D7E2F0;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 160ms ease;
+}
+
+@media (pointer: fine) {
+  .flow-node {
+    cursor: grab;
+  }
+}
+
+.flow-node::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 14px;
+  right: 14px;
+  height: 3.5px;
+  border-radius: 0 0 4px 4px;
+  background: var(--node-accent, #1D4ED8);
+  opacity: 0.85;
+}
+
+.flow-node:hover {
+  border-color: var(--node-accent, #2563EB);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  transform: translateY(-2px);
+}
+
+.flow-node:focus-visible {
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.28);
+}
+
+.flow-node.is-dragging {
+  cursor: grabbing;
+  z-index: 30;
+  transform: scale(1.02);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
+  transition: none;
+}
+
+.flow-node.is-active {
+  border-color: #1D4ED8;
+  background: #F4F8FF;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15), 0 10px 22px rgba(29, 78, 216, 0.12);
+}
+
+.flow-node.tone-emerald {
+  --node-accent: #059669;
+  border-color: #6EE7B7;
+  background: linear-gradient(180deg, #F0FDF9 0%, #FFFFFF 100%);
+}
+
+.flow-node.tone-emerald.is-active {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18), 0 12px 26px rgba(5, 150, 105, 0.16);
+}
+
+.flow-node.tone-amber {
+  --node-accent: #D97706;
+  border-color: #FCD34D;
+  background: linear-gradient(180deg, #FFFDF2 0%, #FFFFFF 100%);
+}
+
+.flow-node.tone-indigo {
+  --node-accent: #4338CA;
+}
+
+.flow-node.tone-sky {
+  --node-accent: #0284C7;
+}
+
+.flow-node.tone-rose {
+  --node-accent: #E11D48;
+}
+
+/* Live Playback Node States */
+.flow-node.sim-running {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2), 0 14px 28px rgba(37, 99, 235, 0.18);
+  z-index: 12;
+}
+
+.flow-node.sim-warn {
+  border-color: #D97706;
+  background: #FFFBEB;
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.22), 0 14px 28px rgba(217, 119, 6, 0.18);
+  z-index: 12;
+}
+
+.flow-node.sim-reject {
+  border-color: #E11D48;
+  background: #FFF1F2;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.22), 0 14px 28px rgba(225, 29, 72, 0.18);
+  z-index: 12;
+}
+
+.flow-node.sim-done {
+  border-color: #10B981;
+  background: #F4FDF9;
+}
+
+.flow-node.sim-victory {
+  border-color: #059669;
+  background: linear-gradient(180deg, #DCFCE7 0%, #ECFDF5 100%);
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.24), 0 16px 34px rgba(5, 150, 105, 0.24);
+  z-index: 14;
+}
+
+.flow-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.flow-node-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.flow-node-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #EFF4FF;
+  color: var(--node-accent, #1D4ED8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flow-node.tone-emerald .flow-node-icon {
+  background: #D1FAE5;
+  color: #047857;
+}
+
+.flow-node.tone-amber .flow-node-icon {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.flow-node.tone-rose .flow-node-icon {
+  background: #FFE4E6;
+  color: #BE123C;
+}
+
+.flow-node-code {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--node-accent, #1D4ED8);
+  letter-spacing: -0.01em;
+}
+
+.flow-node-status {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #F1F5F9;
+  color: #64748B;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.flow-node.sim-running .flow-node-status {
+  background: #1D4ED8;
+  color: #FFFFFF;
+}
+
+.flow-node.sim-warn .flow-node-status {
+  background: #D97706;
+  color: #FFFFFF;
+}
+
+.flow-node.sim-reject .flow-node-status {
+  background: #E11D48;
+  color: #FFFFFF;
+}
+
+.flow-node.sim-done .flow-node-status,
+.flow-node.sim-victory .flow-node-status {
+  background: #059669;
+  color: #FFFFFF;
+}
+
+.flow-node-title {
+  margin: 5px 0 2px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.flow-node.tone-emerald .flow-node-title {
+  color: #065F46;
+}
+
+.flow-node-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.flow-port {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 2px solid #94B4E8;
+  pointer-events: none;
+}
+
+.flow-node.is-active .flow-port,
+.flow-node.sim-running .flow-port {
+  border-color: #1D4ED8;
+  background: #DBEAFE;
+}
+
+.flow-node.tone-emerald .flow-port {
+  border-color: #10B981;
+}
+
+.flow-node.tone-amber .flow-port {
+  border-color: #D97706;
+}
+
+.flow-port-top { top: -5px; left: 50%; transform: translateX(-50%); }
+.flow-port-bottom { bottom: -5px; left: 50%; transform: translateX(-50%); }
+.flow-port-left { left: -5px; top: 50%; transform: translateY(-50%); }
+.flow-port-right { right: -5px; top: 50%; transform: translateY(-50%); }
+
+.flow-legend-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+
+.flow-legend-items {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.flow-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.legend-line {
+  width: 24px;
+  height: 0;
+  border-top: 2.6px solid #1D4ED8;
+  display: inline-block;
+}
+
+.legend-line.is-amber {
+  border-top-color: #D97706;
+  border-top-style: dashed;
+}
+
+.legend-line.is-rose {
+  border-top-color: #E11D48;
+  border-top-style: dashed;
+}
+
+.legend-line.is-emerald {
+  border-top-color: #059669;
+  border-top-width: 3px;
+}
+
+.flow-legend-tip {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sapphire-700);
+}
+
+.roadmap-quickbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
   flex-wrap: wrap;
 }
 
@@ -929,86 +1822,6 @@ h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.svg-scroll-wrap {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, #F8FAFE 0%, #FFFFFF 100%);
-  border: 1px solid var(--hairline);
-  padding: 10px;
-}
-
-.workflow-svg {
-  display: block;
-  width: 100%;
-  min-width: 820px;
-  height: auto;
-  user-select: none;
-}
-
-.stage-node {
-  cursor: pointer;
-  outline: none;
-}
-
-.stage-node .node-bg {
-  fill: #FFFFFF;
-  stroke: #D8E2F0;
-  stroke-width: 1.5;
-  transition: fill var(--ease), stroke var(--ease), stroke-width var(--ease);
-}
-
-.stage-node:hover .node-bg {
-  fill: #F4F8FF;
-  stroke: #2563EB;
-  stroke-width: 2.2;
-}
-
-.stage-node:focus-visible .node-bg {
-  stroke: #1D4ED8;
-  stroke-width: 3;
-}
-
-.stage-node.is-active .node-bg {
-  fill: #EEF4FF;
-  stroke: #1D4ED8;
-  stroke-width: 2.6;
-}
-
-.stage-node .node-badge {
-  fill: #EFF4FB;
-  transition: fill var(--ease);
-}
-
-.stage-node.is-active .node-badge {
-  fill: #1D4ED8;
-}
-
-.stage-node .node-num {
-  fill: #1D4ED8;
-  font-size: 13px;
-  font-weight: 800;
-  transition: fill var(--ease);
-}
-
-.stage-node.is-active .node-num {
-  fill: #FFFFFF;
-}
-
-.stage-node .node-title {
-  fill: #0F172A;
-  font-size: 15.5px;
-  font-weight: 800;
-}
-
-.stage-node .node-sub {
-  fill: #475569;
-  font-size: 13px;
-  font-weight: 500;
 }
 
 /* Step Detail Card */
@@ -1610,6 +2423,97 @@ h2 {
   flex-wrap: wrap;
 }
 
+/* WeChat / Mobile HD Export Modal */
+.flow-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(6px);
+}
+
+.flow-modal-backdrop.is-open {
+  display: flex;
+}
+
+.flow-modal-card {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow: auto;
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  padding: 20px;
+}
+
+.flow-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.flow-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.flow-modal-res {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--sapphire-50);
+  border: 1px solid var(--sapphire-border);
+  color: var(--sapphire-700);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.flow-modal-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.flow-modal-switch .btn.is-active {
+  background: var(--sapphire-700);
+  border-color: var(--sapphire-700);
+  color: #FFFFFF;
+}
+
+.flow-modal-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.flow-modal-tip {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--sapphire-700);
+  font-weight: 600;
+}
+
+.flow-modal-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background: #F8FAFE;
+}
+
 .toast {
   position: fixed;
   right: 22px;
@@ -1711,6 +2615,63 @@ h2 {
   .prompt-card-foot .btn {
     width: 100%;
   }
+  .flow-toolbar {
+    align-items: stretch;
+    gap: 8px;
+  }
+  .flow-sim-group,
+  .flow-view-group {
+    width: 100%;
+    gap: 6px;
+  }
+  .flow-sim-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+  }
+  .flow-sim-group .btn {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  .flow-view-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .flow-view-group .btn {
+    padding: 6px 10px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+  #btn-flow-reset-layout {
+    display: none;
+  }
+  .flow-mobile-switcher {
+    display: flex;
+  }
+  .roadmap-card[data-mobile-view="vertical"] .flow-viewport,
+  .roadmap-card[data-mobile-view="vertical"] .flow-zoom-pill,
+  .roadmap-card[data-mobile-view="vertical"] #btn-flow-fit,
+  .roadmap-card[data-mobile-view="vertical"] .flow-legend-bar {
+    display: none;
+  }
+  .roadmap-card[data-mobile-view="vertical"] .flow-mobile-vertical {
+    display: flex;
+  }
+  .roadmap-card[data-mobile-view="vertical"] .flow-view-group {
+    justify-content: flex-end;
+  }
+  .roadmap-card[data-mobile-view="vertical"] #btn-flow-export-svg {
+    width: 100%;
+  }
+  .flow-narration {
+    flex-direction: row;
+    align-items: center;
+    padding: 9px 12px;
+    font-size: 13.5px;
+  }
+  .flow-narration-badge {
+    display: none;
+  }
   .toast {
     left: 14px;
     right: 14px;
@@ -1737,7 +2698,8 @@ h2 {
   }
   .topbar,
   .skip-link,
-  .roadmap-toolbar,
+  .flow-toolbar,
+  .roadmap-quickbar,
   .matrix-controls,
   .angle-tabs,
   .btn,
@@ -1757,14 +2719,9 @@ h2 {
     background: #FFFFFF;
     break-inside: avoid;
   }
-  .svg-scroll-wrap {
+  .flow-viewport {
     overflow: visible;
     border: none;
-    padding: 0;
-  }
-  .workflow-svg {
-    min-width: 0;
-    width: 100%;
   }
   .angle-group,
   .angle-group.is-hidden {
@@ -2135,27 +3092,104 @@ h2 {
       </div>
     </section>
 
-    <!-- SECTION 2: 7-STEP EDITORIAL VISUAL ROADMAP -->
+    <!-- SECTION 2: INTERACTIVE VISUAL FLOW STUDIO -->
     <section id="workflow-section" class="section" aria-labelledby="workflow-title">
       <div class="section-head">
         <span class="eyebrow">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>有条不紊 · 七步闭环</span>
+          <span>可视化流程图 · 看看整个过程怎么走</span>
         </span>
-        <h2 id="workflow-title">从想法到成品的「七步路线图」</h2>
-        <p class="lead">点一下图里的任意一步，下面就会展开这一步怎么少走弯路、高手和普通做法差在哪，还会顺手把你的项目名字填进现成的沟通话术里。</p>
+        <h2 id="workflow-title">从一个想法，到成品交付</h2>
+        <p class="lead">看看一个想法怎么一步步做成成品：遇到问题怎么改、谁来检查、什么时候能交付，都在这张图里。</p>
       </div>
 
-      <div class="card roadmap-card">
-        <div class="roadmap-toolbar">
+      <div class="card roadmap-card" id="roadmap-card" data-mobile-view="vertical">
+        <div class="flow-toolbar">
+          <div class="flow-sim-group">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-flow-play-smooth">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>看顺利交付</span>
+            </button>
+            <button type="button" class="btn btn-rework btn-sm" id="btn-flow-play-rework">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              <span>看返工过程</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-flow-stop">
+              <span>重新开始</span>
+            </button>
+          </div>
+
+          <div class="flow-view-group">
+            <div class="flow-zoom-pill" role="group" aria-label="缩放画布">
+              <button type="button" class="flow-zoom-btn" id="btn-flow-zoom-out" aria-label="缩小画布">−</button>
+              <span class="flow-zoom-readout" id="flow-zoom-readout">100%</span>
+              <button type="button" class="flow-zoom-btn" id="btn-flow-zoom-in" aria-label="放大画布">+</button>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-flow-fit">适应画面</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-flow-reset-layout">整理对齐</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-flow-export-svg">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>保存流程图</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flow-mobile-switcher" role="tablist" aria-label="手机视图切换">
+          <button type="button" class="flow-mode-btn is-active" id="btn-mobile-vertical" role="tab" aria-selected="true">竖版清晰看</button>
+          <button type="button" class="flow-mode-btn" id="btn-mobile-canvas" role="tab" aria-selected="false">横向全景图</button>
+        </div>
+
+        <div class="flow-narration" id="flow-narration-bar" aria-live="polite">
+          <div class="flow-narration-left">
+            <span class="flow-pulse-dot" aria-hidden="true"></span>
+            <span class="flow-narration-text" id="flow-narration-text">点卡片查看下方详解与话术，电脑上可按住卡片拖动排布，或点上方按钮看演示。</span>
+          </div>
+          <span class="flow-narration-badge" id="flow-narration-badge">可拖动 · 可演示</span>
+        </div>
+
+        <div class="flow-mobile-vertical" id="flow-mobile-vertical" aria-label="竖版流程图"></div>
+
+        <div class="flow-viewport" id="flow-viewport">
+          <div class="flow-scale-box" id="flow-scale-box">
+            <div class="flow-world" id="flow-world">
+              <div class="flow-parallel-zone" id="flow-parallel-zone">
+                <span class="flow-parallel-zone-label">第 4 步 · 三路同时推进</span>
+              </div>
+              <svg class="flow-edges-svg" id="flow-edges-svg" viewBox="0 0 1044 590" aria-hidden="true"></svg>
+              <div class="flow-nodes-layer" id="flow-nodes-layer"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-legend-bar">
+          <div class="flow-legend-items">
+            <span class="flow-legend-item"><span class="legend-line" aria-hidden="true"></span><span>正常推进与三路同时做</span></span>
+            <span class="flow-legend-item"><span class="legend-line is-amber" aria-hidden="true"></span><span>有错退回重改（最多 3 次）</span></span>
+            <span class="flow-legend-item"><span class="legend-line is-rose" aria-hidden="true"></span><span>发现问题退回重做（最多 2 次）</span></span>
+            <span class="flow-legend-item"><span class="legend-line is-emerald" aria-hidden="true"></span><span>检查通过正式交付</span></span>
+          </div>
+          <span class="flow-legend-tip">按住卡片可拖动排布，连线会自动跟随</span>
+        </div>
+
+        <div class="roadmap-quickbar">
           <div class="step-pills" role="tablist" aria-label="快速切换步骤">
             <button type="button" class="step-pill is-active" data-stage-btn="1" role="tab" aria-selected="true">1. 先看全貌</button>
             <button type="button" class="step-pill" data-stage-btn="2" role="tab" aria-selected="false">2. 立好规矩</button>
             <button type="button" class="step-pill" data-stage-btn="3" role="tab" aria-selected="false">3. 定好样子</button>
-            <button type="button" class="step-pill" data-stage-btn="4" role="tab" aria-selected="false">4. 分头推进</button>
+            <button type="button" class="step-pill" data-stage-btn="4" role="tab" aria-selected="false">4. 分头并行</button>
             <button type="button" class="step-pill" data-stage-btn="5" role="tab" aria-selected="false">5. 自动查错</button>
             <button type="button" class="step-pill" data-stage-btn="6" role="tab" aria-selected="false">6. 找茬把关</button>
-            <button type="button" class="step-pill" data-stage-btn="7" role="tab" aria-selected="false">7. 沉淀经验</button>
+            <button type="button" class="step-pill" data-stage-btn="7" role="tab" aria-selected="false">7. 验收沉淀</button>
           </div>
           <div class="step-nav">
             <button type="button" class="btn btn-outline btn-sm" id="btn-prev-stage" aria-label="上一步">
@@ -2171,160 +3205,6 @@ h2 {
               </svg>
             </button>
           </div>
-        </div>
-
-        <div class="svg-scroll-wrap">
-          <svg class="workflow-svg" viewBox="0 0 1120 426" role="img" aria-label="从想法到验收成功的闭环路线图（含并行推进、自动修复与打回返工）">
-            <defs>
-              <marker id="arr-main" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1D4ED8"></path>
-              </marker>
-              <marker id="arr-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"></path>
-              </marker>
-              <marker id="arr-reject" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"></path>
-              </marker>
-              <marker id="arr-pass" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"></path>
-              </marker>
-              <marker id="arr-soft" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3B82F6"></path>
-              </marker>
-            </defs>
-
-            <rect x="12" y="12" width="1096" height="370" rx="20" fill="#F8FAFE" stroke="#E2EAF6" stroke-width="1.2"></rect>
-
-            <!-- ROW 1 MAIN FORWARD ARROWS: 1 -> 2 -> 3 -> 4 -->
-            <line x1="252" y1="78" x2="292" y2="78" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-main)"></line>
-            <line x1="518" y1="78" x2="558" y2="78" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-main)"></line>
-            <line x1="784" y1="78" x2="824" y2="78" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-main)"></line>
-
-            <!-- 4 -> 5 (Right vertical forward arrow) -->
-            <line x1="1028" y1="134" x2="1028" y2="210" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arr-main)"></line>
-            <rect x="974" y="158" width="108" height="24" rx="12" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
-            <text x="1028" y="174" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="700">做好立刻查错</text>
-
-            <!-- LOOP 1 (AMBER): 5 <-> 4 Auto-Fix Loop (up to 3 rounds) -->
-            <path d="M 884 214 L 884 140" fill="none" stroke="#D97706" stroke-width="2.4" stroke-dasharray="6 3" marker-end="url(#arr-warn)"></path>
-            <rect x="812" y="158" width="144" height="24" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"></rect>
-            <text x="884" y="174" text-anchor="middle" fill="#92400E" font-size="12" font-weight="700">有错来回自修 ≤3轮</text>
-
-            <!-- 5 -> 6 (Passed auto check -> enter strict review) -->
-            <line x1="828" y1="258" x2="664" y2="258" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arr-main)"></line>
-            <rect x="678" y="246" width="134" height="24" rx="12" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
-            <text x="745" y="262" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="700">自检通过 · 送挑刺</text>
-
-            <!-- LOOP 2 (CRIMSON ROSE): 6 -> 4 Strict Rejection & Rework Loop (up to 2 rounds) -->
-            <path d="M 548 214 L 548 176 Q 548 168 556 168 L 792 168 Q 800 168 800 160 L 800 112 Q 800 104 808 104 L 824 104" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#arr-reject)"></path>
-            <rect x="572" y="156" width="194" height="26" rx="13" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"></rect>
-            <text x="669" y="173" text-anchor="middle" fill="#B91C1C" font-size="12" font-weight="800">不达标打回重修（最多 2 轮）</text>
-
-            <!-- 6 -> 7 (EMERALD GREEN PASS: Verified Success!) -->
-            <line x1="436" y1="258" x2="262" y2="258" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-pass)"></line>
-            <rect x="276" y="245" width="144" height="26" rx="13" fill="#ECFDF5" stroke="#34D399" stroke-width="1.3"></rect>
-            <text x="348" y="262" text-anchor="middle" fill="#047857" font-size="12.5" font-weight="800">验收成功 · 正式交稿</text>
-
-            <!-- LOOP 3 (BLUE): 7 -> 2 Reuse lessons for next project -->
-            <path d="M 144 214 L 144 176 Q 144 168 152 168 L 400 168 Q 408 168 408 160 L 408 134" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-soft)"></path>
-            <rect x="196" y="156" width="166" height="24" rx="12" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
-            <text x="279" y="172" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="700">好经验反哺下个项目</text>
-
-            <!-- ESCALATION TO HUMAN (From both 5 and 6 if max loops exceeded) -->
-            <path d="M 946 304 L 946 342 Q 946 350 938 350 L 826 350" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-warn)"></path>
-            <path d="M 548 304 L 548 342 Q 548 350 556 350 L 580 350" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-reject)"></path>
-            <rect x="584" y="332" width="238" height="34" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"></rect>
-            <text x="703" y="353" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="800">超限仍卡住 → 立刻找你拍板</text>
-
-            <!-- STEP CARDS: ROW 1 -->
-            <g class="stage-node is-active" data-stage="1" role="button" tabindex="0" aria-pressed="true" aria-label="第 1 步：先看全貌">
-              <rect class="node-bg" x="30" y="30" width="222" height="98" rx="16"></rect>
-              <rect class="node-badge" x="44" y="42" width="30" height="24" rx="8"></rect>
-              <text class="node-num" x="59" y="58.5" text-anchor="middle">1</text>
-              <text class="node-title" x="84" y="59.5">先看全貌</text>
-              <text class="node-sub" x="44" y="88">摸清盲区、借力现成好方案</text>
-              <text class="node-sub" x="44" y="108">避免一上来闷头走弯路</text>
-            </g>
-
-            <g class="stage-node" data-stage="2" role="button" tabindex="0" aria-pressed="false" aria-label="第 2 步：立好规矩">
-              <rect class="node-bg" x="296" y="30" width="222" height="98" rx="16"></rect>
-              <rect class="node-badge" x="310" y="42" width="30" height="24" rx="8"></rect>
-              <text class="node-num" x="325" y="58.5" text-anchor="middle">2</text>
-              <text class="node-title" x="350" y="59.5">立好规矩</text>
-              <text class="node-sub" x="310" y="88">写清目标边界与绝对底线</text>
-              <text class="node-sub" x="310" y="108">防止越改越偏、越做越乱</text>
-            </g>
-
-            <g class="stage-node" data-stage="3" role="button" tabindex="0" aria-pressed="false" aria-label="第 3 步：定好样子">
-              <rect class="node-bg" x="562" y="30" width="222" height="98" rx="16"></rect>
-              <rect class="node-badge" x="576" y="42" width="30" height="24" rx="8"></rect>
-              <text class="node-num" x="591" y="58.5" text-anchor="middle">3</text>
-              <text class="node-title" x="616" y="59.5">定好样子</text>
-              <text class="node-sub" x="576" y="88">先敲定风格、排版与标准</text>
-              <text class="node-sub" x="576" y="108">消灭做到一半推倒重来</text>
-            </g>
-
-            <!-- STEP 4: EXPLICIT PARALLEL TRACKS VISUAL -->
-            <g class="stage-node" data-stage="4" role="button" tabindex="0" aria-pressed="false" aria-label="第 4 步：分头并行推进">
-              <rect class="node-bg" x="828" y="26" width="256" height="106" rx="16"></rect>
-              <rect class="node-badge" x="842" y="38" width="30" height="24" rx="8"></rect>
-              <text class="node-num" x="857" y="54.5" text-anchor="middle">4</text>
-              <text class="node-title" x="882" y="55.5">分头并行推进</text>
-              <rect x="842" y="72" width="70" height="22" rx="6" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
-              <text x="877" y="87" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="700">核心功能</text>
-              <rect x="920" y="72" width="70" height="22" rx="6" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
-              <text x="955" y="87" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="700">界面设计</text>
-              <rect x="998" y="72" width="72" height="22" rx="6" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
-              <text x="1034" y="87" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="700">测试核对</text>
-              <text class="node-sub" x="842" y="114">多路并行不打架 · 被打回也回这里修</text>
-            </g>
-
-            <!-- STEP CARDS: ROW 2 -->
-            <g class="stage-node" data-stage="5" role="button" tabindex="0" aria-pressed="false" aria-label="第 5 步：自动查错">
-              <rect class="node-bg" x="828" y="214" width="256" height="90" rx="16"></rect>
-              <rect class="node-badge" x="842" y="226" width="30" height="24" rx="8"></rect>
-              <text class="node-num" x="857" y="242.5" text-anchor="middle">5</text>
-              <text class="node-title" x="882" y="243.5">自动查错</text>
-              <text class="node-sub" x="842" y="272">程序逐项自动验真、抓低级错误</text>
-              <text class="node-sub" x="842" y="290">没过就自动回第 4 步修好再测</text>
-            </g>
-
-            <g class="stage-node" data-stage="6" role="button" tabindex="0" aria-pressed="false" aria-label="第 6 步：找茬把关">
-              <rect class="node-bg" x="436" y="214" width="224" height="90" rx="16"></rect>
-              <rect class="node-badge" x="450" y="226" width="30" height="24" rx="8"></rect>
-              <text class="node-num" x="465" y="242.5" text-anchor="middle">6</text>
-              <text class="node-title" x="490" y="243.5">找茬把关</text>
-              <text class="node-sub" x="450" y="272">换独立挑剔视角审查 + 肉眼看图</text>
-              <text class="node-sub" x="450" y="290">发现硬伤直接打回 · 零硬伤才放行</text>
-            </g>
-
-            <!-- STEP 7: EMERALD VERIFIED SUCCESS MILESTONE -->
-            <g class="stage-node" data-stage="7" role="button" tabindex="0" aria-pressed="false" aria-label="第 7 步：验收成功与经验沉淀">
-              <rect class="node-bg" x="30" y="214" width="228" height="90" rx="16" style="stroke:#10B981;stroke-width:2;"></rect>
-              <rect class="node-badge" x="44" y="226" width="30" height="24" rx="8" style="fill:#059669;"></rect>
-              <text class="node-num" x="59" y="242.5" text-anchor="middle" style="fill:#FFFFFF;">7</text>
-              <text class="node-title" x="84" y="243.5" style="fill:#047857;">验收成功 · 沉淀</text>
-              <text class="node-sub" x="44" y="272">正式交稿可用，好经验存成模板</text>
-              <text class="node-sub" x="44" y="290">下次做同类项目直接复用省力气</text>
-            </g>
-
-            <!-- LEGEND -->
-            <g transform="translate(30, 406)">
-              <line x1="0" y1="0" x2="24" y2="0" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-main)"></line>
-              <text x="32" y="4" fill="#475569" font-size="12.5" font-weight="600">主线推进</text>
-
-              <line x1="106" y1="0" x2="130" y2="0" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-warn)"></line>
-              <text x="138" y="4" fill="#475569" font-size="12.5" font-weight="600">自动来回修复</text>
-
-              <line x1="238" y1="0" x2="262" y2="0" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-reject)"></line>
-              <text x="270" y="4" fill="#B91C1C" font-size="12.5" font-weight="700">不达标打回重修</text>
-
-              <line x1="384" y1="0" x2="408" y2="0" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-pass)"></line>
-              <text x="416" y="4" fill="#047857" font-size="12.5" font-weight="700">验收成功交付</text>
-
-              <text x="1060" y="4" text-anchor="end" fill="#1D4ED8" font-size="12.5" font-weight="700">点击任意卡片查看下方详解与沟通话术</text>
-            </g>
-          </svg>
         </div>
       </div>
 
@@ -2534,6 +3414,24 @@ h2 {
       </div>
     </footer>
   </main>
+
+  <div class="flow-modal-backdrop" id="flow-export-modal" role="dialog" aria-modal="true" aria-labelledby="flow-modal-title">
+    <div class="flow-modal-card">
+      <div class="flow-modal-head">
+        <div class="flow-modal-title-wrap">
+          <h3 class="flow-modal-title" id="flow-modal-title">高清流程图</h3>
+          <span class="flow-modal-res" id="flow-modal-res">高清竖版</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-flow-modal-close">关闭</button>
+      </div>
+      <div class="flow-modal-switch">
+        <button type="button" class="btn btn-outline btn-sm is-active" id="btn-modal-portrait">竖版手机图（微信推荐）</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-modal-landscape">横版全景图</button>
+      </div>
+      <p class="flow-modal-tip">长按下方图片即可保存到相册，或直接转发给微信好友。</p>
+      <img class="flow-modal-img" id="flow-modal-img" alt="智枢高清流程图预览">
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2980,6 +3878,8 @@ h2 {
     done(fallbackCopy(text));
   }
 
+  var IS_WECHAT = /MicroMessenger/i.test(navigator.userAgent || '');
+
   function fallbackCopy(text) {
     try {
       var ta = document.createElement('textarea');
@@ -2987,10 +3887,12 @@ h2 {
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.left = '-9999px';
-      ta.style.top = '-9999px';
+      ta.style.top = '0';
+      ta.style.fontSize = '16px';
       document.body.appendChild(ta);
       ta.focus();
       ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
       var ok = document.execCommand('copy');
       document.body.removeChild(ta);
       return !!ok;
@@ -3000,6 +3902,16 @@ h2 {
   }
 
   function downloadTextFile(filename, content) {
+    if (IS_WECHAT) {
+      copyText(content, function (ok) {
+        if (ok) {
+          showToast('微信内暂不支持存文件，已为你自动复制全文，直接粘贴发给自己即可');
+        } else {
+          showToast('微信内可点右上角「在默认浏览器中打开」直接下载文件');
+        }
+      });
+      return;
+    }
     try {
       var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       var url = URL.createObjectURL(blob);
@@ -3387,9 +4299,9 @@ h2 {
     var data = getUserInputs();
     state.activeStepId = step.id;
 
-    var nodes = document.querySelectorAll('.stage-node');
+    var nodes = document.querySelectorAll('.flow-node, .mflow-card');
     for (var i = 0; i < nodes.length; i++) {
-      var match = nodes[i].getAttribute('data-stage') === step.id;
+      var match = nodes[i].getAttribute('data-stage') === step.id && nodes[i].getAttribute('data-node-id') !== 'n8';
       nodes[i].classList.toggle('is-active', match);
       nodes[i].setAttribute('aria-pressed', match ? 'true' : 'false');
     }
@@ -3427,6 +4339,1079 @@ h2 {
     var nextBtn = document.getElementById('btn-next-stage');
     if (prevBtn) prevBtn.disabled = idx === 0;
     if (nextBtn) nextBtn.disabled = idx === STEPS.length - 1;
+  }
+
+  /* ==============================================================
+     INTERACTIVE VISUAL FLOW CANVAS ENGINE (DRAG + BEZIER + SIM + SVG)
+     ============================================================== */
+  var FLOW_W = 1044;
+  var FLOW_H = 590;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var IS_TOUCH_DEVICE = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || IS_WECHAT || window.innerWidth <= 640;
+
+  var FLOW_NODES_DEFAULT = [
+    {
+      id: 'n1', stage: '1', code: '第 1 步', title: '先看全貌',
+      desc: '找出容易漏掉的地方', tone: 'sapphire', defaultStatus: '起点',
+      x: 18, y: 78, w: 196, h: 98, ports: ['bottom'],
+      icon: '<circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>'
+    },
+    {
+      id: 'n2', stage: '2', code: '第 2 步', title: '立好规矩',
+      desc: '写清要求和不能踩的线', tone: 'sapphire', defaultStatus: '待开始',
+      x: 18, y: 222, w: 196, h: 98, ports: ['top', 'bottom'],
+      icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>'
+    },
+    {
+      id: 'n3', stage: '3', code: '第 3 步', title: '定好样子',
+      desc: '定好风格、排版和标准', tone: 'sapphire', defaultStatus: '待开始',
+      x: 18, y: 366, w: 196, h: 98, ports: ['top', 'right', 'bottom'],
+      icon: '<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect>'
+    },
+    {
+      id: 'n4a', stage: '4', code: '4A 同时做', title: '核心功能',
+      desc: '把主要功能做出来', tone: 'sapphire', defaultStatus: '同时做',
+      x: 274, y: 92, w: 198, h: 98, ports: ['left', 'right'],
+      icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>'
+    },
+    {
+      id: 'n4b', stage: '4', code: '4B 同时做', title: '界面与体验',
+      desc: '排版好看、用起来顺手', tone: 'sapphire', defaultStatus: '同时做',
+      x: 274, y: 222, w: 198, h: 98, ports: ['left', 'right'],
+      icon: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>'
+    },
+    {
+      id: 'n4c', stage: '4', code: '4C 同时做', title: '检查清单',
+      desc: '提前列好要检查的项目', tone: 'sapphire', defaultStatus: '同时做',
+      x: 274, y: 352, w: 198, h: 98, ports: ['left', 'right'],
+      icon: '<polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>'
+    },
+    {
+      id: 'n5', stage: '5', code: '第 5 步', title: '自动检查',
+      desc: '自动查错，有错先自己改', tone: 'amber', defaultStatus: '待检查',
+      x: 536, y: 94, w: 202, h: 106, ports: ['top', 'left', 'bottom', 'right'],
+      icon: '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>'
+    },
+    {
+      id: 'n6', stage: '6', code: '第 6 步', title: '找茬把关',
+      desc: '换个人严查，再看实际效果', tone: 'rose', defaultStatus: '严把关',
+      x: 536, y: 298, w: 202, h: 106, ports: ['top', 'left', 'bottom', 'right'],
+      icon: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>'
+    },
+    {
+      id: 'n8', stage: '6', code: '卡住了？', title: '立刻找你拍板',
+      desc: '超过次数停手交给你定', tone: 'amber', defaultStatus: '避免白忙',
+      x: 822, y: 94, w: 204, h: 106, ports: ['left', 'bottom'],
+      icon: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>'
+    },
+    {
+      id: 'n7', stage: '7', code: '第 7 步', title: '验收交付',
+      desc: '没有严重问题，留存好办法', tone: 'emerald', defaultStatus: '最终交付',
+      x: 822, y: 292, w: 204, h: 114, ports: ['left', 'bottom'],
+      icon: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>'
+    }
+  ];
+
+  var FLOW_EDGES = [
+    { id: 'e_1_2', from: 'n1', fromSide: 'bottom', to: 'n2', toSide: 'top', kind: 'main', label: '定清方向', curve: 'vertical' },
+    { id: 'e_2_3', from: 'n2', fromSide: 'bottom', to: 'n3', toSide: 'top', kind: 'main', label: '写明底线', curve: 'vertical' },
+    { id: 'e_3_4a', from: 'n3', fromSide: 'right', to: 'n4a', toSide: 'left', kind: 'main', label: '', curve: 'horizontal' },
+    { id: 'e_3_4b', from: 'n3', fromSide: 'right', to: 'n4b', toSide: 'left', kind: 'main', label: '', curve: 'horizontal' },
+    { id: 'e_3_4c', from: 'n3', fromSide: 'right', to: 'n4c', toSide: 'left', kind: 'main', label: '', curve: 'horizontal' },
+    { id: 'e_4a_5', from: 'n4a', fromSide: 'right', to: 'n5', toSide: 'left', kind: 'main', label: '', curve: 'horizontal' },
+    { id: 'e_4b_5', from: 'n4b', fromSide: 'right', to: 'n5', toSide: 'left', kind: 'main', label: '', curve: 'horizontal' },
+    { id: 'e_4c_5', from: 'n4c', fromSide: 'right', to: 'n5', toSide: 'left', kind: 'main', label: '', curve: 'horizontal' },
+    { id: 'e_5_4', from: 'n5', fromSide: 'top', to: 'n4a', toSide: 'top', kind: 'autofix', label: '有错退回第 4 步重改（最多 3 次）', curve: 'topArch' },
+    { id: 'e_5_6', from: 'n5', fromSide: 'bottom', to: 'n6', toSide: 'top', kind: 'main', label: '检查通过 · 送去把关', curve: 'vertical' },
+    { id: 'e_6_4', from: 'n6', fromSide: 'bottom', to: 'n4c', toSide: 'bottom', kind: 'reject', label: '发现问题 · 退回第 4 步重做（最多 2 次）', curve: 'bottomArch' },
+    { id: 'e_5_8', from: 'n5', fromSide: 'right', to: 'n8', toSide: 'left', kind: 'escalate', label: '改 3 次仍错', curve: 'horizontal' },
+    { id: 'e_6_8', from: 'n6', fromSide: 'right', to: 'n8', toSide: 'bottom', kind: 'escalate', label: '退回 2 次', curve: 'escalateUp' },
+    { id: 'e_6_7', from: 'n6', fromSide: 'right', to: 'n7', toSide: 'left', kind: 'pass', label: '检查通过', curve: 'horizontal' },
+    { id: 'e_7_3', from: 'n7', fromSide: 'bottom', to: 'n3', toSide: 'bottom', kind: 'reuse', label: '把好办法留下来，下次做同类事情直接复用', curve: 'outerBottom' }
+  ];
+
+  var flowState = {
+    nodes: {},
+    nodeEls: {},
+    edgePathEls: {},
+    zoom: 1,
+    simMode: null,
+    simTimers: [],
+    rafIds: [],
+    particlesLayer: null
+  };
+
+  function cloneFlowDefaults() {
+    flowState.nodes = {};
+    for (var i = 0; i < FLOW_NODES_DEFAULT.length; i++) {
+      var d = FLOW_NODES_DEFAULT[i];
+      flowState.nodes[d.id] = {
+        id: d.id, stage: d.stage, code: d.code, title: d.title, desc: d.desc,
+        tone: d.tone, defaultStatus: d.defaultStatus,
+        x: d.x, y: d.y, w: d.w, h: d.h, ports: d.ports, icon: d.icon
+      };
+    }
+  }
+
+  function getPortPoint(node, side) {
+    if (side === 'top') return { x: node.x + node.w / 2, y: node.y };
+    if (side === 'bottom') return { x: node.x + node.w / 2, y: node.y + node.h };
+    if (side === 'left') return { x: node.x, y: node.y + node.h / 2 };
+    return { x: node.x + node.w, y: node.y + node.h / 2 };
+  }
+
+  function computeEdgeGeometry(edge) {
+    var a = flowState.nodes[edge.from];
+    var b = flowState.nodes[edge.to];
+    var p1 = getPortPoint(a, edge.fromSide);
+    var p2 = getPortPoint(b, edge.toSide);
+    var d = '';
+    var lx = (p1.x + p2.x) / 2;
+    var ly = (p1.y + p2.y) / 2;
+
+    if (edge.curve === 'vertical') {
+      var dy = Math.max(24, Math.abs(p2.y - p1.y) * 0.48);
+      d = 'M ' + p1.x + ' ' + p1.y + ' C ' + p1.x + ' ' + (p1.y + dy) + ', ' + p2.x + ' ' + (p2.y - dy) + ', ' + p2.x + ' ' + p2.y;
+    } else if (edge.curve === 'horizontal') {
+      var dx = Math.max(28, Math.abs(p2.x - p1.x) * 0.52);
+      d = 'M ' + p1.x + ' ' + p1.y + ' C ' + (p1.x + dx) + ' ' + p1.y + ', ' + (p2.x - dx) + ' ' + p2.y + ', ' + p2.x + ' ' + p2.y;
+    } else if (edge.curve === 'topArch') {
+      var targetX = b.x + b.w - 14;
+      var targetY = b.y - 46;
+      var topY = Math.min(p1.y, targetY) - 36;
+      d = 'M ' + p1.x + ' ' + p1.y + ' C ' + p1.x + ' ' + topY + ', ' + (targetX + 34) + ' ' + topY + ', ' + targetX + ' ' + targetY;
+      lx = (p1.x + targetX) / 2 + 24;
+      ly = topY + 14;
+    } else if (edge.curve === 'bottomArch') {
+      var zoneBotX = b.x + b.w / 2;
+      var zoneBotY = b.y + b.h + 15;
+      var botY = Math.max(p1.y, zoneBotY) + 46;
+      d = 'M ' + p1.x + ' ' + p1.y + ' C ' + p1.x + ' ' + botY + ', ' + zoneBotX + ' ' + botY + ', ' + zoneBotX + ' ' + zoneBotY;
+      lx = (p1.x + zoneBotX) / 2;
+      ly = botY - 8;
+    } else if (edge.curve === 'escalateUp') {
+      var startY = a.y + 28;
+      var c1x = p1.x + 106;
+      var c1y = startY;
+      var c2x = p2.x;
+      var c2y = p2.y + 58;
+      d = 'M ' + p1.x + ' ' + startY + ' C ' + c1x + ' ' + c1y + ', ' + c2x + ' ' + c2y + ', ' + p2.x + ' ' + p2.y;
+      /* Exact midpoint on cubic Bezier at t = 0.58 so pill stays clear of green delivery card */
+      var t = 0.58;
+      var mt = 1 - t;
+      lx = mt * mt * mt * p1.x + 3 * mt * mt * t * c1x + 3 * mt * t * t * c2x + t * t * t * p2.x;
+      ly = mt * mt * mt * startY + 3 * mt * mt * t * c1y + 3 * mt * t * t * c2y + t * t * t * p2.y - 6;
+    } else if (edge.curve === 'outerBottom') {
+      var railY = Math.max(p1.y, p2.y) + 92;
+      var r = 16;
+      d = 'M ' + p1.x + ' ' + p1.y +
+          ' L ' + p1.x + ' ' + (railY - r) +
+          ' Q ' + p1.x + ' ' + railY + ' ' + (p1.x - r) + ' ' + railY +
+          ' L ' + (p2.x + r) + ' ' + railY +
+          ' Q ' + p2.x + ' ' + railY + ' ' + p2.x + ' ' + (railY - r) +
+          ' L ' + p2.x + ' ' + p2.y;
+      lx = (p1.x + p2.x) / 2;
+      ly = railY;
+    }
+    return { d: d, lx: lx, ly: ly };
+  }
+
+  function updateParallelZoneFrame() {
+    var zone = document.getElementById('flow-parallel-zone');
+    if (!zone) return;
+    var a = flowState.nodes.n4a;
+    var b = flowState.nodes.n4b;
+    var c = flowState.nodes.n4c;
+    var minX = Math.min(a.x, b.x, c.x) - 14;
+    var minY = Math.min(a.y, b.y, c.y) - 46;
+    var maxX = Math.max(a.x + a.w, b.x + b.w, c.x + c.w) + 14;
+    var maxY = Math.max(a.y + a.h, b.y + b.h, c.y + c.h) + 14;
+    zone.style.left = minX + 'px';
+    zone.style.top = minY + 'px';
+    zone.style.width = (maxX - minX) + 'px';
+    zone.style.height = (maxY - minY) + 'px';
+  }
+
+  function createSvgEl(tag, attrs) {
+    var el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+          el.setAttribute(k, String(attrs[k]));
+        }
+      }
+    }
+    return el;
+  }
+
+  function getEdgePillStyle(kind) {
+    if (kind === 'autofix') return { fill: '#FEF3C7', stroke: '#F59E0B', text: '#92400E' };
+    if (kind === 'reject') return { fill: '#FFE4E6', stroke: '#FB7185', text: '#BE123C' };
+    if (kind === 'pass') return { fill: '#ECFDF5', stroke: '#34D399', text: '#047857' };
+    if (kind === 'escalate') return { fill: '#FFFBEB', stroke: '#FCD34D', text: '#B45309' };
+    if (kind === 'reuse') return { fill: '#EFF6FF', stroke: '#BFDBFE', text: '#1D4ED8' };
+    return { fill: '#FFFFFF', stroke: '#CBD5E1', text: '#334155' };
+  }
+
+  function renderFlowEdges() {
+    var svg = document.getElementById('flow-edges-svg');
+    if (!svg) return;
+    svg.innerHTML = '';
+    flowState.edgePathEls = {};
+
+    var defs = createSvgEl('defs');
+    var markers = [
+      { id: 'f-arr-main', color: '#6492DC' },
+      { id: 'f-arr-main-hot', color: '#1D4ED8' },
+      { id: 'f-arr-autofix', color: '#D97706' },
+      { id: 'f-arr-reject', color: '#E11D48' },
+      { id: 'f-arr-pass', color: '#059669' },
+      { id: 'f-arr-escalate', color: '#D97706' },
+      { id: 'f-arr-reuse', color: '#3B82F6' }
+    ];
+    for (var m = 0; m < markers.length; m++) {
+      var mk = createSvgEl('marker', {
+        id: markers[m].id,
+        viewBox: '0 0 10 10',
+        refX: '8.5',
+        refY: '5',
+        markerWidth: '6.2',
+        markerHeight: '6.2',
+        orient: 'auto-start-reverse'
+      });
+      mk.appendChild(createSvgEl('path', { d: 'M 1 1.5 L 8.8 5 L 1 8.5 z', fill: markers[m].color }));
+      defs.appendChild(mk);
+    }
+    svg.appendChild(defs);
+
+    var edgesGroup = createSvgEl('g', { id: 'flow-edges-paths' });
+    var labelsGroup = createSvgEl('g', { id: 'flow-edges-labels' });
+    var particlesGroup = createSvgEl('g', { id: 'flow-particles-layer' });
+
+    for (var i = 0; i < FLOW_EDGES.length; i++) {
+      var edge = FLOW_EDGES[i];
+      var geom = computeEdgeGeometry(edge);
+      var path = createSvgEl('path', {
+        d: geom.d,
+        'class': 'flow-edge-path edge-' + edge.kind,
+        'data-edge-id': edge.id,
+        'marker-end': 'url(#f-arr-' + edge.kind + ')'
+      });
+      edgesGroup.appendChild(path);
+      flowState.edgePathEls[edge.id] = path;
+
+      if (edge.label) {
+        var st = getEdgePillStyle(edge.kind);
+        var approxW = Math.max(54, edge.label.length * 11.4 + 18);
+        var pillH = 22;
+        var gLbl = createSvgEl('g', { 'data-edge-label': edge.id });
+        gLbl.appendChild(createSvgEl('rect', {
+          x: (geom.lx - approxW / 2).toFixed(1),
+          y: (geom.ly - pillH / 2).toFixed(1),
+          width: approxW.toFixed(1),
+          height: pillH,
+          rx: 11,
+          fill: st.fill,
+          stroke: st.stroke,
+          'stroke-width': 1.1
+        }));
+        var txt = createSvgEl('text', {
+          x: geom.lx.toFixed(1),
+          y: (geom.ly + 4.2).toFixed(1),
+          'text-anchor': 'middle',
+          fill: st.text,
+          'font-size': 11.5,
+          'font-weight': 700
+        });
+        txt.textContent = edge.label;
+        gLbl.appendChild(txt);
+        labelsGroup.appendChild(gLbl);
+      }
+    }
+
+    svg.appendChild(edgesGroup);
+    svg.appendChild(labelsGroup);
+    svg.appendChild(particlesGroup);
+    flowState.particlesLayer = particlesGroup;
+    updateParallelZoneFrame();
+  }
+
+  function updateFlowEdgePathsFast() {
+    var svg = document.getElementById('flow-edges-svg');
+    if (!svg) return;
+    for (var i = 0; i < FLOW_EDGES.length; i++) {
+      var edge = FLOW_EDGES[i];
+      var geom = computeEdgeGeometry(edge);
+      var pathEl = flowState.edgePathEls[edge.id];
+      if (pathEl) pathEl.setAttribute('d', geom.d);
+      if (edge.label) {
+        var gLbl = svg.querySelector('[data-edge-label="' + edge.id + '"]');
+        if (gLbl) {
+          var rect = gLbl.querySelector('rect');
+          var text = gLbl.querySelector('text');
+          var w = parseFloat(rect.getAttribute('width'));
+          rect.setAttribute('x', (geom.lx - w / 2).toFixed(1));
+          rect.setAttribute('y', (geom.ly - 11).toFixed(1));
+          text.setAttribute('x', geom.lx.toFixed(1));
+          text.setAttribute('y', (geom.ly + 4.2).toFixed(1));
+        }
+      }
+    }
+    updateParallelZoneFrame();
+  }
+
+  function setFlowNarration(text, badge, tone, running) {
+    var bar = document.getElementById('flow-narration-bar');
+    var txtEl = document.getElementById('flow-narration-text');
+    var bdgEl = document.getElementById('flow-narration-badge');
+    if (txtEl) txtEl.textContent = text;
+    if (bdgEl) bdgEl.textContent = badge;
+    if (bar) {
+      bar.classList.remove('tone-amber', 'tone-rose', 'tone-emerald', 'is-running');
+      if (tone && tone !== 'sapphire') bar.classList.add('tone-' + tone);
+      if (running) bar.classList.add('is-running');
+    }
+  }
+
+  function renderFlowNodes() {
+    var layer = document.getElementById('flow-nodes-layer');
+    if (!layer) return;
+    layer.innerHTML = '';
+    flowState.nodeEls = {};
+
+    for (var i = 0; i < FLOW_NODES_DEFAULT.length; i++) {
+      (function (def) {
+        var node = flowState.nodes[def.id];
+        var el = document.createElement('article');
+        el.className = 'flow-node tone-' + node.tone + (node.stage === state.activeStepId && node.id !== 'n8' ? ' is-active' : '');
+        el.setAttribute('data-node-id', node.id);
+        el.setAttribute('data-stage', node.stage);
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('aria-pressed', node.stage === state.activeStepId ? 'true' : 'false');
+        el.setAttribute('aria-label', node.code + '：' + node.title);
+        el.style.left = node.x + 'px';
+        el.style.top = node.y + 'px';
+        el.style.width = node.w + 'px';
+        el.style.height = node.h + 'px';
+
+        var portsHtml = '';
+        for (var p = 0; p < node.ports.length; p++) {
+          portsHtml += '<span class="flow-port flow-port-' + node.ports[p] + '" aria-hidden="true"></span>';
+        }
+
+        el.innerHTML =
+          portsHtml +
+          '<div class="flow-node-head">' +
+            '<span class="flow-node-id">' +
+              '<span class="flow-node-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + node.icon + '</svg></span>' +
+              '<span class="flow-node-code">' + node.code + '</span>' +
+            '</span>' +
+            '<span class="flow-node-status" data-node-status="' + node.id + '">' + node.defaultStatus + '</span>' +
+          '</div>' +
+          '<div class="flow-node-title">' + node.title + '</div>' +
+          '<p class="flow-node-desc">' + node.desc + '</p>';
+
+        /* Smooth Pointer Dragging + Click Disambiguation */
+        var dragging = false;
+        var moved = false;
+        var startClientX = 0;
+        var startClientY = 0;
+        var origX = 0;
+        var origY = 0;
+
+        el.addEventListener('pointerdown', function (ev) {
+          /* On touch screens (e.g. WeChat mobile), keep natural finger scrolling & tap selection */
+          if (ev.pointerType === 'touch') return;
+          if (ev.button !== 0) return;
+          dragging = true;
+          moved = false;
+          startClientX = ev.clientX;
+          startClientY = ev.clientY;
+          origX = node.x;
+          origY = node.y;
+          if (el.setPointerCapture) {
+            try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+          }
+        });
+
+        el.addEventListener('click', function () {
+          if (moved) {
+            moved = false;
+            return;
+          }
+          onFlowNodeSelect(node);
+        });
+
+        el.addEventListener('pointermove', function (ev) {
+          if (!dragging) return;
+          var dx = (ev.clientX - startClientX) / flowState.zoom;
+          var dy = (ev.clientY - startClientY) / flowState.zoom;
+          if (!moved && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+            moved = true;
+            el.classList.add('is-dragging');
+          }
+          if (!moved) return;
+          node.x = Math.max(8, Math.min(FLOW_W - node.w - 8, Math.round(origX + dx)));
+          node.y = Math.max(36, Math.min(FLOW_H - node.h - 42, Math.round(origY + dy)));
+          el.style.left = node.x + 'px';
+          el.style.top = node.y + 'px';
+          updateFlowEdgePathsFast();
+        });
+
+        function endDrag(ev) {
+          if (!dragging) return;
+          dragging = false;
+          el.classList.remove('is-dragging');
+          if (el.releasePointerCapture) {
+            try { el.releasePointerCapture(ev.pointerId); } catch (e) {}
+          }
+        }
+
+        el.addEventListener('pointerup', endDrag);
+        el.addEventListener('pointercancel', endDrag);
+        el.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            onFlowNodeSelect(node);
+          }
+        });
+
+        layer.appendChild(el);
+        flowState.nodeEls[node.id] = el;
+      })(FLOW_NODES_DEFAULT[i]);
+    }
+  }
+
+  function onFlowNodeSelect(node) {
+    renderStep(node.stage);
+    if (node.id === 'n8') {
+      setFlowNarration(
+        '安全兜底规则：自动查错修满 3 轮或找茬打回 2 轮仍没解决，AI 会立刻停手并把卡点原话交给你拍板，绝不死循环瞎改。',
+        '人工拍板兜底',
+        'amber',
+        false
+      );
+    } else if (node.id === 'n4a' || node.id === 'n4b' || node.id === 'n4c') {
+      setFlowNarration(
+        '第 4 步「' + node.title + '」并行通道：三路各自独立负责文件与验收点，互不踩踏，效率直接翻倍。',
+        node.code,
+        'sapphire',
+        false
+      );
+    } else if (node.id === 'n7') {
+      setFlowNarration(
+        '第 7 步「验收成功 · 交付」：零硬伤正式交稿，同时把这次踩过的坑和好做法存成模板，下次直接复用。',
+        '最终交付',
+        'emerald',
+        false
+      );
+    } else {
+      setFlowNarration(
+        '已展开' + node.code + '「' + node.title + '」的详细做法与沟通话术，向下滚动即可一键复制。',
+        node.code,
+        'sapphire',
+        false
+      );
+    }
+  }
+
+  function setFlowZoom(z) {
+    var clamped = Math.max(0.32, Math.min(1.3, Math.round(z * 100) / 100));
+    flowState.zoom = clamped;
+    var world = document.getElementById('flow-world');
+    var box = document.getElementById('flow-scale-box');
+    var readout = document.getElementById('flow-zoom-readout');
+    if (world) world.style.transform = 'scale(' + clamped + ')';
+    if (box) {
+      box.style.width = Math.round(FLOW_W * clamped) + 'px';
+      box.style.height = Math.round(FLOW_H * clamped) + 'px';
+    }
+    if (readout) readout.textContent = Math.round(clamped * 100) + '%';
+  }
+
+  function fitFlowToViewport(allowCompactOverview) {
+    var vp = document.getElementById('flow-viewport');
+    if (!vp) return;
+    var avail = vp.clientWidth - 8;
+    if (avail <= 0) return;
+    var exactRatio = Math.min(1, avail / FLOW_W);
+    if (allowCompactOverview) {
+      if (avail < 700 && Math.abs(flowState.zoom - exactRatio) < 0.04) {
+        setFlowZoom(0.72);
+      } else {
+        setFlowZoom(Math.max(0.34, exactRatio));
+      }
+      return;
+    }
+    setFlowZoom(avail < 700 ? 0.68 : Math.max(0.72, exactRatio));
+  }
+
+  function clearFlowSim(restoreIdleBanner) {
+    for (var i = 0; i < flowState.simTimers.length; i++) clearTimeout(flowState.simTimers[i]);
+    flowState.simTimers = [];
+    for (var r = 0; r < flowState.rafIds.length; r++) cancelAnimationFrame(flowState.rafIds[r]);
+    flowState.rafIds = [];
+    flowState.simMode = null;
+
+    var playSmooth = document.getElementById('btn-flow-play-smooth');
+    var playRework = document.getElementById('btn-flow-play-rework');
+    if (playSmooth) playSmooth.classList.remove('is-playing');
+    if (playRework) playRework.classList.remove('is-playing');
+
+    var zone = document.getElementById('flow-parallel-zone');
+    if (zone) zone.classList.remove('is-hot', 'is-rework');
+    var mZone = document.querySelector('.mflow-parallel-box');
+    if (mZone) mZone.classList.remove('is-rework');
+    var world = document.getElementById('flow-world');
+    if (world) world.classList.remove('is-simulating');
+
+    for (var nid in flowState.nodeEls) {
+      if (Object.prototype.hasOwnProperty.call(flowState.nodeEls, nid)) {
+        var el = flowState.nodeEls[nid];
+        el.classList.remove('sim-running', 'sim-warn', 'sim-reject', 'sim-done', 'sim-victory');
+        var stEl = el.querySelector('[data-node-status]');
+        if (stEl) stEl.textContent = flowState.nodes[nid].defaultStatus;
+      }
+    }
+    var mCards = document.querySelectorAll('.mflow-card');
+    for (var mc = 0; mc < mCards.length; mc++) {
+      var mnid = mCards[mc].getAttribute('data-node-id');
+      mCards[mc].classList.remove('sim-running', 'sim-warn', 'sim-reject', 'sim-done', 'sim-victory');
+      var mst = mCards[mc].querySelector('[data-m-status]');
+      if (mst && flowState.nodes[mnid]) mst.textContent = flowState.nodes[mnid].defaultStatus;
+    }
+
+    for (var eid in flowState.edgePathEls) {
+      if (Object.prototype.hasOwnProperty.call(flowState.edgePathEls, eid)) {
+        var pe = flowState.edgePathEls[eid];
+        pe.classList.remove('is-active', 'is-done');
+        var origEdge = null;
+        for (var k = 0; k < FLOW_EDGES.length; k++) {
+          if (FLOW_EDGES[k].id === eid) { origEdge = FLOW_EDGES[k]; break; }
+        }
+        if (origEdge) pe.setAttribute('marker-end', 'url(#f-arr-' + origEdge.kind + ')');
+      }
+    }
+    var litLabels = document.querySelectorAll('[data-edge-label].is-lit');
+    for (var ll = 0; ll < litLabels.length; ll++) litLabels[ll].classList.remove('is-lit');
+
+    if (flowState.particlesLayer) flowState.particlesLayer.innerHTML = '';
+
+    if (restoreIdleBanner) {
+      setFlowNarration(
+        getIdleNarrationText(),
+        '可拖动 · 可演示',
+        'sapphire',
+        false
+      );
+    }
+  }
+
+  function setNodeSimState(nodeId, stateCls, statusText) {
+    var el = flowState.nodeEls[nodeId];
+    if (el) {
+      el.classList.remove('sim-running', 'sim-warn', 'sim-reject', 'sim-done', 'sim-victory');
+      if (stateCls) el.classList.add(stateCls);
+      var st = el.querySelector('[data-node-status]');
+      if (st && statusText) st.textContent = statusText;
+    }
+    var mEl = document.querySelector('.mflow-card[data-node-id="' + nodeId + '"]');
+    if (mEl) {
+      mEl.classList.remove('sim-running', 'sim-warn', 'sim-reject', 'sim-done', 'sim-victory');
+      if (stateCls) mEl.classList.add(stateCls);
+      var mst = mEl.querySelector('[data-m-status]');
+      if (mst && statusText) mst.textContent = statusText;
+    }
+  }
+
+  function animateEdgePulse(edgeId, color, durationMs, keepDone) {
+    var pathEl = flowState.edgePathEls[edgeId];
+    if (!pathEl || !flowState.particlesLayer) return;
+    pathEl.classList.add('is-active');
+    var lblEl = document.querySelector('[data-edge-label="' + edgeId + '"]');
+    if (lblEl) lblEl.classList.add('is-lit');
+    if (pathEl.classList.contains('edge-main')) {
+      pathEl.setAttribute('marker-end', 'url(#f-arr-main-hot)');
+    }
+
+    var totalLen = pathEl.getTotalLength();
+    var halo = createSvgEl('circle', { r: 9, fill: color, opacity: 0.28 });
+    var orb = createSvgEl('circle', { r: 4.8, fill: color, stroke: '#FFFFFF', 'stroke-width': 1.6 });
+    flowState.particlesLayer.appendChild(halo);
+    flowState.particlesLayer.appendChild(orb);
+
+    var start = null;
+    function tick(ts) {
+      if (start === null) start = ts;
+      var raw = Math.min(1, (ts - start) / durationMs);
+      var eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+      var pt = pathEl.getPointAtLength(eased * totalLen);
+      halo.setAttribute('cx', pt.x.toFixed(1));
+      halo.setAttribute('cy', pt.y.toFixed(1));
+      orb.setAttribute('cx', pt.x.toFixed(1));
+      orb.setAttribute('cy', pt.y.toFixed(1));
+      if (raw < 1) {
+        var id = requestAnimationFrame(tick);
+        flowState.rafIds.push(id);
+      } else {
+        if (halo.parentNode) halo.parentNode.removeChild(halo);
+        if (orb.parentNode) orb.parentNode.removeChild(orb);
+        pathEl.classList.remove('is-active');
+        if (keepDone) pathEl.classList.add('is-done');
+        else if (lblEl) lblEl.classList.remove('is-lit');
+      }
+    }
+    var firstId = requestAnimationFrame(tick);
+    flowState.rafIds.push(firstId);
+  }
+
+  function runFlowSimulation(mode) {
+    clearFlowSim(false);
+    flowState.simMode = mode;
+
+    var world = document.getElementById('flow-world');
+    if (world) world.classList.add('is-simulating');
+
+    var playSmooth = document.getElementById('btn-flow-play-smooth');
+    var playRework = document.getElementById('btn-flow-play-rework');
+    if (mode === 'smooth' && playSmooth) playSmooth.classList.add('is-playing');
+    if (mode === 'rework' && playRework) playRework.classList.add('is-playing');
+
+    var zone = document.getElementById('flow-parallel-zone');
+    var mZone = document.querySelector('.mflow-parallel-box');
+    var steps = [];
+
+    if (mode === 'smooth') {
+      steps = [
+        { t: 0, fn: function () {
+          renderStep('1');
+          setNodeSimState('n1', 'sim-running', '进行中');
+          setFlowNarration('第 1 步 · 先看全貌：找出容易漏掉的地方，参考现成好做法，不闷头走弯路。', '顺利演示 1/7', 'sapphire', true);
+        }},
+        { t: 1050, fn: function () {
+          setNodeSimState('n1', 'sim-done', '已通过');
+          animateEdgePulse('e_1_2', '#1D4ED8', 650, true);
+          renderStep('2');
+          setNodeSimState('n2', 'sim-running', '进行中');
+          setFlowNarration('第 2 步 · 立好规矩：先把要求和不能踩的线写清楚，避免做到后面越改越乱。', '顺利演示 2/7', 'sapphire', true);
+        }},
+        { t: 2150, fn: function () {
+          setNodeSimState('n2', 'sim-done', '已通过');
+          animateEdgePulse('e_2_3', '#1D4ED8', 650, true);
+          renderStep('3');
+          setNodeSimState('n3', 'sim-running', '进行中');
+          setFlowNarration('第 3 步 · 定好样子：先敲定风格、排版和交付标准，消灭半路推倒重来。', '顺利演示 3/7', 'sapphire', true);
+        }},
+        { t: 3250, fn: function () {
+          setNodeSimState('n3', 'sim-done', '已通过');
+          if (zone) zone.classList.add('is-hot');
+          animateEdgePulse('e_3_4a', '#1D4ED8', 780, true);
+          animateEdgePulse('e_3_4b', '#1D4ED8', 780, true);
+          animateEdgePulse('e_3_4c', '#1D4ED8', 780, true);
+          renderStep('4');
+          setNodeSimState('n4a', 'sim-running', '制作中');
+          setNodeSimState('n4b', 'sim-running', '制作中');
+          setNodeSimState('n4c', 'sim-running', '准备中');
+          setFlowNarration('第 4 步 · 三路同时推进：核心功能、界面体验和检查清单一起做，互不耽误！', '顺利演示 4/7', 'sapphire', true);
+        }},
+        { t: 4700, fn: function () {
+          if (zone) zone.classList.remove('is-hot');
+          setNodeSimState('n4a', 'sim-done', '已完成');
+          setNodeSimState('n4b', 'sim-done', '已完成');
+          setNodeSimState('n4c', 'sim-done', '已完成');
+          animateEdgePulse('e_4a_5', '#1D4ED8', 750, true);
+          animateEdgePulse('e_4b_5', '#1D4ED8', 750, true);
+          animateEdgePulse('e_4c_5', '#1D4ED8', 750, true);
+          renderStep('5');
+          setNodeSimState('n5', 'sim-running', '检查中');
+          setFlowNarration('第 5 步 · 自动检查：三路汇合后先自动跑一遍全面检查，把低级错误拦下来。', '顺利演示 5/7', 'sapphire', true);
+        }},
+        { t: 6050, fn: function () {
+          setNodeSimState('n5', 'sim-done', '全部通过');
+          animateEdgePulse('e_5_6', '#1D4ED8', 700, true);
+          renderStep('6');
+          setNodeSimState('n6', 'sim-running', '把关中');
+          setFlowNarration('第 6 步 · 找茬把关：换独立挑剔视角从头到尾严查，并亲眼核对实际成品图。', '顺利演示 6/7', 'sapphire', true);
+        }},
+        { t: 7450, fn: function () {
+          setNodeSimState('n6', 'sim-done', '检查通过');
+          animateEdgePulse('e_6_7', '#059669', 780, true);
+          renderStep('7');
+          setNodeSimState('n7', 'sim-victory', '正式交付');
+          setFlowNarration('第 7 步 · 验收交付！没有严重问题，正式交稿，并把好办法留下来下次直接复用。', '正式交付', 'emerald', false);
+        }},
+        { t: 8400, fn: function () {
+          animateEdgePulse('e_7_3', '#3B82F6', 1100, false);
+          if (playSmooth) playSmooth.classList.remove('is-playing');
+        }}
+      ];
+    } else {
+      steps = [
+        { t: 0, fn: function () {
+          renderStep('1');
+          setNodeSimState('n1', 'sim-done', '已通过');
+          setNodeSimState('n2', 'sim-done', '已通过');
+          setNodeSimState('n3', 'sim-done', '已通过');
+          if (zone) zone.classList.add('is-hot');
+          animateEdgePulse('e_3_4a', '#1D4ED8', 620, true);
+          animateEdgePulse('e_3_4b', '#1D4ED8', 620, true);
+          animateEdgePulse('e_3_4c', '#1D4ED8', 620, true);
+          renderStep('4');
+          setNodeSimState('n4a', 'sim-running', '初版制作');
+          setNodeSimState('n4b', 'sim-running', '初版制作');
+          setNodeSimState('n4c', 'sim-running', '初版制作');
+          setFlowNarration('初版三路同时做好，正准备送进第 5 步做自动检查…', '返工演示 1/7', 'sapphire', true);
+        }},
+        { t: 1350, fn: function () {
+          if (zone) zone.classList.remove('is-hot');
+          animateEdgePulse('e_4a_5', '#1D4ED8', 650, true);
+          animateEdgePulse('e_4b_5', '#1D4ED8', 650, true);
+          animateEdgePulse('e_4c_5', '#1D4ED8', 650, true);
+          renderStep('5');
+          setNodeSimState('n5', 'sim-warn', '发现报错');
+          setFlowNarration('第 5 步拦下：自动检查发现 2 处细节报错，不带病往下走，立刻退回第 4 步自己改！', '自动重改 1/3', 'amber', true);
+        }},
+        { t: 2850, fn: function () {
+          animateEdgePulse('e_5_4', '#D97706', 850, false);
+          if (zone) zone.classList.add('is-hot');
+          renderStep('4');
+          setNodeSimState('n4a', 'sim-warn', '修改中');
+          setNodeSimState('n4b', 'sim-done', '正常');
+          setNodeSimState('n4c', 'sim-warn', '补充检查');
+          setFlowNarration('沿顶部橙色线路退回第 4 步：把报错原因彻底改好，再重新检查！', '自动重改 1/3', 'amber', true);
+        }},
+        { t: 4400, fn: function () {
+          if (zone) zone.classList.remove('is-hot');
+          setNodeSimState('n4a', 'sim-done', '已改好');
+          setNodeSimState('n4c', 'sim-done', '已补齐');
+          animateEdgePulse('e_4a_5', '#1D4ED8', 620, true);
+          renderStep('5');
+          setNodeSimState('n5', 'sim-done', '复查通过');
+          setFlowNarration('再检查一遍全部通过！现在送进第 6 步，换个人严格把关。', '送去把关', 'sapphire', true);
+        }},
+        { t: 5750, fn: function () {
+          animateEdgePulse('e_5_6', '#1D4ED8', 650, true);
+          renderStep('6');
+          setNodeSimState('n6', 'sim-reject', '发现问题');
+          setFlowNarration('第 6 步红灯拦下：检查发现界面不够顺手！绝不糊弄过关，退回第 4 步重做。', '退回重做 1/2', 'rose', true);
+        }},
+        { t: 7400, fn: function () {
+          animateEdgePulse('e_6_4', '#E11D48', 920, false);
+          if (zone) zone.classList.add('is-rework');
+          if (mZone) mZone.classList.add('is-rework');
+          renderStep('4');
+          setNodeSimState('n4a', 'sim-done', '正常');
+          setNodeSimState('n4b', 'sim-reject', '退回重做');
+          setNodeSimState('n4c', 'sim-reject', '重新核对');
+          setFlowNarration('检查发现了问题，退回第 4 步：重新调整界面并对照清单再检查一遍！', '退回重做 1/2', 'rose', true);
+        }},
+        { t: 9200, fn: function () {
+          if (zone) zone.classList.remove('is-rework');
+          if (mZone) mZone.classList.remove('is-rework');
+          setNodeSimState('n4b', 'sim-done', '已调整');
+          setNodeSimState('n4c', 'sim-done', '已核对');
+          animateEdgePulse('e_4b_5', '#1D4ED8', 620, true);
+          animateEdgePulse('e_4c_5', '#1D4ED8', 620, true);
+          setNodeSimState('n5', 'sim-done', '复查通过');
+          setFlowNarration('改完后再过一遍第 5 步自动检查，确认没有改出新毛病…', '再次检查', 'sapphire', true);
+        }},
+        { t: 10550, fn: function () {
+          animateEdgePulse('e_5_6', '#1D4ED8', 620, true);
+          renderStep('6');
+          setNodeSimState('n6', 'sim-done', '复核通过');
+          setFlowNarration('第 6 步再次严查没有严重问题！绿灯放行，正式验收交付！', '绿灯放行', 'emerald', true);
+        }},
+        { t: 11850, fn: function () {
+          animateEdgePulse('e_6_7', '#059669', 780, true);
+          renderStep('7');
+          setNodeSimState('n7', 'sim-victory', '正式交付');
+          setFlowNarration('经过自动重改与严查返工，最终没有严重问题正式交付！成品才真正靠谱。', '正式交付', 'emerald', false);
+          if (playRework) playRework.classList.remove('is-playing');
+        }}
+      ];
+    }
+
+    for (var s = 0; s < steps.length; s++) {
+      (function (item) {
+        var tid = setTimeout(item.fn, item.t);
+        flowState.simTimers.push(tid);
+      })(steps[s]);
+    }
+  }
+
+  function escapeXml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function buildLandscapeFlowSvg() {
+    var parts = [];
+    parts.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + FLOW_W + ' ' + (FLOW_H + 34) + '" width="' + FLOW_W + '" height="' + (FLOW_H + 34) + '">');
+    parts.push('<defs>');
+    var mk = [
+      ['exp-main', '#1D4ED8'],
+      ['exp-autofix', '#D97706'],
+      ['exp-reject', '#E11D48'],
+      ['exp-pass', '#059669'],
+      ['exp-escalate', '#D97706'],
+      ['exp-reuse', '#3B82F6']
+    ];
+    for (var m = 0; m < mk.length; m++) {
+      parts.push('<marker id="' + mk[m][0] + '" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="' + mk[m][1] + '"/></marker>');
+    }
+    parts.push('</defs>');
+    parts.push('<rect width="' + FLOW_W + '" height="' + (FLOW_H + 34) + '" rx="20" fill="#F8FAFE"/>');
+
+    var a = flowState.nodes.n4a;
+    var b = flowState.nodes.n4b;
+    var c = flowState.nodes.n4c;
+    var zx = Math.min(a.x, b.x, c.x) - 14;
+    var zy = Math.min(a.y, b.y, c.y) - 46;
+    var zw = Math.max(a.x + a.w, b.x + b.w, c.x + c.w) + 14 - zx;
+    var zh = Math.max(a.y + a.h, b.y + b.h, c.y + c.h) + 14 - zy;
+    parts.push('<rect x="' + zx + '" y="' + zy + '" width="' + zw + '" height="' + zh + '" rx="18" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="6 4"/>');
+    parts.push('<text x="' + (zx + 14) + '" y="' + (zy + 26) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="800" fill="#1D4ED8">第 4 步 · 三路同时推进</text>');
+
+    var strokeMap = { main: '#3B82F6', autofix: '#D97706', reject: '#E11D48', pass: '#059669', escalate: '#D97706', reuse: '#60A5FA' };
+    for (var i = 0; i < FLOW_EDGES.length; i++) {
+      var e = FLOW_EDGES[i];
+      var g = computeEdgeGeometry(e);
+      var dash = (e.kind === 'main' || e.kind === 'pass') ? '' : ' stroke-dasharray="6 4"';
+      parts.push('<path d="' + g.d + '" fill="none" stroke="' + strokeMap[e.kind] + '" stroke-width="2.4"' + dash + ' marker-end="url(#exp-' + e.kind + ')"/>');
+      if (e.label) {
+        var st = getEdgePillStyle(e.kind);
+        var pw = Math.max(54, e.label.length * 11.4 + 18);
+        parts.push('<rect x="' + (g.lx - pw / 2).toFixed(1) + '" y="' + (g.ly - 11).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="22" rx="11" fill="' + st.fill + '" stroke="' + st.stroke + '" stroke-width="1.1"/>');
+        parts.push('<text x="' + g.lx.toFixed(1) + '" y="' + (g.ly + 4.2).toFixed(1) + '" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="' + st.text + '">' + escapeXml(e.label) + '</text>');
+      }
+    }
+
+    var accentMap = { sapphire: '#1D4ED8', indigo: '#4338CA', sky: '#0284C7', amber: '#D97706', rose: '#E11D48', emerald: '#059669' };
+    for (var j = 0; j < FLOW_NODES_DEFAULT.length; j++) {
+      var n = flowState.nodes[FLOW_NODES_DEFAULT[j].id];
+      var acc = accentMap[n.tone] || '#1D4ED8';
+      var bg = n.tone === 'emerald' ? '#ECFDF5' : (n.tone === 'amber' ? '#FFFDF2' : '#FFFFFF');
+      parts.push('<rect x="' + n.x + '" y="' + n.y + '" width="' + n.w + '" height="' + n.h + '" rx="15" fill="' + bg + '" stroke="' + acc + '" stroke-width="1.6"/>');
+      parts.push('<rect x="' + (n.x + 14) + '" y="' + n.y + '" width="' + (n.w - 28) + '" height="3.5" rx="2" fill="' + acc + '"/>');
+      parts.push('<text x="' + (n.x + 14) + '" y="' + (n.y + 28) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="800" fill="' + acc + '">' + escapeXml(n.code) + '</text>');
+      parts.push('<text x="' + (n.x + 14) + '" y="' + (n.y + 52) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="800" fill="#0F172A">' + escapeXml(n.title) + '</text>');
+      parts.push('<text x="' + (n.x + 14) + '" y="' + (n.y + 76) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" fill="#475569">' + escapeXml(n.desc) + '</text>');
+    }
+
+    parts.push('<text x="20" y="' + (FLOW_H + 18) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#64748B">智枢 · 从一个想法到成品交付 全景流程图</text>');
+    parts.push('</svg>');
+    return { svg: parts.join('\n'), w: FLOW_W, h: FLOW_H + 34 };
+  }
+
+  function buildPortraitFlowSvg() {
+    var W = 750;
+    var H = 1520;
+    var p = [];
+    p.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">');
+    p.push('<rect width="' + W + '" height="' + H + '" fill="#F8FAFE"/>');
+    p.push('<rect x="28" y="24" width="694" height="92" rx="20" fill="#1D4ED8"/>');
+    p.push('<text x="56" y="64" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">智枢 · 从一个想法，到成品交付</text>');
+    p.push('<text x="56" y="96" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#DBEAFE">三路同时做 · 有错自动改 · 严查不放水 · 没有严重问题才交付</text>');
+
+    var accentMap = { sapphire: '#1D4ED8', amber: '#D97706', rose: '#E11D48', emerald: '#059669' };
+    var bgMap = { sapphire: '#FFFFFF', amber: '#FFFDF2', rose: '#FFFFFF', emerald: '#ECFDF5' };
+
+    function drawCard(id, x, y, w, h) {
+      var n = flowState.nodes[id];
+      var acc = accentMap[n.tone] || '#1D4ED8';
+      var bg = bgMap[n.tone] || '#FFFFFF';
+      p.push('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="18" fill="' + bg + '" stroke="' + acc + '" stroke-width="2.2"/>');
+      p.push('<rect x="' + (x + 18) + '" y="' + y + '" width="' + (w - 36) + '" height="5" rx="2.5" fill="' + acc + '"/>');
+      p.push('<text x="' + (x + 22) + '" y="' + (y + 34) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="800" fill="' + acc + '">' + escapeXml(n.code) + '</text>');
+      p.push('<text x="' + (x + 150) + '" y="' + (y + 35) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="800" fill="#0F172A">' + escapeXml(n.title) + '</text>');
+      p.push('<text x="' + (x + 22) + '" y="' + (y + 68) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18.5" fill="#475569">' + escapeXml(n.desc) + '</text>');
+    }
+
+    function drawArrowDown(y1, y2, label, color) {
+      p.push('<line x1="375" y1="' + y1 + '" x2="375" y2="' + (y2 - 8) + '" stroke="' + color + '" stroke-width="3"/>');
+      p.push('<polygon points="367,' + (y2 - 10) + ' 383,' + (y2 - 10) + ' 375,' + y2 + '" fill="' + color + '"/>');
+      if (label) {
+        var pw = label.length * 16 + 28;
+        p.push('<rect x="' + (375 - pw / 2) + '" y="' + ((y1 + y2) / 2 - 15) + '" width="' + pw + '" height="28" rx="14" fill="#FFFFFF" stroke="' + color + '" stroke-width="1.5"/>');
+        p.push('<text x="375" y="' + ((y1 + y2) / 2 + 5) + '" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="' + color + '">' + escapeXml(label) + '</text>');
+      }
+    }
+
+    drawCard('n1', 40, 144, 670, 88);
+    drawArrowDown(232, 278, '定清方向', '#1D4ED8');
+    drawCard('n2', 40, 278, 670, 88);
+    drawArrowDown(366, 412, '写明底线', '#1D4ED8');
+    drawCard('n3', 40, 412, 670, 88);
+    drawArrowDown(500, 548, '分头同时开工', '#1D4ED8');
+
+    p.push('<rect x="34" y="548" width="682" height="328" rx="22" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2" stroke-dasharray="8 6"/>');
+    p.push('<text x="56" y="582" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="800" fill="#1D4ED8">第 4 步 · 三路同时推进（互不打架）</text>');
+    drawCard('n4a', 54, 600, 642, 82);
+    drawCard('n4b', 54, 692, 642, 82);
+    drawCard('n4c', 54, 784, 642, 82);
+
+    drawArrowDown(876, 924, '汇合送去检查', '#1D4ED8');
+    drawCard('n5', 40, 924, 670, 88);
+    p.push('<rect x="52" y="1020" width="646" height="36" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>');
+    p.push('<text x="375" y="1044" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="800" fill="#92400E">↑ 发现报错：自动退回第 4 步重改（最多 3 次，超限立刻找你定）</text>');
+
+    drawArrowDown(1056, 1106, '检查通过 · 送去把关', '#1D4ED8');
+    drawCard('n6', 40, 1106, 670, 88);
+    p.push('<rect x="52" y="1202" width="646" height="36" rx="12" fill="#FFE4E6" stroke="#FB7185" stroke-width="1.5"/>');
+    p.push('<text x="375" y="1226" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="800" fill="#BE123C">↑ 发现问题：直接退回第 4 步重做（最多 2 次，超限立刻找你定）</text>');
+
+    drawArrowDown(1238, 1290, '检查通过 · 正式交付', '#059669');
+    drawCard('n7', 40, 1290, 670, 96);
+
+    p.push('<rect x="40" y="1406" width="670" height="44" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>');
+    p.push('<text x="375" y="1434" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#1D4ED8">把好办法留下来，下次做同类事情直接复用</text>');
+    p.push('<text x="375" y="1490" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748B">智枢 · 手机微信打开即用 · 长按可保存转发</text>');
+    p.push('</svg>');
+    return { svg: p.join('\n'), w: W, h: H };
+  }
+
+  function renderModalFlowImage(orientation) {
+    var modal = document.getElementById('flow-export-modal');
+    var imgEl = document.getElementById('flow-modal-img');
+    var resEl = document.getElementById('flow-modal-res');
+    var btnP = document.getElementById('btn-modal-portrait');
+    var btnL = document.getElementById('btn-modal-landscape');
+    if (!modal || !imgEl) return;
+
+    var isPort = orientation === 'portrait';
+    if (btnP) btnP.classList.toggle('is-active', isPort);
+    if (btnL) btnL.classList.toggle('is-active', !isPort);
+
+    var built = isPort ? buildPortraitFlowSvg() : buildLandscapeFlowSvg();
+    var scale = 2;
+    if (resEl) resEl.textContent = (isPort ? '高清竖版 ' : '高清横版 ') + (built.w * scale) + '×' + (built.h * scale);
+
+    var dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(built.svg);
+    var tmp = new Image();
+    tmp.onload = function () {
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = built.w * scale;
+        canvas.height = built.h * scale;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#F8FAFE';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(tmp, 0, 0, canvas.width, canvas.height);
+        imgEl.src = canvas.toDataURL('image/png');
+      } catch (e) {
+        imgEl.src = dataUri;
+      }
+      modal.classList.add('is-open');
+    };
+    tmp.onerror = function () {
+      imgEl.src = dataUri;
+      modal.classList.add('is-open');
+    };
+    tmp.src = dataUri;
+  }
+
+  function exportFlowSvgFile() {
+    if (IS_WECHAT || window.innerWidth <= 720) {
+      renderModalFlowImage('portrait');
+      return;
+    }
+    var built = buildLandscapeFlowSvg();
+    var data = getUserInputs();
+    downloadTextFile(safeFilename(data.name, '智枢') + '_全景流程图.svg', built.svg);
+    showToast('已保存高清矢量流程图，可直接插入文档或发给同事');
+  }
+
+  function renderMobileVerticalFlow() {
+    var wrap = document.getElementById('flow-mobile-vertical');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+
+    function makeCard(id) {
+      var n = flowState.nodes[id];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mflow-card tone-' + n.tone + (n.stage === state.activeStepId && n.id !== 'n8' ? ' is-active' : '');
+      btn.setAttribute('data-node-id', n.id);
+      btn.setAttribute('data-stage', n.stage);
+      btn.innerHTML =
+        '<span class="mflow-head">' +
+          '<span class="mflow-code">' + n.code + '</span>' +
+          '<span class="mflow-status" data-m-status="' + n.id + '">' + n.defaultStatus + '</span>' +
+        '</span>' +
+        '<span class="mflow-title">' + n.title + '</span>' +
+        '<span class="mflow-desc">' + n.desc + '</span>';
+      btn.addEventListener('click', function () {
+        onFlowNodeSelect(n);
+      });
+      return btn;
+    }
+
+    function makeConn(text, isGreen) {
+      var d = document.createElement('div');
+      d.className = 'mflow-connector' + (isGreen ? ' is-emerald' : '');
+      d.textContent = '↓ ' + text;
+      return d;
+    }
+
+    function makeBanner(text, cls) {
+      var b = document.createElement('div');
+      b.className = 'mflow-loop-banner ' + cls;
+      b.textContent = text;
+      return b;
+    }
+
+    wrap.appendChild(makeCard('n1'));
+    wrap.appendChild(makeConn('定清方向', false));
+    wrap.appendChild(makeCard('n2'));
+    wrap.appendChild(makeConn('写明底线', false));
+    wrap.appendChild(makeCard('n3'));
+    wrap.appendChild(makeConn('分头同时开工', false));
+
+    var pBox = document.createElement('div');
+    pBox.className = 'mflow-parallel-box';
+    pBox.id = 'mflow-parallel-box';
+    var pTitle = document.createElement('div');
+    pTitle.className = 'mflow-parallel-title';
+    pTitle.textContent = '第 4 步 · 三路同时推进';
+    pBox.appendChild(pTitle);
+    pBox.appendChild(makeCard('n4a'));
+    pBox.appendChild(makeCard('n4b'));
+    pBox.appendChild(makeCard('n4c'));
+    wrap.appendChild(pBox);
+
+    wrap.appendChild(makeConn('汇合送去检查', false));
+    wrap.appendChild(makeCard('n5'));
+    wrap.appendChild(makeBanner('↑ 发现报错：自动退回第 4 步重改（最多 3 次）', 'is-amber'));
+
+    wrap.appendChild(makeConn('检查通过 · 送去把关', false));
+    wrap.appendChild(makeCard('n6'));
+    wrap.appendChild(makeBanner('↑ 发现问题：直接退回第 4 步重做（最多 2 次）', 'is-rose'));
+
+    wrap.appendChild(makeConn('检查通过 · 正式交付', true));
+    wrap.appendChild(makeCard('n7'));
+    wrap.appendChild(makeBanner('把好办法留下来，下次做同类事情直接复用', 'is-blue'));
+    wrap.appendChild(makeConn('一直改不好怎么办', false));
+    wrap.appendChild(makeCard('n8'));
+  }
+
+  function getIdleNarrationText() {
+    if (IS_TOUCH_DEVICE || window.innerWidth <= 640) {
+      return '点击任意步骤卡片查看下方详解与话术，或点上方按钮看全过程演示。';
+    }
+    return '点卡片查看下方详解与话术，电脑上可按住卡片拖动排布，或点上方按钮看演示。';
+  }
+
+  function initFlowStudio() {
+    cloneFlowDefaults();
+    renderFlowNodes();
+    renderFlowEdges();
+    renderMobileVerticalFlow();
+    fitFlowToViewport(false);
+    setFlowNarration(getIdleNarrationText(), '可拖动 · 可演示', 'sapphire', false);
   }
 
   function renderPrintTable() {
@@ -3833,25 +5818,106 @@ h2 {
       });
     }
 
-    /* Roadmap interactions */
-    var nodes = document.querySelectorAll('.stage-node');
-    for (var n = 0; n < nodes.length; n++) {
-      nodes[n].addEventListener('click', function () {
-        renderStep(this.getAttribute('data-stage'));
+    /* Interactive Flow Studio toolbar interactions */
+    var btnSmooth = document.getElementById('btn-flow-play-smooth');
+    if (btnSmooth) {
+      btnSmooth.addEventListener('click', function () {
+        runFlowSimulation('smooth');
       });
-      nodes[n].addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          renderStep(this.getAttribute('data-stage'));
-        } else if (ev.key === 'ArrowRight') {
-          ev.preventDefault();
-          var nextIdx = Math.min(STEPS.length - 1, getStepIndex(state.activeStepId) + 1);
-          renderStep(STEPS[nextIdx].id);
-        } else if (ev.key === 'ArrowLeft') {
-          ev.preventDefault();
-          var prevIdx = Math.max(0, getStepIndex(state.activeStepId) - 1);
-          renderStep(STEPS[prevIdx].id);
-        }
+    }
+
+    var btnRework = document.getElementById('btn-flow-play-rework');
+    if (btnRework) {
+      btnRework.addEventListener('click', function () {
+        runFlowSimulation('rework');
+      });
+    }
+
+    var btnStop = document.getElementById('btn-flow-stop');
+    if (btnStop) {
+      btnStop.addEventListener('click', function () {
+        clearFlowSim(true);
+        showToast('已重置流程演示状态');
+      });
+    }
+
+    var btnZoomIn = document.getElementById('btn-flow-zoom-in');
+    if (btnZoomIn) {
+      btnZoomIn.addEventListener('click', function () {
+        setFlowZoom(flowState.zoom + 0.1);
+      });
+    }
+
+    var btnZoomOut = document.getElementById('btn-flow-zoom-out');
+    if (btnZoomOut) {
+      btnZoomOut.addEventListener('click', function () {
+        setFlowZoom(flowState.zoom - 0.1);
+      });
+    }
+
+    var btnFit = document.getElementById('btn-flow-fit');
+    if (btnFit) {
+      btnFit.addEventListener('click', function () {
+        fitFlowToViewport(true);
+        showToast('已为你切换最佳画布视野');
+      });
+    }
+
+    var btnModalClose = document.getElementById('btn-flow-modal-close');
+    var modalBackdrop = document.getElementById('flow-export-modal');
+    if (btnModalClose && modalBackdrop) {
+      btnModalClose.addEventListener('click', function () {
+        modalBackdrop.classList.remove('is-open');
+      });
+      modalBackdrop.addEventListener('click', function (ev) {
+        if (ev.target === modalBackdrop) modalBackdrop.classList.remove('is-open');
+      });
+    }
+
+    var btnModalP = document.getElementById('btn-modal-portrait');
+    var btnModalL = document.getElementById('btn-modal-landscape');
+    if (btnModalP) btnModalP.addEventListener('click', function () { renderModalFlowImage('portrait'); });
+    if (btnModalL) btnModalL.addEventListener('click', function () { renderModalFlowImage('landscape'); });
+
+    var btnMobVert = document.getElementById('btn-mobile-vertical');
+    var btnMobCanv = document.getElementById('btn-mobile-canvas');
+    var roadmapCard = document.getElementById('roadmap-card');
+    if (btnMobVert && btnMobCanv && roadmapCard) {
+      btnMobVert.addEventListener('click', function () {
+        roadmapCard.setAttribute('data-mobile-view', 'vertical');
+        btnMobVert.classList.add('is-active');
+        btnMobVert.setAttribute('aria-selected', 'true');
+        btnMobCanv.classList.remove('is-active');
+        btnMobCanv.setAttribute('aria-selected', 'false');
+      });
+      btnMobCanv.addEventListener('click', function () {
+        roadmapCard.setAttribute('data-mobile-view', 'canvas');
+        btnMobCanv.classList.add('is-active');
+        btnMobCanv.setAttribute('aria-selected', 'true');
+        btnMobVert.classList.remove('is-active');
+        btnMobVert.setAttribute('aria-selected', 'false');
+        fitFlowToViewport(false);
+      });
+    }
+
+    var btnResetLayout = document.getElementById('btn-flow-reset-layout');
+    if (btnResetLayout) {
+      btnResetLayout.addEventListener('click', function () {
+        clearFlowSim(false);
+        cloneFlowDefaults();
+        renderFlowNodes();
+        renderFlowEdges();
+        fitFlowToViewport();
+        renderStep(state.activeStepId);
+        setFlowNarration('已恢复默认标准排布，所有节点与连线已整齐对齐。', '已对齐', 'sapphire', false);
+        showToast('已恢复默认整齐排布');
+      });
+    }
+
+    var btnExportSvg = document.getElementById('btn-flow-export-svg');
+    if (btnExportSvg) {
+      btnExportSvg.addEventListener('click', function () {
+        exportFlowSvgFile();
       });
     }
 
@@ -3978,6 +6044,7 @@ h2 {
 
   /* Init */
   state.checkedMap = loadCheckedState();
+  initFlowStudio();
   renderPresets();
   applyPreset('web_tool', true);
   renderChecklist();
