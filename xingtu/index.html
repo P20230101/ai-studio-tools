@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%20width%3D%22256%22%20height%3D%22256%22%3E%3Ctitle%3E%E6%98%9F%E5%9B%BE%20%C2%B7%20%E4%B8%87%E8%83%BD%E5%85%A8%E6%99%AF%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE%3C%2Ftitle%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2256%22%20fill%3D%22%234338CA%22%2F%3E%3Cpath%20d%3D%22M%2080%2072.57%20L%20176%20128%20L%2080%20183.43%20Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M%2096%20100.28%20L%20144%20128%20L%2096%20155.72%20Z%22%20fill%3D%22%234338CA%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2272.57%22%20r%3D%2224%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22183.43%22%20r%3D%2224%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%22176%22%20cy%3D%22128%22%20r%3D%2228%22%20fill%3D%22%232DD4BF%22%2F%3E%3Ccircle%20cx%3D%22176%22%20cy%3D%22128%22%20r%3D%2210%22%20fill%3D%22%234338CA%22%2F%3E%3C%2Fsvg%3E" />
+  <title>星图 · 万能全景知识地图</title>
+  <style>
+    :root {
+      /* Royal Indigo & Aurora Mint Knowledge Atlas Palette (WCAG AA >= 4.5:1) */
+      --bg: #F6F7FB;
+      --card: #FFFFFF;
+      --subtle: #F8FAFF;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --ink-3: #475569;
+      --brand: #4338CA;
+      --brand-hover: #3730A3;
+      --brand-s: #EEF2FF;
+      --brand-b: #C7D2FE;
+      --mint: #0D9488;
+      --mint-deep: #0F766E;
+      --mint-bright: #2DD4BF;
+      --mint-s: #F0FDFA;
+      --mint-b: #99F6E4;
+      --line: #E2E7F3;
+      --line-strong: #CBD5E1;
+      --warn-bg: #FEF3C7;
+      --warn-ink: #92400E;
+      --warn-b: #FDE68A;
+      --err-bg: #FEF2F2;
+      --err-ink: #991B1B;
+      /* Mastery Heatmap Tokens (all >= 4.5:1 with paired text) */
+      --h0: #FFFFFF;
+      --h1: #FFFBEB;
+      --h2: #CCFBF1;
+      --h3: #0F766E;
+      --ring: #4338CA;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(30, 27, 75, 0.04), 0 6px 18px -10px rgba(67, 56, 202, 0.09);
+      --shadow-md: 0 12px 30px -8px rgba(30, 27, 75, 0.16);
+      --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.24);
+      --sans: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 85% 320px at 50% -60px, rgba(67, 56, 202, 0.075), transparent 72%);
+      color: var(--ink);
+      font: 14.5px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    /* Inline SVG Icon Alignment */
+    .ic {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: -0.2em;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ic-sm { width: 14px; height: 14px; }
+    .ic-lg { width: 18px; height: 18px; }
+
+    /* Sticky Editorial Header with Jewel Accent Ribbon */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .top::before {
+      content: "";
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #4338CA 0%, #6366F1 55%, #14B8A6 100%);
+    }
+    .top-in, .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: 20px;
+    }
+    .top-in {
+      padding-block: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .logo-svg {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.28);
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+    .logo-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .logo-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stat-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .desk-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .mob-actions {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+    .more-pop {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 7px);
+      min-width: 156px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 6px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 60;
+    }
+    .more-pop.open { display: flex; }
+    .more-item {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-align: left;
+    }
+    .more-item:hover { background: var(--brand-s); color: var(--brand); }
+
+    /* Pills & Buttons */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font: 700 13px/1.1 var(--sans);
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--brand-s);
+      color: var(--brand);
+      border: 1px solid var(--brand-b);
+      white-space: nowrap;
+    }
+    .pill.mint {
+      background: var(--mint-s);
+      color: var(--mint-deep);
+      border-color: var(--mint-b);
+    }
+    .pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-color: var(--warn-b);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-s);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
+      border-color: #4338CA;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -2px rgba(67, 56, 202, 0.34);
+    }
+    .btn.primary:hover {
+      background: linear-gradient(135deg, #3730A3 0%, #4338CA 100%);
+      border-color: #3730A3;
+      color: #FFFFFF;
+    }
+    .btn.danger {
+      color: var(--err-ink);
+      border-color: #FECACA;
+      background: var(--err-bg);
+    }
+    .btn.danger:hover {
+      background: #FEE2E2;
+      border-color: #F87171;
+      color: #7F1D1D;
+    }
+
+    .wrap { padding-block: 20px 92px; }
+
+    /* Topic Switcher */
+    .topics {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 7px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      box-shadow: var(--shadow-sm);
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+    .tbtn:hover { border-color: var(--brand-b); color: var(--brand); background: var(--brand-s); }
+    .tbtn.active {
+      background: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
+      border-color: #4338CA;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -5px rgba(67, 56, 202, 0.42);
+    }
+
+    /* Atmospheric Hero Summary + Activity Heatmap */
+    .hero {
+      background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 58%, #F0FDFA 100%);
+      border: 1px solid #D8E0F8;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(67, 56, 202, 0.05), 0 14px 32px -16px rgba(67, 56, 202, 0.14);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 700 13px/1.35 var(--sans);
+      letter-spacing: 0.01em;
+      color: var(--brand);
+      margin-bottom: 7px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--mint-bright);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22);
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: clamp(21px, 2.8vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+    .goal {
+      font-size: 14px;
+      color: var(--ink-2);
+      max-width: 84ch;
+    }
+    .ctrl-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 15px;
+    }
+    .helper {
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    .cal-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(67, 56, 202, 0.12);
+    }
+    .cal-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: #ECEFF7;
+      border: 1px solid rgba(67, 56, 202, 0.08);
+      display: inline-block;
+    }
+    .cal-cell.c1 { background: #99F6E4; border-color: rgba(13, 148, 136, 0.25); }
+    .cal-cell.c2 { background: #2DD4BF; border-color: rgba(13, 148, 136, 0.35); }
+    .cal-cell.c3 { background: #0F766E; border-color: #0F766E; }
+
+    /* Cross-Topic Review Banner */
+    .ebb {
+      background: linear-gradient(90deg, #FFFBEB 0%, #FFFDF5 100%);
+      border: 1px solid var(--warn-b);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px -4px rgba(180, 83, 9, 0.1);
+    }
+    .ebb-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--warn-ink);
+    }
+    .ebb-hd-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ebb-hd-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ebb-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .ebb-chips:empty { display: none; }
+    .echip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #F59E0B;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--warn-ink);
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .echip:hover {
+      background: #B45309;
+      color: #FFFFFF;
+      border-color: #B45309;
+    }
+
+    /* Main 2-Col Workspace */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .grid > * { min-width: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 13px;
+    }
+    .card-hd h2 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    /* Interactive Knowledge Atlas Canvas */
+    .dag-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: #FAFBFF;
+      background-image: radial-gradient(rgba(67, 56, 202, 0.13) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 1px solid #DCE3F4;
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+    .dag-svg {
+      width: 100%;
+      min-width: 500px;
+      height: auto;
+      display: block;
+    }
+    .dag-node {
+      cursor: pointer;
+      transition: opacity 180ms ease;
+    }
+    .dag-node.pruned { opacity: 0.22; }
+    .dag-node .node-box { transition: stroke 160ms ease, stroke-width 160ms ease; }
+    .dag-node:hover .node-box { stroke: var(--brand); stroke-width: 2; }
+    .dag-node.active .node-box { stroke: var(--brand); stroke-width: 2.4; }
+    .dag-edge {
+      stroke: #94A3B8;
+      stroke-width: 1.85;
+      fill: none;
+      transition: stroke 160ms ease, opacity 160ms ease;
+    }
+    .dag-edge.hi { stroke: var(--brand); stroke-width: 2.5; }
+    .dag-edge.back { stroke: #D97706; stroke-width: 2; stroke-dasharray: 5 3; }
+    .dag-edge.back.hi { stroke: #DC2626; stroke-width: 2.4; }
+    .dag-edge.dim { opacity: 0.18; }
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 13px;
+      color: var(--ink-3);
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+    }
+    .ldot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 5px;
+      vertical-align: -2px;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+    }
+
+    /* Active Recall + Live Blind-Spot Detector */
+    .rel-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #F5F7FF;
+      border-left: 3px solid var(--brand);
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin: 10px 0 14px;
+    }
+    .quiz {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .quiz-q {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--brand-hover);
+      margin-bottom: 10px;
+    }
+    .quiz-q .ic { margin-top: 3px; color: var(--brand); }
+    .recall {
+      width: 100%;
+      min-height: 88px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: #FFFFFF;
+      resize: vertical;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .recall:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12); }
+    .kw-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .kw {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .kw.hit { background: var(--mint-s); color: var(--mint-deep); border: 1px solid var(--mint-b); }
+    .kw.miss { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-b); }
+    .ans {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--mint-s);
+      border: 1px solid var(--mint-b);
+      font-size: 13.5px;
+      color: #115E59;
+      display: none;
+    }
+    .ans.show { display: block; }
+    .rates {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .rbtn {
+      min-height: 40px;
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .rbtn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-s);
+    }
+    .rbtn.active {
+      background: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
+      border-color: #4338CA;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -3px rgba(67, 56, 202, 0.38);
+    }
+    .next-tip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* Action Card Deliverable */
+    .deliv {
+      margin-top: 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFF 100%);
+      border: 1px solid var(--brand-b);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .deliv-pre {
+      margin-top: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Modals & Flashcard Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.54);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 75;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-hd h3 { font-size: 17.5px; font-weight: 800; color: var(--ink); }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      background: var(--card);
+    }
+    .icon-btn:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-s); }
+    .mtabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    .mtab {
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .mtab.active {
+      background: #FFFFFF;
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+    .field input, .field textarea {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      width: 100%;
+      font-size: 14px;
+      background: #FFFFFF;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12); }
+    .prompt-box {
+      background: linear-gradient(135deg, #EEF2FF 0%, #F8FAFF 65%, #F0FDFA 100%);
+      border: 1px solid var(--brand-b);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .prompt-pre {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      font: 13px/1.55 var(--mono);
+      color: var(--ink-2);
+      max-height: 150px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: none;
+    }
+    .prompt-pre.show { display: block; }
+    .modal-ft {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    /* Mobile Bottom 4-Tab Bar */
+    .mb-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .mb-nav-in {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .mbt {
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 4px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+    .mbt.active {
+      color: var(--brand);
+      background: var(--brand-s);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
+      background: #1E1B4B;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 90;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: none; }
+
+    @media (max-width: 820px) {
+      .top-in, .wrap { padding-inline: 14px; }
+      .top-in {
+        padding-block: 7px 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .top-brand-row {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .logo { gap: 8px; }
+      .logo-svg { width: 32px; height: 32px; border-radius: 8px; }
+      .logo-title { font-size: 16.5px; }
+      .logo-sub { display: none; }
+      .desk-actions { display: none; }
+      .mob-actions { display: flex; }
+      .mob-actions .btn { min-height: 32px; padding: 4px 10px; font-size: 13px; }
+      .top-right { width: 100%; }
+      .stat-strip {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .stat-strip .pill {
+        width: 100%;
+        padding: 4px 6px;
+        font-size: 13px;
+        gap: 4px;
+      }
+      .grid { grid-template-columns: 1fr; }
+      .mb-nav { display: block; }
+      .mb-hide { display: none !important; }
+      .rates { grid-template-columns: repeat(2, 1fr); }
+      .btn { min-height: 38px; padding: 5px 11px; }
+      .hero, .card, .deliv { padding: 16px; }
+      .wrap { padding-top: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    @media print {
+      .top, .topics, .ctrl-row, .ebb, .quiz, .rates, .mb-nav, .overlay, .toast { display: none !important; }
+      body { background: #FFFFFF; }
+      .card, .hero, .deliv { box-shadow: none; break-inside: avoid; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="top" id="topbar">
+    <div class="top-in">
+      <div class="top-brand-row">
+        <div class="logo">
+          <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="36" height="36" aria-hidden="true">
+  
+  <rect width="256" height="256" rx="56" fill="#4338CA"/>
+  <path d="M 80 72.57 L 176 128 L 80 183.43 Z" fill="#FFFFFF"/>
+  <path d="M 96 100.28 L 144 128 L 96 155.72 Z" fill="#4338CA"/>
+  <circle cx="80" cy="72.57" r="24" fill="#FFFFFF"/>
+  <circle cx="80" cy="183.43" r="24" fill="#FFFFFF"/>
+  <circle cx="176" cy="128" r="28" fill="#2DD4BF"/>
+  <circle cx="176" cy="128" r="10" fill="#4338CA"/>
+</svg>
+          <div class="logo-text">
+            <span class="logo-title">星图</span>
+            <span class="logo-sub">全景知识地图 · 陌生领域速通台</span>
+          </div>
+        </div>
+        <div class="mob-actions">
+          <button type="button" class="btn primary" onclick="openModal()">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>新建地图</span>
+          </button>
+          <button type="button" class="btn" id="b-more" aria-haspopup="true" aria-expanded="false" onclick="toggleMoreMenu(event)">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle><circle cx="5" cy="12" r="1.5"></circle></svg>
+            <span>更多</span>
+          </button>
+          <div class="more-pop" id="more-pop" role="menu">
+            <button type="button" class="more-item" role="menuitem" onclick="exportBackup()">
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>备份学习进度</span>
+            </button>
+            <button type="button" class="more-item" role="menuitem" onclick="closeMoreMenu();document.getElementById('restore-file').click()">
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <span>恢复学习进度</span>
+            </button>
+            <button type="button" class="more-item" role="menuitem" onclick="closeMoreMenu();window.print()">
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              <span>打印 / 存 PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="stat-strip">
+          <span class="pill" id="p-streak">连续 1 天</span>
+          <span class="pill mint" id="p-mastery">掌握 0%</span>
+          <span class="pill warn" id="p-due">待复习 0</span>
+        </div>
+        <div class="desk-actions">
+          <button type="button" class="btn primary" onclick="openModal()">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>新建地图</span>
+          </button>
+          <button type="button" class="btn" onclick="exportBackup()">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>备份</span>
+          </button>
+          <button type="button" class="btn" onclick="document.getElementById('restore-file').click()">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span>恢复</span>
+          </button>
+          <button type="button" class="btn" onclick="window.print()">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            <span>打印 / PDF</span>
+          </button>
+        </div>
+        <input type="file" id="restore-file" accept=".json" style="display:none" onchange="importBackup(this)" />
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="topics" id="topics-bar" aria-label="知识地图主题列表"></nav>
+
+    <section class="hero" data-pane="map">
+      <div class="eyebrow" id="t-eye"></div>
+      <h1 id="t-title"></h1>
+      <p class="goal" id="t-goal"></p>
+      <div class="ctrl-row">
+        <button type="button" class="btn" id="b-prune" onclick="togglePrune()">只看必学核心：关</button>
+        <button type="button" class="btn" onclick="simDay()">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 19 22 12 13 5 13 19"></polygon><polygon points="2 19 11 12 2 5 2 19"></polygon></svg>
+          <span>模拟明天</span>
+        </button>
+        <button type="button" class="btn" id="b-reset-day" style="display:none" onclick="resetSimDay()">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          <span>回到今天</span>
+        </button>
+        <button type="button" class="btn" onclick="exportMd()">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>导出学习笔记</span>
+        </button>
+        <button type="button" class="btn danger" id="b-del-topic" style="display:none" onclick="deleteCurrentTopic()">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          <span>删除当前地图</span>
+        </button>
+        <span class="helper" id="day-tip"></span>
+      </div>
+      <div class="cal-row" id="cal-row" title="近 28 天学习与复习足迹"></div>
+    </section>
+
+    <section class="ebb" id="ebb-sec" data-pane="review">
+      <div class="ebb-hd">
+        <div class="ebb-hd-left" id="ebb-title"></div>
+        <div class="ebb-hd-right">
+          <button type="button" class="btn primary" id="b-flash" style="display:none" onclick="openFlashcards()">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span>开始闪卡复习</span>
+          </button>
+          <span class="helper" style="color:var(--warn-ink)">科学记忆间隔：1 / 2 / 4 / 7 / 15 / 30 天</span>
+        </div>
+      </div>
+      <div class="ebb-chips" id="ebb-chips"></div>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="pane-map" data-pane="map">
+        <div class="card-hd">
+          <h2>知识全景图</h2>
+          <span class="helper" id="node-stat"></span>
+        </div>
+        <div class="dag-wrap">
+          <svg class="dag-svg" id="dag-svg" viewBox="0 0 640 340" role="img" aria-label="知识全景图"></svg>
+        </div>
+        <div class="legend">
+          <span><i class="ldot" style="background:var(--h0)"></i>0 还没学</span>
+          <span><i class="ldot" style="background:var(--h1)"></i>1 有印象</span>
+          <span><i class="ldot" style="background:var(--h2)"></i>2 能讲清</span>
+          <span><i class="ldot" style="background:var(--h3)"></i>3 已掌握</span>
+          <span style="margin-left:auto">点击任意卡片开始自测</span>
+        </div>
+      </section>
+
+      <section class="card" id="pane-study" data-pane="study"></section>
+    </div>
+
+    <section class="deliv" id="pane-deliv" data-pane="deliv">
+      <div class="card-hd" style="margin-bottom:4px">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px">学完立刻能用的行动卡</div>
+          <h2 id="d-title"></h2>
+        </div>
+        <button type="button" class="btn primary" onclick="copyDeliv()">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>一键复制</span>
+        </button>
+      </div>
+      <div class="deliv-pre" id="d-body"></div>
+    </section>
+  </main>
+
+  <nav class="mb-nav" aria-label="移动端导航">
+    <div class="mb-nav-in">
+      <button type="button" class="mbt active" data-tab="map" onclick="setMbTab('map')">
+        <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+        <span>全景图</span>
+      </button>
+      <button type="button" class="mbt" data-tab="study" onclick="setMbTab('study')">
+        <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>
+        <span>复述</span>
+      </button>
+      <button type="button" class="mbt" data-tab="review" onclick="setMbTab('review')">
+        <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>复习</span>
+      </button>
+      <button type="button" class="mbt" data-tab="deliv" onclick="setMbTab('deliv')">
+        <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"></path><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        <span>行动卡</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Full-Screen Flashcard Review Overlay -->
+  <div class="overlay" id="fc-bg" role="dialog" aria-modal="true" aria-label="闪卡复习" onclick="if(event.target===this)closeFlashcards()">
+    <div class="modal" id="fc-card"></div>
+  </div>
+
+  <!-- Create / Import New Map Modal -->
+  <div class="overlay" id="mbg" role="dialog" aria-modal="true" aria-label="新建学习地图" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-hd">
+        <h3>新建一张学习地图</h3>
+        <button type="button" class="icon-btn" aria-label="关闭窗口" onclick="closeModal()">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="mtabs" role="tablist">
+        <button type="button" class="mtab active" id="tab-btn-manual" role="tab" onclick="setModalTab('manual')">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+          <span>快速新建一张地图</span>
+        </button>
+        <button type="button" class="mtab" id="tab-btn-ai" role="tab" onclick="setModalTab('ai')">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>让 AI 帮你画一张新地图</span>
+        </button>
+      </div>
+
+      <!-- Tab 1 (Default): Friendly Zero-Barrier Manual Form -->
+      <div id="panel-manual" style="display:flex;flex-direction:column;gap:12px">
+        <div class="helper">填上想学的主题、目标和几个核心步骤，立刻生成属于你的知识全景图，自带自测和科学复习提醒。</div>
+        <div class="field">
+          <label for="m-title">主题名称</label>
+          <input id="m-title" placeholder="例如：手冲咖啡入门 / 家庭理财梳理 / 手机摄影构图" />
+        </div>
+        <div class="field">
+          <label for="m-goal">这次想达到什么目标</label>
+          <input id="m-goal" placeholder="例如：周末在家稳定冲出一杯干净香甜的手冲咖啡" />
+        </div>
+        <div class="field">
+          <label for="m-nodes">核心学习步骤（用逗号、顿号或换行隔开，最多 12 步）</label>
+          <textarea id="m-nodes" rows="4" placeholder="例如：挑豆子与烘焙度，研磨粗细控制，水温与粉水比，闷蒸排气，分段注水，风味调整"></textarea>
+        </div>
+        <div class="modal-ft">
+          <button type="button" class="btn" onclick="closeModal()">取消</button>
+          <button type="button" class="btn primary" onclick="submitManualTopic()">立刻生成地图</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Let AI Draw a Rich Map For You -->
+      <div id="panel-ai" style="display:none;flex-direction:column;gap:12px">
+        <div class="prompt-box">
+          <div class="helper" style="color:var(--brand);font-weight:700">第一步：写下想学的新领域，一键复制提示词发给任意 AI 助手</div>
+          <div class="field">
+            <label for="ai-topic-name">想学什么陌生领域</label>
+            <input id="ai-topic-name" placeholder="例如：买房避坑指南 / 摄影构图入门 / 理财基础" oninput="updateAiPromptPreview()" />
+          </div>
+          <div class="field">
+            <label for="ai-topic-goal">想达到什么目标（可不填）</label>
+            <input id="ai-topic-goal" placeholder="例如：3 天内看懂核心脉络并能避开常见大坑" oninput="updateAiPromptPreview()" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn primary" onclick="copyAiPrompt()">
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>一键复制 AI 提示词</span>
+            </button>
+            <button type="button" class="btn" id="b-toggle-prompt" onclick="togglePromptPreview()">预览提示词</button>
+          </div>
+          <pre class="prompt-pre" id="ai-prompt-pre"></pre>
+        </div>
+
+        <div class="field">
+          <label for="ai-json-in">第二步：把 AI 回复的地图内容粘贴到这里（支持直接粘贴整段 JSON，自动排版防重叠）</label>
+          <textarea id="ai-json-in" rows="5" placeholder="把 AI 回复的内容粘贴到这里，点下方按钮立刻变成可交互的知识全景图..."></textarea>
+        </div>
+
+        <div class="modal-ft">
+          <button type="button" class="btn" onclick="closeModal()">取消</button>
+          <button type="button" class="btn primary" onclick="submitAiJson()">生成互动地图</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const EBB = [1, 2, 4, 7, 15, 30];
+    const STORAGE_KEY = "universal_kmap_os_v1";
+    const CARD_W = 170;
+    const CARD_H = 56;
+    const SVG_W = 640;
+
+    // Crisp 16px Lucide-style inline SVG icon registry (zero emoji)
+    const ICONS = {
+      flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+      target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+      alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+      eyeOff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
+      x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
+    };
+
+    function iconSvg(name, cls = "ic") {
+      return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+    }
+
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+
+    const dayIdx = (off = 0) => {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      return Math.floor(d.getTime() / 86400000) + off;
+    };
+
+    const BUILTIN = [{"id":"universal-mastery-framework","title":"陌生领域从 0 到精通通用框架","eye":"通用学习方法 · 共 8 个核心步骤（6 必学 · 2 选修）","goal":"面对完全陌生的领域，用「定边界→看全景→找好源→小实战→讲明白→隔天巩固」六步法，在最短时间搭起清晰框架，不再盲目囤课、白刷教程。","delivTitle":"学新领域前直接照做：7 天速通行动清单","deliv":"【第 1 天：定边界 + 看全景（60 分钟）】\n1. 写清这一次唯一想拿到的结果（比如：7 天后能独立做出一件小成品并讲清原理），同时写下“这次先不学”的 3 个枝节。\n2. 画出这个领域的 6 个关键环节和前后关系，圈出自己现在最模糊的盲区。\n\n【第 2–4 天：找一手好资料 + 跑通小实战】\n3. 只保留 1–2 份权威一手资料（官方指南、经典入门书或业内公认范例），果断关掉互相抄袭的碎片文章。\n4. 学完最核心的几步就立刻动手做一个能验货的小成品，用真实卡壳暴露理解缺口。\n\n【第 5–7 天：用自己的话讲透 + 间隔巩固】\n5. 合上全部资料，用大白话逐个复述 6 个必学步骤；凡是讲卡壳或只能照念名词的地方，立刻回头补齐。\n6. 在地图上给自己打 0–3 分，把还不熟的环节交给 1/2/4/7/15/30 天科学提醒自动回看。\n7. 阶段结束后，把踩过的坑整理成一页检查表，留给下一次零负担复用。","nodes":[{"id":"u1","c":"01","t":"定目标与边界","p0":1,"next":["u2"],"rel":"学习起跑线：先想清楚“学完要做成什么事”，才能决定哪些必学、哪些先跳过。不先定边界，很容易掉进无止境囤资料的坑里。","q":"开始学一个完全陌生的新领域前，为什么一定要先写下“具体目标”和“这次先不学什么”？","kw":["具体目标","不学清单","聚焦重点"],"a":"具体目标帮你锁定最能出结果的必学主干；写下“不学清单”能主动挡掉 80% 眼下用不到的枝节，聚焦重点，避免刚入门就被庞大内容劝退。","x":24,"y":24},{"id":"u2","c":"02","t":"画全景找盲区","p0":1,"next":["u3"],"rel":"接在定目标之后：埋头看细节前，先花半小时俯瞰全局——这个领域分哪几大块、谁在前谁在后、自己卡在哪个位置。","q":"为什么说“先看全景图再啃细节”比“从第一页按顺序看到最后一页”省力得多？","kw":["前后关系","未知盲区","全局框架"],"a":"全景图先帮你建立全局框架和前后关系，让你一眼发现“不知道自己不知道”的未知盲区，把时间花在刀刃上，而不是平均用力。","x":235,"y":24},{"id":"u3","c":"03","t":"找对权威一手资料","p0":1,"next":["u4"],"rel":"资料质量直接决定上手速度：看清主干后，直接对接官方指南、公认经典教材或高口碑范例，绕开东拼西凑的二手水文。","q":"挑学习资料时，怎么快速分辨“权威一手好资料”和“低质量二手搬运”？","kw":["官方指南","完整案例","一手来源"],"a":"优先选官方指南、业内公认经典或仍在持续更新的一手来源，且最好配有完整案例；凡是只喊口号、不讲前提、缺少真实范例的拼凑文章一律略过。","x":446,"y":24},{"id":"u4","c":"04","t":"最小闭环实战","p0":1,"next":["u5"],"rel":"打破“看懂等于学会”错觉的关键一步：学完最核心内容立刻亲手做一个小成品，用真实结果和报错检验自己到底会了多少。","q":"为什么“刷完十套课程”还是做不出来，而“亲手做完一个最小成品”会进步飞快？","kw":["亲手做出","真实反馈","被动观看"],"a":"一直看教程只是被动观看，大脑容易产生“顺畅就是学会”的假象；只有亲手做出最小成品并处理真实反馈，知识才会真正长在自己身上。","x":24,"y":142},{"id":"u5","c":"05","t":"用大白话讲透","p0":1,"next":["u6","u7"],"back":[{"to":"u4","label":"讲卡壳就回练"}],"rel":"承接实战体会：合上资料试着把原理讲给外行听。凡是讲到卡壳、跳步或只能背名词的地方，就是最值得立刻补上的真盲区。","q":"检验自己有没有真正吃透一个概念，最靠谱的“大白话复述”标准是什么？","kw":["大白话","不看资料","卡壳盲区"],"a":"不看资料，能用通俗大白话把前因后果讲给外行听懂；只要出现语塞、跳步或只能照念专业词，就说明这里藏着卡壳盲区，必须马上回头弄懂。","x":235,"y":142},{"id":"u6","c":"06","t":"间隔重复巩固","p0":1,"next":["u8"],"rel":"对抗遗忘的最后一道锁：把高价值的核心步骤排进 1/2/4/7/15/30 天提醒，每次花两分钟主动回想，把短期印象变成长期记忆。","q":"同样花半小时复习，为什么“隔几天主动回想一遍”远胜于“当天连看三遍笔记”？","kw":["主动回想","遗忘规律","间隔复习"],"a":"反复重读笔记只是看着眼熟，记不牢；顺着遗忘规律在快忘掉时做间隔复习、逼自己主动回想，用极少时间就能把知识牢牢记住。","x":446,"y":142},{"id":"u7","c":"07","t":"跨领域举一反三","p0":0,"next":[],"rel":"【进阶选修】等手头这个领域已经熟练后，把背后的通用规律抽出来，套用到另一个新场景里，学下一件事会快一倍。","q":"怎么判断一条经验是“只能用这一次的巧招”，还是“能跨领域通用的底层规律”？","kw":["通用规律","适用前提","换场景验证"],"a":"去掉行业专有名词后，看它的通用规律和适用前提在另一件事里还成不成立，再拿一个小问题换场景验证一次，跑通了就是真正能迁移的能力。","x":129,"y":260},{"id":"u8","c":"08","t":"沉淀成个人模板","p0":0,"next":[],"rel":"【进阶选修】把这次总结的避坑点、核对清单和顺手模板存下来，下次再遇到类似事情直接拿出来用，每次学习都在滚雪球。","q":"学完一个阶段后，把零散笔记变成“下次直接能用的好帮手”，最实用的三种形式是什么？","kw":["核对清单","现成模板","长期复用"],"a":"1）一页核对清单（帮自己不漏步、不踩坑）；2）现成模板（省去从零开头）；3）带例子的决策备忘（下次直接照着做，实现长期复用）。","x":341,"y":260}]},{"id":"ai-human-collab-playbook","title":"让 AI 帮我高效干活的完整方法","eye":"AI 协作指南 · 共 8 个核心步骤（6 必学 · 2 选修）","goal":"告别“问一句改十遍”的碰运气聊天，学会保持聚焦、定清标准、分工协作、自动查错与挑剔验收，让 AI 稳定交出拿得出手的好成品。","delivTitle":"把重要任务交给 AI 前，先核对这 6 件事","deliv":"1. 保持对话干净：一件大事单独开一个新窗口，只发和当前任务有关的资料，别把闲聊和旧报错混在一起。\n2. 先定标准再动手：动手前写明“我要什么成品、给谁看、哪几条绝对不能错”，最好附一份喜欢的参考样板。\n3. 明确分工不打架：调研、起草、挑错可以分开同步做，但同一份文件同时只让一个助手改，防止互相覆盖。\n4. 改完必须自查：别只信一句“已经改好”，要求对照清单逐项核对，有错自己看完报错修完再交。\n5. 换个挑剔视角验收：大活交付前新开一个干净对话，只看最终成品和最初要求，专门挑大毛病，修干净再放行。\n6. 把好经验存下来：把这次特别好用的写法和避坑提醒存成常用模板，定期删掉过时规矩，越用越省心。","nodes":[{"id":"a1","c":"01","t":"保持对话干净聚焦","p0":1,"next":["a2"],"rel":"让 AI 变聪明的第一步：对话越长越杂，AI 越容易抓不住重点。一件事一个新窗口，把长期偏好记在固定备忘里，效果立竿见影。","q":"为什么同一个对话框聊太久后，AI 经常会“忘了前面刚定好的要求”，平时该怎么避免？","kw":["重点被稀释","一件事一窗口","提炼总结"],"a":"大量闲聊和反复试错会让核心要求被稀释；最简单的办法是一件事一窗口，阶段完成后做一次提炼总结，只带着干净结论进入下一步。","x":24,"y":24},{"id":"a2","c":"02","t":"先定标准再动手","p0":1,"next":["a3"],"rel":"承接干净上下文：别急着让 AI 马上开写，先用三句话把目标对象、参考样板和“怎样才算合格”对齐，能省掉 80% 来回返工。","q":"交给 AI 复杂任务前，为什么一定要先对齐“参考样板”和“合格标准”？","kw":["参考样板","合格标准","减少返工"],"a":"只说“帮我做个好看点的”会让 AI 漫无边际地猜；先给一份参考样板并写明合格标准，AI 一次就能对准方向，大幅减少返工。","x":235,"y":24},{"id":"a3","c":"03","t":"明确分工不打架","p0":1,"next":["a4"],"rel":"提速又不乱套的秘诀：查资料、写正文、挑毛病这些互不干扰的活可以同步分工，但要守住底线——同一份文件一次只由一个人改。","q":"把大任务拆开让 AI 分工协作提速时，哪类活适合同时做，哪条红线不能碰？","kw":["互不干扰","同一文件单人改","防覆盖"],"a":"互不干扰的查资料、多角度挑错、独立章节起草最适合同时推进；必须守住“同一文件单人改”的底线，防止两边同时保存造成内容覆盖。","x":446,"y":24},{"id":"a4","c":"04","t":"自动查错少返工","p0":1,"next":["a5"],"back":[{"to":"a3","label":"有错来回修"}],"rel":"用客观核对代替“感觉差不多”：每次出稿或改完后，让系统按硬性清单自动检查漏项、格式和边界，发现问题立刻自修再复查。","q":"为什么不能只听 AI 嘴上说“我已经检查没问题了”，而要配一套客观的核对方法？","kw":["客观核对","发现问题自修","防漏项"],"a":"口头自夸很容易放过细微疏漏和改新坏旧的问题；配好客观核对清单或自动校验，能第一时间揪出漏项，逼着它发现问题自修到全过为止。","x":24,"y":142},{"id":"a5","c":"05","t":"换个挑剔视角验收","p0":1,"next":["a6","a7"],"back":[{"to":"a3","label":"不达标打回"}],"rel":"打破“自己写自己夸”的盲区：重要成品交付前，新开一个全新对话，不讲过程只给成品和要求，让它扮演严苛读者挑刺，大毛病清零才算完。","q":"为什么交付前要“新开一个干净对话”，用挑剔视角专门给成品找茬？","kw":["全新视角","挑出硬伤","清零放行"],"a":"在原对话里 AI 会顺着自己的旧思路替自己圆场；换个全新视角只看成品和需求，更容易挑出硬伤，把严重问题清零放行才真正拿得出手。","x":235,"y":142},{"id":"a6","c":"06","t":"把好经验存下来复用","p0":1,"next":["a8"],"rel":"让每一次折腾都变成长期福利：把这次调顺的好指令、风格喜好和避坑清单存成常用模板，顺手删掉过时规矩，防止越积越乱。","q":"长期用 AI 干活时，为什么既要“把好经验存成模板”，又要“定期清理旧规矩”？","kw":["常用模板","定期清理","防止打架"],"a":"存成常用模板能让你下次一键复用同样水准；定期清理过时和重复的旧要求，则能防止规矩互相打架、把提示越写越臃肿。","x":446,"y":142},{"id":"a7","c":"07","t":"轻重任务选对档位","p0":0,"next":[],"rel":"【进阶选修】日常润色、查资料用轻快档位秒出结果，真正难啃的规划和疑难排查再上深度思考档，并定好最多试几次，不白耗时间。","q":"同时处理很多任务时，怎样搭配不同档位的 AI 才能既省时间又不降质量？","kw":["按难度分配","设好上限","不死磕"],"a":"按难度分配：简单整理用快速档，核心决策和复杂创作才用深度档；同时设好上限，连续几次卡住就立刻停下来换思路，不在死胡同里硬磕。","x":129,"y":260},{"id":"a8","c":"08","t":"设好定时省心巡检","p0":0,"next":[],"rel":"【进阶选修】把已经跑稳的每周复盘、资料整理交给定时自动执行，但涉及到删除数据、对外发送或花钱的动作，一律留给人来最后确认。","q":"把固定流程设为自动定时执行前，必须先守住哪两条安全底线？","kw":["重复跑不出错","大事人把关","失败有提醒"],"a":"第一要确保重复跑不出错、不弄脏原有资料；第二要把删除、外发、付款等不可挽回的大事留给人把关，并且一旦失败要立刻有提醒。","x":341,"y":260}]},{"id":"scientific-decision-thinking","title":"科学决策与深度拆解思维框架","eye":"深度思考与决策 · 共 8 个核心步骤（6 必学 · 2 选修）","goal":"面对职业选择、项目投入、大额消费等重要决定，摆脱拍脑袋与跟风焦虑，用可验证的六步决策法把重大失误降到最低。","delivTitle":"拍板前花 15 分钟填完：重要决定一页纸备忘卡","deliv":"【1. 想清真问题与硬条件】\n- 我到底想解决什么具体问题？（先把焦虑和面子剥掉）\n- 时间、预算、精力这三条底线分别能承受多少？\n\n【2. 拆到最底层事实】\n- 抛开“别人都这么选”，真正决定这件事成败的 2–3 个核心因素是什么？\n\n【3. 提前泼冷水（找反例）】\n- 假设一年后这个决定彻底搞砸了，最可能栽在哪 3 个坑里？我现在能提前堵住吗？\n\n【4. 摊开对比 + 写死止损线】\n- 至少对比 3 个选项（包括“先不动”）的好处、代价、风险和能不能反悔。\n- 白纸黑字写下止损线：一旦出现哪条信号，就果断退出不硬扛？\n\n【5. 先小步试水 + 约定复盘】\n- 能不能先花 5% 的成本做个小试验，看看真实反应再加码？\n- 在日历里约好 30 天后回看这张卡片，复盘当初的判断是否靠谱。","nodes":[{"id":"d1","c":"01","t":"定义真问题","p0":1,"next":["d2"],"rel":"做决定的第一道闸门：很多反复纠结，是因为一开始问错了问题。先把情绪和表面烦恼翻译成清楚、可衡量的真问题和硬条件。","q":"为什么很多事讨论半天还是拍不了板？怎么区分眼前的烦恼是“表面症状”还是“真问题”？","kw":["表面与根源","硬条件","具体结果"],"a":"直接纠结“选 A 还是选 B”常常掩盖了真正诉求；多问一句“做成后我想换来什么具体结果”并写明硬条件，分清表面与根源，才能找准真问题。","x":24,"y":24},{"id":"d2","c":"02","t":"拆到最底层事实","p0":1,"next":["d3"],"rel":"接住真问题：不盲从“大家都这么干”的惯性，把复杂局面拆到最朴素的客观事实与关键变量，往往能发现跳出常规的好解法。","q":"把问题“拆到最底层事实”和“照抄别人常见做法”本质区别在哪里？","kw":["客观事实","去掉假设","重新组合"],"a":"照抄做法默认沿用别人的旧前提，只能小修小补；拆到底层会先把未经检验的假设全部去掉，回到客观事实重新组合，常常能找到更划算的新路。","x":235,"y":24},{"id":"d3","c":"03","t":"主动找反例挑刺","p0":1,"next":["d4"],"rel":"防止一厢情愿的护栏：在爱上某个方案之前，先故意站在反对者角度泼冷水——假设一年后彻底失败，最可能死在哪三个漏洞上？","q":"为什么拍板前要专门做一次“提前假设失败”的反面推演？","kw":["一厢情愿","提前找坑","关键反例"],"a":"人很容易只找支持自己的理由而一厢情愿；趁成本还为零时提前找坑、收集关键反例，能提前补好漏洞，比事后交学费复盘划算得多。","x":446,"y":24},{"id":"d4","c":"04","t":"量化对比定止损","p0":1,"next":["d5"],"rel":"把模糊纠结摊到桌面上：列出至少 3 个选项的收益、代价、风险与能否反悔，并在投入前白纸黑字写下客观退出止损线。","q":"为什么“什么时候该退出止损”必须在还没投钱投时间之前就写下来？","kw":["沉没成本","能不能反悔","提前写死"],"a":"一旦投入大量心血，人会被沉没成本和面子绑架而不断加码；提前看清能不能反悔并写死退出标准，才能防止小亏拖成大亏。","x":24,"y":142},{"id":"d5","c":"05","t":"小步试错先验真","p0":1,"next":["d6","d7"],"back":[{"to":"d3","label":"结果不对重调"}],"rel":"用最小代价换最真信息：别靠空想争输赢，挑出最没把握的那条假设，花极小成本先跑个小试验，让现实结果替你投票。","q":"面对拿不准的重要决定，怎样用“低成本小试验”代替一次性押上全部身家？","kw":["最小成本","核心假设","真实反馈"],"a":"找到最决定成败的核心假设，用最小成本、最短时间先试一小步拿到真实反馈；验证靠谱再加大投入，不行也能体面转身。","x":235,"y":142},{"id":"d6","c":"06","t":"复盘沉淀检查表","p0":1,"next":["d8"],"rel":"让每一次选择都帮你越变越准：回看事前写下的理由，分清“想得对不对”和“运气好不好”，把教训更新成下次决策前的检查表。","q":"事后复盘一次成败时，为什么要把“决策过程好不好”和“最后结果好不好”分开看？","kw":["运气与实力","决策记录","检查表"],"a":"只看结果容易把撞大运当成实力，下次照着做反而会翻大车；对照当初的决策记录分清运气与实力，把盲区补进检查表，胜率才会稳步变高。","x":446,"y":142},{"id":"d7","c":"07","t":"用概率看长期回报","p0":0,"next":[],"rel":"【进阶选修】放下非赢即输的执念，把胜率和盈亏比合起来算：只要输得起、赢了赚得多，长期坚持就能站在概率有利的一边。","q":"在不确定的选择里，为什么一个“只有四成把握”的机会有时反而非常值得试？","kw":["长期期望","赔率划算","损失可控"],"a":"当最坏情况损失可控、而一旦成功回报高出数倍（赔率划算）时，长期期望其实是正的；前提是绝不孤注一掷，确保输了也不伤筋动骨。","x":129,"y":260},{"id":"d8","c":"08","t":"看清连锁反应","p0":0,"next":[],"rel":"【进阶选修】不只看眼前第一步，再往后多看两步——今天这个省事的决定，半年后会带来什么连锁反应和反弹？","q":"为什么很多眼下立刻见效的办法，过半年反而让事情更难收拾？","kw":["连锁反应","时间延迟","二阶后果"],"a":"现实里很多影响存在时间延迟：只图眼前痛快压住表面问题，往往会悄悄引发反向连锁反应，等二阶后果显现时反而比原来更棘手。","x":341,"y":260}]}];
+
+    function loadState() {
+      const def = { custom: [], prog: {}, recalls: {}, logs: {}, streak: 1, lastDay: dayIdx(), dayOff: 0 };
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (!parsed || typeof parsed !== "object") return def;
+        return {
+          ...def,
+          ...parsed,
+          prog: parsed.prog && typeof parsed.prog === "object" ? parsed.prog : {},
+          recalls: parsed.recalls && typeof parsed.recalls === "object" ? parsed.recalls : {},
+          logs: parsed.logs && typeof parsed.logs === "object" ? parsed.logs : {},
+          custom: Array.isArray(parsed.custom) ? parsed.custom : []
+        };
+      } catch {
+        return def;
+      }
+    }
+
+    let st = loadState();
+    const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch {} };
+    const today = () => dayIdx(st.dayOff);
+    const allTopics = () => [...BUILTIN, ...st.custom];
+    const isBuiltin = id => BUILTIN.some(t => t.id === id);
+    const getP = id => st.prog[id] || { lv: 0, stage: 0, nextDay: null };
+
+    let curTopicId = BUILTIN[0].id;
+    let curNodeId = BUILTIN[0].nodes[0].id;
+    let pruned = false;
+    let showAns = false;
+    let mbTab = "map";
+    let modalTab = "manual";
+    let showPromptPreview = false;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      const fallback = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
+        document.body.removeChild(ta);
+        toast(ok ? successMsg : "请手动全选复制");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast(successMsg)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    // Mobile "More" menu popover
+    window.toggleMoreMenu = e => {
+      if (e) e.stopPropagation();
+      const pop = document.getElementById("more-pop");
+      const open = pop.classList.toggle("open");
+      document.getElementById("b-more").setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    window.closeMoreMenu = () => {
+      const pop = document.getElementById("more-pop");
+      if (pop) pop.classList.remove("open");
+      const btn = document.getElementById("b-more");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    };
+    document.addEventListener("click", e => {
+      const pop = document.getElementById("more-pop");
+      const btn = document.getElementById("b-more");
+      if (pop && pop.classList.contains("open") && !pop.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+        closeMoreMenu();
+      }
+    });
+
+    // =========================================================================
+    // Automatic Zero-Overlap Layout Engine (works for builtin & custom maps!)
+    // =========================================================================
+    function boxesOverlap(a, b, pad = 10) {
+      return !(
+        a.x + CARD_W + pad <= b.x ||
+        b.x + CARD_W + pad <= a.x ||
+        a.y + CARD_H + pad <= b.y ||
+        b.y + CARD_H + pad <= a.y
+      );
+    }
+
+    function computeDagLayout(nodes) {
+      const list = Array.isArray(nodes) ? nodes : [];
+      let validCoords = list.length > 0 && list.every(n =>
+        typeof n.x === "number" && Number.isFinite(n.x) &&
+        typeof n.y === "number" && Number.isFinite(n.y) &&
+        n.x >= 8 && n.x + CARD_W <= SVG_W - 8 && n.y >= 8
+      );
+      if (validCoords) {
+        for (let i = 0; i < list.length && validCoords; i++) {
+          for (let j = i + 1; j < list.length; j++) {
+            if (boxesOverlap(list[i], list[j], 12)) {
+              validCoords = false;
+              break;
+            }
+          }
+        }
+      }
+
+      const positioned = [];
+      if (validCoords) {
+        let maxY = 0;
+        list.forEach(n => {
+          positioned.push({ ...n, lx: n.x, ly: n.y });
+          if (n.y + CARD_H > maxY) maxY = n.y + CARD_H;
+        });
+        return { nodes: positioned, height: Math.max(340, maxY + 24) };
+      }
+
+      const col3 = [24, 235, 446];
+      const col2 = [129, 341];
+      const col1 = [235];
+      let idx = 0;
+      let row = 0;
+      let maxY = 0;
+      while (idx < list.length) {
+        const rem = list.length - idx;
+        const cnt = rem >= 3 ? 3 : rem;
+        const xs = cnt === 3 ? col3 : (cnt === 2 ? col2 : col1);
+        const y = 24 + row * 118;
+        for (let c = 0; c < cnt; c++) {
+          positioned.push({ ...list[idx], lx: xs[c], ly: y });
+          idx += 1;
+        }
+        if (y + CARD_H > maxY) maxY = y + CARD_H;
+        row += 1;
+      }
+      return { nodes: positioned, height: Math.max(340, maxY + 24) };
+    }
+
+    function trimCardLabel(text, maxUnits = 10.6) {
+      const s = String(text || "");
+      let units = 0;
+      let out = "";
+      for (const ch of s) {
+        const w = /[\x00-\x7f]/.test(ch) ? 0.56 : 1;
+        if (units + w > maxUnits) return out + "...";
+        units += w;
+        out += ch;
+      }
+      return out;
+    }
+
+    function edgePath(src, dst) {
+      const sameRow = Math.abs(src.ly - dst.ly) < 20;
+      if (sameRow && dst.lx > src.lx) {
+        const x1 = src.lx + CARD_W;
+        const y1 = src.ly + CARD_H / 2;
+        const x2 = dst.lx - 4;
+        const y2 = dst.ly + CARD_H / 2;
+        const mx = (x1 + x2) / 2;
+        if (dst.lx - src.lx > CARD_W + 70) {
+          return `M${x1},${y1} C${mx},${y1 - 36} ${mx},${y2 - 36} ${x2},${y2}`;
+        }
+        return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+      }
+      if (sameRow && dst.lx < src.lx) {
+        const x1 = src.lx;
+        const y1 = src.ly + CARD_H / 2;
+        const x2 = dst.lx + CARD_W + 4;
+        const y2 = dst.ly + CARD_H / 2;
+        const mx = (x1 + x2) / 2;
+        return `M${x1},${y1} C${mx},${y1 + 36} ${mx},${y2 + 36} ${x2},${y2}`;
+      }
+      if (dst.ly > src.ly) {
+        const x1 = src.lx + CARD_W / 2;
+        const y1 = src.ly + CARD_H;
+        const x2 = dst.lx + CARD_W / 2;
+        const y2 = dst.ly - 4;
+        const my = (y1 + y2) / 2;
+        return `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;
+      }
+      const x1 = src.lx + CARD_W / 2;
+      const y1 = src.ly;
+      const x2 = dst.lx + CARD_W / 2;
+      const y2 = dst.ly + CARD_H + 4;
+      const my = (y1 + y2) / 2;
+      return `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;
+    }
+
+    const LV_FILL = ["#FFFFFF", "#FFFBEB", "#CCFBF1", "#0F766E"];
+    const LV_STROKE = ["#CBD5E1", "#FCD34D", "#5EEAD4", "#0F766E"];
+    const LV_ACCENT = ["#6366F1", "#D97706", "#0D9488", "#2DD4BF"];
+    const LV_TXT = ["#0F172A", "#78350F", "#042F2E", "#FFFFFF"];
+    const LV_SUB = ["#475569", "#92400E", "#115E59", "#CCFBF1"];
+
+    function renderDAG(topic, activeNode) {
+      const svg = document.getElementById("dag-svg");
+      const { nodes: laidOut, height } = computeDagLayout(topic.nodes);
+      svg.setAttribute("viewBox", `0 0 ${SVG_W} ${height}`);
+
+      const byId = Object.fromEntries(laidOut.map(n => [n.id, n]));
+      let defs = `
+        <defs>
+          <marker id="dag-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94A3B8" />
+          </marker>
+          <marker id="dag-arr-hi" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4338CA" />
+          </marker>
+          <marker id="dag-arr-back" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
+          </marker>
+          <marker id="dag-arr-back-hi" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626" />
+          </marker>
+        </defs>`;
+
+      let edges = "";
+      let backLabels = "";
+      laidOut.forEach(n => {
+        (n.next || []).forEach(tid => {
+          const t = byId[tid];
+          if (!t) return;
+          const hi = n.id === activeNode.id || t.id === activeNode.id;
+          const dim = pruned && (!n.p0 || !t.p0);
+          const d = edgePath(n, t);
+          edges += `<path class="dag-edge ${hi ? "hi" : ""} ${dim ? "dim" : ""}" d="${d}" marker-end="url(#${hi ? "dag-arr-hi" : "dag-arr"})" />`;
+        });
+        (n.back || []).forEach(bk => {
+          const t = byId[bk.to];
+          if (!t) return;
+          const hi = n.id === activeNode.id || t.id === activeNode.id;
+          const dim = pruned && (!n.p0 || !t.p0);
+          const x1 = n.lx + CARD_W * 0.5;
+          const y1 = n.ly;
+          const x2 = t.lx + CARD_W * 0.5;
+          const y2 = t.ly + CARD_H;
+          let d, lx, ly;
+          if (Math.abs(n.ly - t.ly) < 12) {
+            const archY = n.ly - 22;
+            d = `M ${x1} ${y1} C ${x1} ${archY}, ${x2} ${archY}, ${x2} ${t.ly}`;
+            lx = (x1 + x2) / 2;
+            ly = archY + 2;
+          } else {
+            const cx = Math.min(x1, x2) + Math.abs(x1 - x2) * 0.5;
+            const cy = (y1 + y2) / 2;
+            d = `M ${x1} ${y1} Q ${cx} ${cy - 12}, ${x2} ${y2}`;
+            lx = cx;
+            ly = cy - 4;
+          }
+          edges += `<path class="dag-edge back ${hi ? "hi" : ""} ${dim ? "dim" : ""}" d="${d}" marker-end="url(#${hi ? "dag-arr-back-hi" : "dag-arr-back"})" />`;
+          if (bk.label) {
+            const bw = bk.label.length * 10 + 14;
+            backLabels += `<g class="${dim ? "dim" : ""}" opacity="${dim ? "0.2" : "1"}"><rect x="${lx - bw / 2}" y="${ly - 10}" width="${bw}" height="18" rx="9" fill="${hi ? "#FEF2F2" : "#FFFBEB"}" stroke="${hi ? "#FCA5A5" : "#FCD34D"}" stroke-width="1" /><text x="${lx}" y="${ly + 3}" text-anchor="middle" font-family="Microsoft YaHei UI,PingFang SC,sans-serif" font-size="10.5" font-weight="700" fill="${hi ? "#B91C1C" : "#92400E"}">${esc(bk.label)}</text></g>`;
+          }
+        });
+      });
+
+      let cards = "";
+      laidOut.forEach(n => {
+        const lv = getP(n.id).lv;
+        const active = n.id === activeNode.id;
+        const pHide = pruned && !n.p0;
+        const strokeCol = active ? "#4338CA" : LV_STROKE[lv];
+        const strokeW = active ? 2.4 : 1.2;
+        const accentCol = lv === 0 && !n.p0 ? "#94A3B8" : LV_ACCENT[lv];
+        const label = trimCardLabel(n.t, 10.6);
+        const halo = active
+          ? `<rect x="-3" y="-3" width="${CARD_W + 6}" height="${CARD_H + 6}" rx="15" fill="none" stroke="rgba(67,56,202,0.22)" stroke-width="4" />`
+          : "";
+        cards += `
+          <g class="dag-node ${active ? "active" : ""} ${pHide ? "pruned" : ""}"
+             transform="translate(${n.lx},${n.ly})"
+             role="button"
+             tabindex="0"
+             aria-label="${esc(n.c)} ${esc(n.t)}"
+             onclick="selectNode('${esc(n.id)}')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode('${esc(n.id)}');}">
+            ${halo}
+            <rect class="node-box" width="${CARD_W}" height="${CARD_H}" rx="12" fill="${LV_FILL[lv]}" stroke="${strokeCol}" stroke-width="${strokeW}" />
+            <rect x="7" y="10" width="4" height="${CARD_H - 20}" rx="2" fill="${accentCol}" />
+            <text x="19" y="21" font-family="Microsoft YaHei UI,PingFang SC,sans-serif" font-size="11" font-weight="700" fill="${LV_SUB[lv]}">${esc(n.c)} · ${n.p0 ? "必学核心" : "进阶选修"}</text>
+            <text x="19" y="42" font-family="Microsoft YaHei UI,PingFang SC,sans-serif" font-size="13" font-weight="700" fill="${LV_TXT[lv]}">${esc(label)}</text>
+          </g>`;
+      });
+
+      svg.innerHTML = defs + edges + cards + backLabels;
+    }
+
+    // =========================================================================
+    // Main Render Loop
+    // =========================================================================
+    function render() {
+      const topics = allTopics();
+      const topic = topics.find(t => t.id === curTopicId) || topics[0];
+      curTopicId = topic.id;
+      if (!topic.nodes.some(n => n.id === curNodeId)) curNodeId = topic.nodes[0].id;
+      const node = topic.nodes.find(n => n.id === curNodeId);
+
+      // Cross-topic Global Due Queue
+      const now = today();
+      const globalDue = [];
+      topics.forEach(tp => tp.nodes.forEach(nd => {
+        const pr = getP(nd.id);
+        if (pr.lv > 0 && pr.nextDay !== null && pr.nextDay <= now) {
+          globalDue.push({ topic: tp, node: nd });
+        }
+      }));
+
+      // Header Stats
+      const pts = topic.nodes.reduce((sum, n) => sum + getP(n.id).lv, 0);
+      const masteryPct = topic.nodes.length ? Math.round((pts / (topic.nodes.length * 3)) * 100) : 0;
+      document.getElementById("p-streak").innerHTML = `${iconSvg("flame", "ic ic-sm")}<span>连续 ${st.streak} 天</span>`;
+      document.getElementById("p-mastery").innerHTML = `${iconSvg("target", "ic ic-sm")}<span>掌握 ${masteryPct}%</span>`;
+      document.getElementById("p-due").innerHTML = `${iconSvg("clock", "ic ic-sm")}<span>待复习 ${globalDue.length}</span>`;
+
+      document.getElementById("day-tip").textContent = st.dayOff > 0 ? `已向前模拟 ${st.dayOff} 天` : "";
+      document.getElementById("b-reset-day").style.display = st.dayOff > 0 ? "inline-flex" : "none";
+      document.getElementById("b-del-topic").style.display = isBuiltin(topic.id) ? "none" : "inline-flex";
+
+      // Topics Switcher
+      document.getElementById("topics-bar").innerHTML = topics.map(t =>
+        `<button type="button" class="tbtn ${t.id === topic.id ? "active" : ""}" onclick="selectTopic('${esc(t.id)}')">${esc(t.title)}</button>`
+      ).join("");
+
+      // Hero
+      const coreCnt = topic.nodes.filter(n => n.p0).length;
+      const optCnt = topic.nodes.length - coreCnt;
+      document.getElementById("t-eye").textContent = topic.eye || `自定义学习地图 · 共 ${topic.nodes.length} 个步骤（${coreCnt} 必学 · ${optCnt} 选修）`;
+      document.getElementById("t-title").textContent = topic.title;
+      document.getElementById("t-goal").textContent = topic.goal;
+      const bPrune = document.getElementById("b-prune");
+      bPrune.innerHTML = `${iconSvg("scissors", "ic ic-sm")}<span>${pruned ? "只看必学核心：开" : "只看必学核心：关"}</span>`;
+      bPrune.classList.toggle("primary", pruned);
+
+      // 28-Day Activity Calendar
+      const calEl = document.getElementById("cal-row");
+      let calHtml = `<span class="helper" style="margin-right:4px">近 28 天学习足迹：</span>`;
+      for (let d = now - 27; d <= now; d++) {
+        const cnt = st.logs[d] || 0;
+        const cls = cnt >= 5 ? "c3" : cnt >= 2 ? "c2" : cnt >= 1 ? "c1" : "";
+        const label = d === now ? "今天" : `${Math.abs(d - now)} 天前`;
+        calHtml += `<i class="cal-cell ${cls}" title="${label}：完成 ${cnt} 次学习或复习"></i>`;
+      }
+      calEl.innerHTML = calHtml;
+
+      // Cross-Topic Review Banner
+      document.getElementById("ebb-title").innerHTML = globalDue.length
+        ? `${iconSvg("clock", "ic")}<strong>今日复习提醒：有 ${globalDue.length} 个知识点到期需要回看</strong>`
+        : `${iconSvg("check", "ic")}<strong>今日复习提醒：今天都复习完啦（点下方自评，或点「模拟明天」体验间隔复习）</strong>`;
+      document.getElementById("b-flash").style.display = globalDue.length ? "inline-flex" : "none";
+      document.getElementById("ebb-chips").innerHTML = globalDue.map(g =>
+        `<button type="button" class="echip" onclick="jumpDue('${esc(g.topic.id)}','${esc(g.node.id)}')">回看 [${esc(g.topic.title.slice(0, 6))}] ${esc(g.node.c)} ${esc(g.node.t)}</button>`
+      ).join("");
+
+      // Knowledge Atlas Map
+      const visCount = topic.nodes.filter(n => !pruned || n.p0).length;
+      document.getElementById("node-stat").textContent = pruned
+        ? `仅看必学 · ${visCount} / ${topic.nodes.length} 站`
+        : `点击节点学习 · 共 ${topic.nodes.length} 站`;
+      renderDAG(topic, node);
+
+      // Active Recall + Live Blind-Spot Detector
+      const pr = getP(node.id);
+      const recallTxt = st.recalls[node.id] || "";
+      const kwHtml = (node.kw || []).map(k => {
+        const hit = recallTxt.toLowerCase().includes(k.toLowerCase());
+        return `<span class="kw ${hit ? "hit" : "miss"}">${iconSvg(hit ? "check" : "alert", "ic ic-sm")}<span>${hit ? "讲到了" : "还漏了"}：${esc(k)}</span></span>`;
+      }).join("");
+
+      const nextStr = pr.nextDay === null
+        ? "打分后会自动按 1 / 2 / 4 / 7 / 15 / 30 天提醒你回来复习"
+        : pr.nextDay <= now
+          ? "已经到复习时间啦！合上答案复述一遍再重新打分"
+          : `下次复习提醒：${pr.nextDay - now} 天后（第 ${pr.stage + 1} 轮 · 间隔 ${EBB[Math.min(pr.stage, EBB.length - 1)]} 天）`;
+
+      document.getElementById("pane-study").innerHTML = `
+        <div class="card-hd" style="margin-bottom:8px">
+          <h2>用自己的话讲一遍</h2>
+          <span class="pill ${node.p0 ? "" : "mint"}">${node.p0 ? "必学核心" : "进阶选修"}</span>
+        </div>
+        <h3 style="font-size:18px;font-weight:800;color:var(--ink)">${esc(node.c)} ${esc(node.t)}</h3>
+        <div class="rel-box"><strong>它在全局里的位置：</strong>${esc(node.rel)}</div>
+        <div class="quiz">
+          <div class="quiz-q">${iconSvg("bulb", "ic")}<span>考考自己：${esc(node.q)}</span></div>
+          <textarea class="recall" id="recall-in" placeholder="合上答案，用自己的大白话讲一遍核心思路（系统会自动标出漏掉的要点）..." oninput="onRecall('${esc(node.id)}',this.value)">${esc(recallTxt)}</textarea>
+          <div class="kw-row" id="kw-row">${kwHtml}</div>
+          <div style="margin-top:10px">
+            <button type="button" class="btn" onclick="toggleAns()">${iconSvg(showAns ? "eyeOff" : "eye", "ic ic-sm")}<span>${showAns ? "收起参考要点" : "查看参考要点"}</span></button>
+          </div>
+          <div class="ans ${showAns ? "show" : ""}"><strong>参考要点：</strong>${esc(node.a)}</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink-2)">给自己打个分（地图会自动变色，并安排下次复习）：</div>
+        <div class="rates">
+          ${[["0", "还没学"], ["1", "有印象"], ["2", "能讲清"], ["3", "已掌握"]].map(([v, l]) =>
+            `<button type="button" class="rbtn ${pr.lv === Number(v) ? "active" : ""}" onclick="rate('${esc(node.id)}',${v})">${v} · ${l}</button>`
+          ).join("")}
+        </div>
+        <div class="next-tip">${iconSvg("calendar", "ic ic-sm")}<span>${nextStr}</span></div>
+      `;
+
+      // Action Card Deliverable
+      document.getElementById("d-title").textContent = topic.delivTitle || `「${topic.title}」速查行动卡`;
+      document.getElementById("d-body").textContent = topic.deliv || "";
+
+      applyMobileTab();
+    }
+
+    function applyMobileTab() {
+      const isMob = window.innerWidth <= 820;
+      document.querySelectorAll("[data-pane]").forEach(el => {
+        el.classList.toggle("mb-hide", isMob && el.dataset.pane !== mbTab);
+      });
+      document.querySelectorAll(".mbt").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === mbTab);
+      });
+    }
+    window.addEventListener("resize", applyMobileTab);
+
+    // =========================================================================
+    // Core Actions
+    // =========================================================================
+    window.setMbTab = t => { mbTab = t; applyMobileTab(); };
+    window.selectTopic = id => { curTopicId = id; showAns = false; render(); };
+    window.selectNode = id => {
+      curNodeId = id;
+      showAns = false;
+      if (window.innerWidth <= 820) mbTab = "study";
+      render();
+    };
+    window.jumpDue = (tid, nid) => {
+      curTopicId = tid;
+      curNodeId = nid;
+      showAns = false;
+      if (window.innerWidth <= 820) mbTab = "study";
+      render();
+    };
+    window.togglePrune = () => { pruned = !pruned; render(); };
+    window.toggleAns = () => { showAns = !showAns; render(); };
+
+    window.onRecall = (nid, val) => {
+      st.recalls[nid] = val;
+      save();
+      const topic = allTopics().find(t => t.id === curTopicId);
+      const node = topic && topic.nodes.find(n => n.id === nid);
+      const row = document.getElementById("kw-row");
+      if (row && node) {
+        row.innerHTML = (node.kw || []).map(k => {
+          const hit = val.toLowerCase().includes(k.toLowerCase());
+          return `<span class="kw ${hit ? "hit" : "miss"}">${iconSvg(hit ? "check" : "alert", "ic ic-sm")}<span>${hit ? "讲到了" : "还漏了"}：${esc(k)}</span></span>`;
+        }).join("");
+      }
+    };
+
+    window.rate = (nid, lv) => {
+      const t = today();
+      if (t === st.lastDay + 1) st.streak += 1;
+      else if (t > st.lastDay + 1) st.streak = 1;
+      st.lastDay = t;
+      st.logs[t] = (st.logs[t] || 0) + 1;
+      const prev = getP(nid);
+      if (lv === 0) {
+        st.prog[nid] = { lv: 0, stage: 0, nextDay: null };
+        toast("已重置这一站的掌握度");
+      } else {
+        const nextStage = lv >= 2 ? Math.min(prev.stage + (prev.lv > 0 ? 1 : 0), EBB.length - 1) : 0;
+        const gap = EBB[nextStage];
+        st.prog[nid] = { lv, stage: nextStage, nextDay: t + gap };
+        toast(`已记录掌握度 ${lv}/3，${gap} 天后提醒复习`);
+      }
+      save();
+      render();
+    };
+
+    window.simDay = () => {
+      st.dayOff += 1;
+      save();
+      render();
+      toast(`已向前模拟到第 +${st.dayOff} 天`);
+    };
+
+    window.resetSimDay = () => {
+      st.dayOff = 0;
+      save();
+      render();
+      toast("已回到今天");
+    };
+
+    window.deleteCurrentTopic = () => {
+      if (isBuiltin(curTopicId)) return;
+      const tp = st.custom.find(t => t.id === curTopicId);
+      if (!tp) return;
+      st.custom = st.custom.filter(t => t.id !== curTopicId);
+      curTopicId = BUILTIN[0].id;
+      curNodeId = BUILTIN[0].nodes[0].id;
+      save();
+      render();
+      toast(`已删除地图「${tp.title}」`);
+    };
+
+    window.copyDeliv = () => {
+      const s = document.getElementById("d-body").textContent;
+      copyText(s, "已复制行动卡内容");
+    };
+
+    window.exportBackup = () => {
+      closeMoreMenu();
+      const blob = new Blob([JSON.stringify(st, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "xingtu-backup.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast("已导出全部学习进度备份");
+    };
+
+    window.importBackup = inp => {
+      closeMoreMenu();
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const obj = JSON.parse(r.result);
+          if (obj && typeof obj === "object" && obj.prog && typeof obj.prog === "object") {
+            st = {
+              ...loadState(),
+              ...obj,
+              prog: obj.prog || {},
+              recalls: obj.recalls || {},
+              logs: obj.logs || {},
+              custom: Array.isArray(obj.custom) ? obj.custom : []
+            };
+            save();
+            render();
+            toast("学习记录已恢复");
+          } else {
+            toast("这份文件不是有效的星图备份");
+          }
+        } catch {
+          toast("备份文件无法读取，请检查格式");
+        }
+      };
+      r.readAsText(f);
+      inp.value = "";
+    };
+
+    window.exportMd = () => {
+      const tp = allTopics().find(t => t.id === curTopicId) || BUILTIN[0];
+      const md =
+        `# ${tp.title}\n\n> ${tp.goal}\n\n` +
+        tp.nodes.map(n =>
+          `## ${n.c} ${n.t}（掌握度 ${getP(n.id).lv}/3 · ${n.p0 ? "必学核心" : "进阶选修"}）\n` +
+          `- 在全局里的位置：${n.rel}\n` +
+          `- 自测问题：${n.q}\n` +
+          `- 核心要点词：${(n.kw || []).join(" / ")}\n` +
+          `- 我的复述：${st.recalls[n.id] || "待填写"}\n` +
+          `- 参考要点：${n.a}\n`
+        ).join("\n") +
+        `\n## 行动卡：${tp.delivTitle}\n\n${tp.deliv}\n`;
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${tp.title}.md`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast("已导出学习笔记");
+    };
+
+    // =========================================================================
+    // Full-Screen Flashcard Review Mode
+    // =========================================================================
+    let fcList = [];
+    let fcIdx = 0;
+    let fcShow = false;
+
+    window.openFlashcards = () => {
+      const now = today();
+      fcList = [];
+      allTopics().forEach(tp => tp.nodes.forEach(nd => {
+        const pr = getP(nd.id);
+        if (pr.lv > 0 && pr.nextDay !== null && pr.nextDay <= now) {
+          fcList.push({ tp, nd });
+        }
+      }));
+      if (!fcList.length) {
+        toast("今天没有到期的复习卡片啦");
+        return;
+      }
+      fcIdx = 0;
+      fcShow = false;
+      document.getElementById("fc-bg").classList.add("open");
+      renderFlashcard();
+    };
+
+    window.closeFlashcards = () => document.getElementById("fc-bg").classList.remove("open");
+    window.flipFlashcard = () => { fcShow = !fcShow; renderFlashcard(); };
+    window.rateFlashcard = lv => {
+      const cur = fcList[fcIdx];
+      rate(cur.nd.id, lv);
+      fcIdx += 1;
+      fcShow = false;
+      if (fcIdx >= fcList.length) {
+        closeFlashcards();
+        toast("今天到期的闪卡全部复习完啦");
+      } else {
+        renderFlashcard();
+      }
+    };
+
+    function renderFlashcard() {
+      const { tp, nd } = fcList[fcIdx];
+      document.getElementById("fc-card").innerHTML = `
+        <div class="modal-hd">
+          <span class="pill">${iconSvg("zap", "ic ic-sm")}<span>闪卡复习 ${fcIdx + 1} / ${fcList.length}</span></span>
+          <button type="button" class="icon-btn" aria-label="关闭闪卡" onclick="closeFlashcards()">${iconSvg("x", "ic")}</button>
+        </div>
+        <div class="eyebrow">${esc(tp.title)} · ${esc(nd.c)} ${esc(nd.t)}</div>
+        <h3 style="font-size:18px;font-weight:800;line-height:1.4;color:var(--ink)">${esc(nd.q)}</h3>
+        <div class="rel-box" style="margin:2px 0">${esc(nd.rel)}</div>
+        <div>
+          <button type="button" class="btn" onclick="flipFlashcard()">${iconSvg(fcShow ? "eyeOff" : "eye", "ic ic-sm")}<span>${fcShow ? "收起参考要点" : "翻看参考要点"}</span></button>
+        </div>
+        <div class="ans ${fcShow ? "show" : ""}" style="margin-top:0"><strong>参考要点：</strong>${esc(nd.a)}</div>
+        <div style="font-size:13px;color:var(--ink-2);font-weight:700">回忆效果打分（系统自动安排下次复习时间）：</div>
+        <div class="rates">
+          <button type="button" class="rbtn" onclick="rateFlashcard(1)">1 · 忘了(明天)</button>
+          <button type="button" class="rbtn" onclick="rateFlashcard(2)">2 · 想起来了</button>
+          <button type="button" class="rbtn" onclick="rateFlashcard(3)">3 · 秒答掌握</button>
+          <button type="button" class="rbtn" onclick="closeFlashcards()">稍后再刷</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Create / Import New Map Modal (Quick Manual + AI Helper)
+    // =========================================================================
+    function buildAiPrompt() {
+      const topicName = (document.getElementById("ai-topic-name").value || "").trim() || "（请替换为你想学的新领域，例如：摄影构图入门 / 买房避坑指南 / 咖啡手冲）";
+      const topicGoal = (document.getElementById("ai-topic-goal").value || "").trim() || "零基础在 3–7 天内掌握核心脉络并能实战上手";
+      return [
+        `请作为温和且经验丰富的领域导师，为学习主题「${topicName}」生成一份可直接导入「星图 · 万能全景知识地图」的标准 JSON 数据。`,
+        `学习目标：${topicGoal}`,
+        ``,
+        `编写要求：`,
+        `1. 全程使用通俗易懂的大白话，避免生僻机器术语，不使用任何 Emoji。`,
+        `2. 只输出合法 JSON 对象，不要附加解释文字。`,
+        `3. 设计 8 个步骤：6 个必学核心（p0: 1）+ 2 个进阶选修（p0: 0），用 next 数组标明前后学习顺序。`,
+        `4. 每个步骤短标题 t 控制在 10 个汉字以内，要点词 kw 给 3 个高区分度词（用于复述查漏）。`,
+        `5. 格式如下：`,
+        `{`,
+        `  "id": "topic_slug_en",`,
+        `  "title": "${topicName}",`,
+        `  "eye": "领域分类 · 共 8 个核心步骤（6 必学 · 2 选修）",`,
+        `  "goal": "${topicGoal}",`,
+        `  "delivTitle": "学完立刻能用：一页纸行动清单",`,
+        `  "deliv": "1. ...\\n2. ...\\n3. ...",`,
+        `  "nodes": [`,
+        `    {`,
+        `      "id": "n1",`,
+        `      "c": "01",`,
+        `      "t": "步骤短标题",`,
+        `      "p0": 1,`,
+        `      "next": ["n2"],`,
+        `      "rel": "这一步在整个学习路径里的位置和作用",`,
+        `      "q": "一道让人合上答案用大白话讲清原理的自测问题",`,
+        `      "kw": ["要点词1", "要点词2", "要点词3"],`,
+        `      "a": "精炼好懂的参考要点（80字以内）"`,
+        `    }`,
+        `  ]`,
+        `}`
+      ].join("\n");
+    }
+
+    window.updateAiPromptPreview = () => {
+      const pre = document.getElementById("ai-prompt-pre");
+      if (pre) pre.textContent = buildAiPrompt();
+    };
+
+    window.togglePromptPreview = () => {
+      showPromptPreview = !showPromptPreview;
+      updateAiPromptPreview();
+      document.getElementById("ai-prompt-pre").classList.toggle("show", showPromptPreview);
+      document.getElementById("b-toggle-prompt").textContent = showPromptPreview ? "收起提示词" : "预览提示词";
+    };
+
+    window.copyAiPrompt = () => {
+      updateAiPromptPreview();
+      copyText(buildAiPrompt(), "提示词已复制，直接发给你的 AI 助手即可");
+    };
+
+    window.setModalTab = tab => {
+      modalTab = tab;
+      document.getElementById("tab-btn-manual").classList.toggle("active", tab === "manual");
+      document.getElementById("tab-btn-ai").classList.toggle("active", tab === "ai");
+      document.getElementById("panel-manual").style.display = tab === "manual" ? "flex" : "none";
+      document.getElementById("panel-ai").style.display = tab === "ai" ? "flex" : "none";
+    };
+
+    window.openModal = () => {
+      closeMoreMenu();
+      setModalTab(modalTab);
+      updateAiPromptPreview();
+      document.getElementById("mbg").classList.add("open");
+    };
+
+    window.closeModal = () => document.getElementById("mbg").classList.remove("open");
+
+    function normalizeImportedTopic(raw) {
+      if (!raw || typeof raw !== "object" || !raw.title || !Array.isArray(raw.nodes) || !raw.nodes.length) {
+        return null;
+      }
+      const id = String(raw.id || ("imp_" + Date.now())).replace(/[^a-zA-Z0-9_-]/g, "_");
+      const usedIds = new Set();
+      const idMap = {};
+      const cleanedNodes = raw.nodes.map((n, idx) => {
+        const origId = String(n.id || `${id}_${idx + 1}`);
+        let nid = origId;
+        if (usedIds.has(nid) || allTopics().some(tp => tp.nodes.some(x => x.id === nid))) {
+          nid = `${id}_n${idx + 1}`;
+        }
+        usedIds.add(nid);
+        idMap[origId] = nid;
+        const kw = Array.isArray(n.kw)
+          ? n.kw.map(x => String(x).trim()).filter(Boolean)
+          : String(n.kw || n.t || "").split(/[,，、\s]+/).filter(Boolean).slice(0, 3);
+        return {
+          id: nid,
+          c: String(n.c || String(idx + 1).padStart(2, "0")),
+          t: String(n.t || `步骤 ${idx + 1}`).trim(),
+          p0: n.p0 === 0 || n.p0 === false ? 0 : 1,
+          next: Array.isArray(n.next) ? n.next.map(String) : [],
+          rel: String(n.rel || `属于「${raw.title}」学习路径的第 ${idx + 1} 站。`),
+          q: String(n.q || `合上资料，用自己的话讲清楚：「${n.t || "这一步"}」解决什么问题？`),
+          kw: kw.length ? kw : [String(n.t || "核心").slice(0, 4)],
+          a: String(n.a || "结合实际场景梳理关键原理、适用前提和一个具体例子。")
+        };
+      });
+
+      const validSet = new Set(cleanedNodes.map(n => n.id));
+      cleanedNodes.forEach((n, idx) => {
+        n.next = n.next.map(tid => idMap[tid] || tid).filter(tid => validSet.has(tid) && tid !== n.id);
+        if (!n.next.length && idx < cleanedNodes.length - 1 && !raw.nodes.some(x => Array.isArray(x.next) && x.next.length)) {
+          n.next = [cleanedNodes[idx + 1].id];
+        }
+      });
+
+      const { nodes: laidOut } = computeDagLayout(cleanedNodes);
+      const finalNodes = laidOut.map(({ lx, ly, ...rest }) => ({ ...rest, x: lx, y: ly }));
+      const coreCnt = finalNodes.filter(n => n.p0).length;
+      const optCnt = finalNodes.length - coreCnt;
+
+      return {
+        id: allTopics().some(t => t.id === id) ? `${id}_${Date.now()}` : id,
+        title: String(raw.title).trim(),
+        eye: String(raw.eye || `自定义地图 · 共 ${finalNodes.length} 个核心步骤（${coreCnt} 必学 · ${optCnt} 选修）`),
+        goal: String(raw.goal || "掌握核心脉络并能用自己的话讲清落地。"),
+        delivTitle: String(raw.delivTitle || `「${raw.title}」速查行动卡`),
+        deliv: String(raw.deliv || `核心学习顺序：\n` + finalNodes.map((n, i) => `${i + 1}. ${n.t}`).join("\n")),
+        nodes: finalNodes
+      };
+    }
+
+    window.submitAiJson = () => {
+      let rawText = (document.getElementById("ai-json-in").value || "").trim();
+      if (!rawText) {
+        toast("请先把 AI 回复的内容粘贴到输入框里");
+        return;
+      }
+      rawText = rawText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      const firstBrace = rawText.indexOf("{");
+      const lastBrace = rawText.lastIndexOf("}");
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        rawText = rawText.slice(firstBrace, lastBrace + 1);
+      }
+      try {
+        const parsed = JSON.parse(rawText);
+        const normalized = normalizeImportedTopic(parsed);
+        if (!normalized) {
+          toast("内容里缺少主题名或步骤列表，请让 AI 重新生成完整回复");
+          return;
+        }
+        st.custom.push(normalized);
+        save();
+        curTopicId = normalized.id;
+        curNodeId = normalized.nodes[0].id;
+        document.getElementById("ai-json-in").value = "";
+        closeModal();
+        render();
+        toast(`已生成互动地图「${normalized.title}」`);
+      } catch {
+        toast("内容格式不完整，请确认已复制 AI 回复的全部大括号内容");
+      }
+    };
+
+    window.submitManualTopic = () => {
+      const title = (document.getElementById("m-title").value || "").trim();
+      const goal = (document.getElementById("m-goal").value || "").trim() || "掌握核心脉络并能用自己的话讲清落地。";
+      const rawNodes = (document.getElementById("m-nodes").value || "").trim();
+      const items = rawNodes.split(/[\r\n,，、]+/).map(s => s.trim()).filter(Boolean).slice(0, 12);
+      if (!title || !items.length) {
+        toast("请填上主题名称和至少 1 个学习步骤");
+        return;
+      }
+      const id = "cus_" + Date.now();
+      const coreCutoff = items.length <= 4 ? items.length : Math.max(4, items.length - 2);
+      const rawObj = {
+        id,
+        title,
+        eye: `我的学习地图 · 共 ${items.length} 个核心步骤（${coreCutoff} 必学 · ${items.length - coreCutoff} 选修）`,
+        goal,
+        delivTitle: `「${title}」速查行动卡`,
+        deliv: `核心学习顺序：\n` + items.map((item, i) => `${i + 1}. ${item}`).join("\n"),
+        nodes: items.map((item, i) => ({
+          id: `${id}_${i + 1}`,
+          c: String(i + 1).padStart(2, "0"),
+          t: item,
+          p0: i < coreCutoff ? 1 : 0,
+          next: i < items.length - 1 ? [`${id}_${i + 2}`] : [],
+          rel: `属于「${title}」学习路径的第 ${i + 1} 站。`,
+          q: `合上资料，用自己的话讲清楚：「${item}」解决什么问题，最关键的是什么？`,
+          kw: [item.slice(0, 6)],
+          a: `围绕「${item}」总结核心原理、常见误区和一个身边的真实例子。`
+        }))
+      };
+      const normalized = normalizeImportedTopic(rawObj);
+      st.custom.push(normalized);
+      save();
+      curTopicId = normalized.id;
+      curNodeId = normalized.nodes[0].id;
+      document.getElementById("m-title").value = "";
+      document.getElementById("m-goal").value = "";
+      document.getElementById("m-nodes").value = "";
+      closeModal();
+      render();
+      toast(`已生成新学习地图「${normalized.title}」`);
+    };
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal();
+        closeFlashcards();
+        closeMoreMenu();
+      }
+    });
+
+    render();
+
+  </script>
+</body>
+</html>

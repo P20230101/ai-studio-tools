@@ -1,0 +1,156 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>效率与学习小工具集 · 打开即用</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%230F766E'/%3E%3Crect x='44' y='56' width='76' height='144' rx='14' fill='%23FFFFFF'/%3E%3Crect x='136' y='56' width='76' height='144' rx='14' fill='%23FFFFFF'/%3E%3Crect x='150' y='76' width='48' height='48' rx='12' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+      color: #0F172A;
+      background: radial-gradient(circle at 12% 8%, #EEF4FF 0%, transparent 42%),
+                  radial-gradient(circle at 88% 12%, #F0FDFA 0%, transparent 40%),
+                  #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: 100%; max-width: 980px; }
+    header { text-align: center; margin-bottom: 40px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #0F766E; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+    }
+    .lead {
+      margin: 0 auto;
+      max-width: 580px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #475569;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      text-decoration: none;
+      color: inherit;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 26px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -10px rgba(15, 23, 42, 0.08);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+    }
+    .card.jade:hover { border-color: #0F766E; }
+    .card.cobalt:hover { border-color: #1D4ED8; }
+    .card.indigo:hover { border-color: #4338CA; }
+    .icon { width: 54px; height: 54px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14); }
+    .icon svg { width: 54px; height: 54px; display: block; }
+    .title { font-size: 19px; font-weight: 800; margin: 0; color: #0F172A; }
+    .sub { font-size: 13.5px; font-weight: 600; color: #475569; margin: -6px 0 0; }
+    .desc { font-size: 14px; line-height: 1.65; color: #475569; margin: 0; flex: 1; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 6px;
+    }
+    .card.jade .cta { background: #0F766E; }
+    .card.cobalt .cta { background: #1D4ED8; }
+    .card.indigo .cta { background: #4338CA; }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 13px;
+      color: #64748B;
+      line-height: 1.6;
+    }
+    @media (max-width: 840px) {
+      .grid { grid-template-columns: 1fr; }
+      body { padding: 32px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="pill"><span class="dot"></span><span>免费 · 免安装 · 数据全在本地浏览器处理</span></div>
+      <h1>打开即用的三件顺手小工具</h1>
+      <p class="lead">无需注册登录，电脑和手机点开就能直接用。你的试卷与笔记完全留在自己的设备里，绝不上传服务器。</p>
+    </header>
+
+    <main class="grid">
+      <a class="card jade" href="./qingjuan/">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" rx="56" fill="#0F766E"/><rect x="44" y="56" width="76" height="144" rx="14" fill="#FFFFFF"/><rect x="136" y="56" width="76" height="144" rx="14" fill="#FFFFFF"/><rect x="58" y="76" width="48" height="14" rx="7" fill="#0F766E"/><rect x="58" y="106" width="38" height="12" rx="6" fill="#0F766E"/><rect x="58" y="132" width="48" height="12" rx="6" fill="#0F766E"/><rect x="58" y="158" width="32" height="12" rx="6" fill="#0F766E"/><rect x="150" y="76" width="48" height="48" rx="12" fill="#F59E0B"/><rect x="150" y="140" width="48" height="12" rx="6" fill="#0F766E"/><rect x="150" y="164" width="32" height="12" rx="6" fill="#0F766E"/></svg>
+        </div>
+        <h2 class="title">青卷 · 试卷自动排版</h2>
+        <p class="sub">给老师和教研组的顺手排卷台</p>
+        <p class="desc">拖入 Word 或粘贴题目，语文数学英语全学科通用，原图一张不丢。支持 B4 双栏 / A3 大字 / A4 单栏、黑白预览、配套答题卡、直接改字与导出 PDF / Word。</p>
+        <span class="cta">立即打开青卷 →</span>
+      </a>
+
+      <a class="card cobalt" href="./zhishu/">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" rx="56" fill="#1D4ED8"/><path d="M 128 124.43 L 200 166 L 128 207.57 L 56 166 Z" fill="#FFFFFF"/><path d="M 128 104.43 L 200 146 L 128 187.57 L 56 146 Z" fill="#1D4ED8"/><path d="M 128 82.43 L 200 124 L 128 165.57 L 56 124 Z" fill="#FFFFFF"/><path d="M 128 105.52 L 160 124 L 128 142.48 L 96 124 Z" fill="#1D4ED8"/><rect x="174" y="44" width="34" height="34" rx="10" fill="#FBBF24"/></svg>
+        </div>
+        <h2 class="title">智枢 · 从想法到完美成品</h2>
+        <p class="sub">全流程项目规划与交稿把关助手</p>
+        <p class="desc">选方向、写一句大白话目标，自动生成清晰的七步闭环路线图（含并行、来回自修与打回重修）、发给 AI 的开工任务书，以及交稿前的四重自查清单。</p>
+        <span class="cta">立即打开智枢 →</span>
+      </a>
+
+      <a class="card indigo" href="./xingtu/">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" rx="56" fill="#4338CA"/><path d="M 80 72.57 L 176 128 L 80 183.43 Z" fill="#FFFFFF"/><path d="M 96 100.28 L 144 128 L 96 155.72 Z" fill="#4338CA"/><circle cx="80" cy="72.57" r="24" fill="#FFFFFF"/><circle cx="80" cy="183.43" r="24" fill="#FFFFFF"/><circle cx="176" cy="128" r="28" fill="#2DD4BF"/><circle cx="176" cy="128" r="10" fill="#4338CA"/></svg>
+        </div>
+        <h2 class="title">星图 · 万能全景知识地图</h2>
+        <p class="sub">陌生领域从 0 到看懂全貌的速通台</p>
+        <p class="desc">用交互全景地图一眼看清陌生领域主干与盲区，配合「用自己的话讲一遍」关键词检漏、科学间隔复习提醒与闪卡记忆，还支持一键导入任意新主题。</p>
+        <span class="cta">立即打开星图 →</span>
+      </a>
+    </main>
+
+    <footer>纯静态离线网页工具 · 所有文件解析、改字、导出均在您的浏览器本地完成，安全不上传</footer>
+  </div>
+</body>
+</html>

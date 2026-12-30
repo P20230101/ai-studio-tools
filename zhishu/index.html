@@ -1,0 +1,3988 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智枢 · 从想法到完美成品</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20256%20256%22%20width=%22256%22%20height=%22256%22%3E%0A%20%20%3Ctitle%3E%E6%99%BA%E6%9E%A2%20%C2%B7%20%E4%B8%87%E8%83%BDAI%E9%A1%B9%E7%9B%AE%E6%80%BB%E6%8E%A7%E5%8F%B0%3C/title%3E%0A%20%20%3Crect%20width=%22256%22%20height=%22256%22%20rx=%2256%22%20fill=%22%231D4ED8%22/%3E%0A%20%20%3Cpath%20d=%22M%20128%20124.43%20L%20200%20166%20L%20128%20207.57%20L%2056%20166%20Z%22%20fill=%22%23FFFFFF%22/%3E%0A%20%20%3Cpath%20d=%22M%20128%20104.43%20L%20200%20146%20L%20128%20187.57%20L%2056%20146%20Z%22%20fill=%22%231D4ED8%22/%3E%0A%20%20%3Cpath%20d=%22M%20128%2082.43%20L%20200%20124%20L%20128%20165.57%20L%2056%20124%20Z%22%20fill=%22%23FFFFFF%22/%3E%0A%20%20%3Cpath%20d=%22M%20128%20105.52%20L%20160%20124%20L%20128%20142.48%20L%2096%20124%20Z%22%20fill=%22%231D4ED8%22/%3E%0A%20%20%3Crect%20x=%22174%22%20y=%2244%22%20width=%2234%22%20height=%2234%22%20rx=%2210%22%20fill=%22%23FBBF24%22/%3E%0A%3C/svg%3E">
+  <style>
+:root {
+  /* Elevated Editorial Warmth · Royal Sapphire & Warm Paper (WCAG AA >= 4.5:1) */
+  --canvas: #F7F9FC;
+  --surface: #FFFFFF;
+  --surface-paper: #FDFEFE;
+  --surface-subtle: #F4F7FB;
+  --hairline: #E5EAF2;
+  --border: #D4DCE8;
+
+  --ink: #0F172A;
+  --ink-secondary: #334155;
+  --muted: #475569;
+
+  /* Royal Sapphire Cobalt */
+  --sapphire-700: #1D4ED8;
+  --sapphire-800: #1E40AF;
+  --sapphire-600: #2563EB;
+  --sapphire-100: #DBEAFE;
+  --sapphire-50: #EEF4FF;
+  --sapphire-border: #C7DBFE;
+
+  /* Warm Gold Accent */
+  --gold-500: #D97706;
+  --gold-400: #FBBF24;
+  --amber-bg: #FEF3C7;
+  --amber-ink: #92400E;
+  --amber-border: #FDE68A;
+
+  /* Calm Emerald Check */
+  --ok-bg: #ECFDF5;
+  --ok-ink: #047857;
+  --ok-border: #A7F3D0;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -18px rgba(29, 78, 216, 0.14);
+  --shadow-hover: 0 6px 22px -10px rgba(29, 78, 216, 0.22), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-active: 0 10px 24px -8px rgba(29, 78, 216, 0.34);
+
+  --ease: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font-sans: "PingFang SC", "Microsoft YaHei UI", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(219, 234, 254, 0.55) 0%, rgba(247, 249, 252, 0) 36%),
+    radial-gradient(circle at 92% 2%, rgba(254, 243, 199, 0.50) 0%, rgba(247, 249, 252, 0) 32%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sapphire-600);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 1000;
+  background: var(--sapphire-700);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--ease);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.90);
+  border-bottom: 1px solid var(--hairline);
+  backdrop-filter: blur(14px);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+}
+
+.brand-icon svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.nav-link:hover {
+  background: var(--sapphire-50);
+  color: var(--sapphire-700);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease), transform var(--ease);
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--sapphire-700);
+  color: #FFFFFF;
+  border-color: var(--sapphire-700);
+  box-shadow: 0 3px 10px -2px rgba(29, 78, 216, 0.28);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--sapphire-800);
+  border-color: var(--sapphire-800);
+  box-shadow: 0 8px 18px -4px rgba(29, 78, 216, 0.34);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--sapphire-50);
+  border-color: var(--sapphire-border);
+  color: var(--sapphire-700);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+}
+
+.btn.is-copied {
+  background: var(--ok-ink);
+  border-color: var(--ok-ink);
+  color: #FFFFFF;
+}
+
+/* Page Layout */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 22px 84px;
+}
+
+.section {
+  margin-bottom: 58px;
+  scroll-margin-top: 86px;
+}
+
+.section-head {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sapphire-700);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--sapphire-border);
+  padding: 5px 13px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--gold-400);
+  flex-shrink: 0;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+  color: var(--ink);
+  max-inline-size: none;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.32rem, 2.1vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.72;
+  max-width: 66ch;
+}
+
+/* Hero Banner */
+.hero-banner {
+  padding: 36px 38px 32px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #EEF4FF 0%, #FFFFFF 52%, #FFFBF2 100%);
+  border: 1px solid #E2EAF6;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+}
+
+.hero-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.value-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid #E5ECF7;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.value-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--sapphire-50);
+  color: var(--sapphire-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.value-icon.is-gold {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+}
+
+.value-icon.is-ok {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.value-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.value-desc {
+  display: block;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+/* Main Surface Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.workbench-card {
+  padding: 30px;
+}
+
+.step-block {
+  margin-bottom: 30px;
+}
+
+.step-block:last-child {
+  margin-bottom: 0;
+}
+
+.step-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.step-heading-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--sapphire-50);
+  border: 1px solid var(--sapphire-border);
+  color: var(--sapphire-700);
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-heading h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+/* Step 1: 6 Warm Scenario Cards */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.preset-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease), transform var(--ease);
+}
+
+.preset-btn:hover {
+  border-color: var(--sapphire-border);
+  background: var(--sapphire-50);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.preset-btn.is-active {
+  background: var(--sapphire-700);
+  border-color: var(--sapphire-700);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-active);
+}
+
+.preset-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--sapphire-50);
+  color: var(--sapphire-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.preset-btn.is-active .preset-icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--gold-400);
+}
+
+.preset-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.preset-name {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.preset-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.preset-btn.is-active .preset-name {
+  color: #FFFFFF;
+}
+
+.preset-btn.is-active .preset-desc {
+  color: #DBEAFE;
+}
+
+/* Step 2: Clean 2-Field Form + Collapsible Optional Details */
+.form-stack {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.field-hint {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.field input[type="text"]:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--sapphire-600);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.optional-drawer {
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+}
+
+.optional-drawer summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 2px;
+  user-select: none;
+  transition: color var(--ease);
+}
+
+.optional-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.optional-drawer summary:hover {
+  color: var(--sapphire-700);
+}
+
+.optional-drawer[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.optional-drawer summary svg {
+  transition: transform var(--ease);
+}
+
+.optional-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* Step 3: Editorial Output Panel */
+.output-shell {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.output-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--hairline);
+  flex-wrap: wrap;
+}
+
+.output-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.output-tab:hover {
+  background: var(--surface);
+  color: var(--sapphire-700);
+  border-color: var(--hairline);
+}
+
+.output-tab.is-active {
+  background: var(--sapphire-700);
+  color: #FFFFFF;
+  border-color: var(--sapphire-700);
+  box-shadow: 0 3px 10px -2px rgba(29, 78, 216, 0.25);
+}
+
+.output-panel {
+  display: none;
+  padding: 22px;
+}
+
+.output-panel.is-active {
+  display: block;
+}
+
+.panel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.panel-meta {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Warm-Ivory Editorial Letter Card (for Human Reading) */
+.editorial-paper {
+  margin: 0;
+  padding: 22px 24px;
+  background: var(--surface-paper);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-left: 4px solid var(--sapphire-700);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.78;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 410px;
+  overflow-y: auto;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dev-drawer {
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  padding: 12px 16px;
+}
+
+.dev-drawer summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dev-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.dev-drawer summary:hover {
+  color: var(--sapphire-700);
+}
+
+.dev-drawer-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+
+.dev-code {
+  margin: 10px 0 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: #0F172A;
+  color: #F8FAFC;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+/* Friendly Archive Switcher */
+.archive-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.archive-tab {
+  min-height: 38px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.archive-tab:hover {
+  border-color: var(--sapphire-600);
+  color: var(--sapphire-700);
+}
+
+.archive-tab.is-active {
+  background: var(--sapphire-700);
+  border-color: var(--sapphire-700);
+  color: #FFFFFF;
+}
+
+/* Share Cards */
+.share-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.share-card {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.share-card h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.share-card p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.share-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.inline-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sapphire-700);
+  word-break: break-all;
+}
+
+/* SECTION 2: 7-STEP EDITORIAL ROADMAP */
+.roadmap-card {
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.roadmap-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.step-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.step-pill {
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.step-pill:hover {
+  border-color: var(--sapphire-600);
+  color: var(--sapphire-700);
+  background: var(--sapphire-50);
+}
+
+.step-pill.is-active {
+  background: var(--sapphire-700);
+  border-color: var(--sapphire-700);
+  color: #FFFFFF;
+}
+
+.step-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.svg-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #F8FAFE 0%, #FFFFFF 100%);
+  border: 1px solid var(--hairline);
+  padding: 10px;
+}
+
+.workflow-svg {
+  display: block;
+  width: 100%;
+  min-width: 820px;
+  height: auto;
+  user-select: none;
+}
+
+.stage-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.stage-node .node-bg {
+  fill: #FFFFFF;
+  stroke: #D8E2F0;
+  stroke-width: 1.5;
+  transition: fill var(--ease), stroke var(--ease), stroke-width var(--ease);
+}
+
+.stage-node:hover .node-bg {
+  fill: #F4F8FF;
+  stroke: #2563EB;
+  stroke-width: 2.2;
+}
+
+.stage-node:focus-visible .node-bg {
+  stroke: #1D4ED8;
+  stroke-width: 3;
+}
+
+.stage-node.is-active .node-bg {
+  fill: #EEF4FF;
+  stroke: #1D4ED8;
+  stroke-width: 2.6;
+}
+
+.stage-node .node-badge {
+  fill: #EFF4FB;
+  transition: fill var(--ease);
+}
+
+.stage-node.is-active .node-badge {
+  fill: #1D4ED8;
+}
+
+.stage-node .node-num {
+  fill: #1D4ED8;
+  font-size: 13px;
+  font-weight: 800;
+  transition: fill var(--ease);
+}
+
+.stage-node.is-active .node-num {
+  fill: #FFFFFF;
+}
+
+.stage-node .node-title {
+  fill: #0F172A;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.stage-node .node-sub {
+  fill: #475569;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Step Detail Card */
+.inspector {
+  padding: 28px;
+}
+
+.inspector-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.inspector-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.inspector-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--sapphire-700);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.inspector-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.inspector-tagline {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.detail-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.detail-box-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--sapphire-700);
+}
+
+.detail-box p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.compare-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compare-col {
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.compare-amateur {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: var(--ink);
+}
+
+.compare-expert {
+  background: var(--sapphire-50);
+  border: 1px solid var(--sapphire-border);
+  color: var(--ink);
+}
+
+.compare-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.compare-amateur .compare-label {
+  color: var(--amber-ink);
+}
+
+.compare-expert .compare-label {
+  color: var(--sapphire-700);
+}
+
+.evidence-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.evidence-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.evidence-list svg {
+  color: var(--ok-ink);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.stage-prompt-bar {
+  background: var(--sapphire-50);
+  border: 1px solid var(--sapphire-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stage-prompt-content {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.stage-prompt-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sapphire-700);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stage-prompt-text {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* SECTION 3: 4-DIMENSION CHECKLIST */
+.matrix-shell {
+  padding: 28px;
+}
+
+.matrix-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.progress-summary {
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.progress-count {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.readiness-pill {
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  border: 1px solid var(--amber-border);
+}
+
+.readiness-pill.is-ready {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-color: var(--ok-border);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--hairline);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--sapphire-700);
+  border-radius: 999px;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.progress-fill.is-ready {
+  background: var(--ok-ink);
+}
+
+.matrix-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.angle-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.angle-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.angle-tab:hover {
+  border-color: var(--sapphire-border);
+  background: var(--sapphire-50);
+}
+
+.angle-tab.is-active {
+  background: var(--sapphire-700);
+  border-color: var(--sapphire-700);
+  color: #FFFFFF;
+}
+
+.angle-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.angle-tab-meta {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.angle-tab.is-active .angle-tab-meta {
+  color: #DBEAFE;
+}
+
+.angle-group {
+  margin-bottom: 22px;
+}
+
+.angle-group:last-child {
+  margin-bottom: 0;
+}
+
+.angle-group.is-hidden {
+  display: none;
+}
+
+.angle-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+  flex-wrap: wrap;
+}
+
+.angle-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.angle-group-title svg {
+  color: var(--sapphire-700);
+}
+
+.angle-group-role {
+  font-size: 13.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.check-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+.check-item:hover {
+  border-color: var(--sapphire-border);
+  background: #F9FBFF;
+}
+
+.check-item.is-checked {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.check-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.check-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #FFFFFF;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+.check-item:hover .check-box {
+  border-color: var(--sapphire-600);
+}
+
+.check-input:focus-visible + .check-box {
+  outline: 2px solid var(--sapphire-600);
+  outline-offset: 2px;
+}
+
+.check-item.is-checked .check-box {
+  background: var(--ok-ink);
+  border-color: var(--ok-ink);
+}
+
+.check-box svg {
+  opacity: 0;
+  transition: opacity var(--ease);
+}
+
+.check-item.is-checked .check-box svg {
+  opacity: 1;
+}
+
+.check-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.check-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+
+.priority-tag {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.prio-must {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  border: 1px solid var(--amber-border);
+}
+
+.prio-nice {
+  background: var(--sapphire-50);
+  color: var(--sapphire-700);
+  border: 1px solid var(--sapphire-border);
+}
+
+.check-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.check-item.is-checked .check-title {
+  color: var(--ok-ink);
+}
+
+.check-desc {
+  display: block;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* SECTION 4: 6 EVERYDAY PHRASES */
+.prompt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.prompt-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.prompt-card:hover {
+  border-color: var(--sapphire-border);
+  box-shadow: var(--shadow-hover);
+}
+
+.prompt-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.prompt-icon-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.prompt-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--sapphire-50);
+  color: var(--sapphire-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.prompt-card h3 {
+  margin: 0 0 3px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.prompt-when {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.prompt-tag {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sapphire-700);
+  background: var(--sapphire-50);
+  border: 1px solid var(--sapphire-border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.prompt-quote {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-left: 3.5px solid var(--sapphire-700);
+  border-radius: var(--radius-sm);
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.68;
+  word-break: break-word;
+}
+
+.prompt-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Footer & Toast */
+.footer {
+  border-top: 1px solid var(--hairline);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.print-only {
+  display: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .hero-values,
+  .preset-grid,
+  .inspector-grid,
+  .checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .angle-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-links {
+    display: none;
+  }
+  .hero-values,
+  .optional-grid,
+  .share-grid,
+  .inspector-grid,
+  .prompt-grid,
+  .checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    padding: 11px 16px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .container {
+    padding: 18px 14px 56px;
+  }
+  .hero-banner {
+    padding: 24px 18px 22px;
+  }
+  .workbench-card,
+  .roadmap-card,
+  .inspector,
+  .matrix-shell,
+  .prompt-card {
+    padding: 18px;
+  }
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+  .angle-tabs {
+    grid-template-columns: 1fr;
+  }
+  .output-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .output-tab {
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 13.5px;
+  }
+  .panel-actions,
+  .matrix-controls {
+    width: 100%;
+  }
+  .panel-actions .btn,
+  .stage-prompt-bar .btn,
+  .prompt-card-foot .btn {
+    width: 100%;
+  }
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF;
+    color: #0F172A;
+    font-size: 13px;
+  }
+  .topbar,
+  .skip-link,
+  .roadmap-toolbar,
+  .matrix-controls,
+  .angle-tabs,
+  .btn,
+  .toast,
+  .dev-drawer,
+  .footer-actions {
+    display: none !important;
+  }
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+  .card,
+  .hero-banner {
+    box-shadow: none;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    break-inside: avoid;
+  }
+  .svg-scroll-wrap {
+    overflow: visible;
+    border: none;
+    padding: 0;
+  }
+  .workflow-svg {
+    min-width: 0;
+    width: 100%;
+  }
+  .angle-group,
+  .angle-group.is-hidden {
+    display: block !important;
+    break-inside: avoid;
+  }
+  .checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .print-only {
+    display: block;
+    margin-top: 16px;
+  }
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .print-table th,
+  .print-table td {
+    border: 1px solid #CBD5E1;
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-table th {
+    background: #EEF4FF;
+    color: #1D4ED8;
+  }
+}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#launcher-section">
+        <span class="brand-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<rect width="256" height="256" rx="56" fill="#1D4ED8"/>
+  <path d="M 128 124.43 L 200 166 L 128 207.57 L 56 166 Z" fill="#FFFFFF"/>
+  <path d="M 128 104.43 L 200 146 L 128 187.57 L 56 146 Z" fill="#1D4ED8"/>
+  <path d="M 128 82.43 L 200 124 L 128 165.57 L 56 124 Z" fill="#FFFFFF"/>
+  <path d="M 128 105.52 L 160 124 L 128 142.48 L 96 124 Z" fill="#1D4ED8"/>
+  <rect x="174" y="44" width="34" height="34" rx="10" fill="#FBBF24"/>
+</svg></span>
+        <span class="brand-text">
+          <span class="brand-title">智枢</span>
+          <span class="brand-sub">从想法到完美成品</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="页面导航">
+        <a class="nav-link" href="#launcher-section">开始新计划</a>
+        <a class="nav-link" href="#workflow-section">七步路线图</a>
+        <a class="nav-link" href="#acceptance-section">交稿前自查</a>
+        <a class="nav-link" href="#prompts-section">常用沟通句</a>
+      </nav>
+
+      <button type="button" class="btn btn-outline btn-sm" id="btn-print-page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>导出 / 打印</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- SECTION 1: HERO + HUMAN WORKBENCH -->
+    <section id="launcher-section" class="section" aria-labelledby="hero-title">
+      <div class="hero-banner">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>全流程项目助手 · 双击即用</span>
+        </span>
+        <h1 id="hero-title">把脑子里的想法，一步步做成拿得出手的成品</h1>
+        <p class="lead">选好方向、用大白话写下想做什么，立刻帮你理出清晰的行动路线、给 AI 的任务书，以及交稿前的防踩坑检查表。</p>
+
+        <div class="hero-values" aria-label="核心特色">
+          <div class="value-card">
+            <span class="value-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </span>
+            <span>
+              <span class="value-title">七步清晰路线</span>
+              <span class="value-desc">从零摸底到最终交付，不迷路</span>
+            </span>
+          </div>
+
+          <div class="value-card">
+            <span class="value-icon is-gold" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </span>
+            <span>
+              <span class="value-title">四重交稿把关</span>
+              <span class="value-desc">提前挑出漏洞，拿出去有底气</span>
+            </span>
+          </div>
+
+          <div class="value-card">
+            <span class="value-icon is-ok" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+            </span>
+            <span>
+              <span class="value-title">打开就能用</span>
+              <span class="value-desc">不用装软件，发给朋友也能直接开</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card workbench-card">
+        <!-- Step 1 -->
+        <div class="step-block">
+          <div class="step-heading">
+            <div class="step-heading-left">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3>你这次想做什么？</h3>
+            </div>
+            <span class="field-hint">点选最接近的一类，下面会自动给出贴合的参考示例</span>
+          </div>
+          <div class="preset-grid" id="preset-grid" role="radiogroup" aria-label="选择这次想做的事情类型"></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-block">
+          <div class="step-heading">
+            <div class="step-heading-left">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3>用大白话告诉我你的想法</h3>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-form">填入参考示例</button>
+          </div>
+
+          <div class="form-stack">
+            <div class="field">
+              <label for="input-project-name">
+                <span>给这件事起个名字</span>
+                <span class="field-hint">想到什么写什么，随时可改</span>
+              </label>
+              <input type="text" id="input-project-name" value="团队周报自动整理工具" placeholder="例如：团队周报自动整理工具">
+            </div>
+
+            <div class="field">
+              <label for="input-project-goal">
+                <span>做到什么样子，你才算满意？</span>
+                <span class="field-hint">说清楚给谁用、解决什么麻烦就够了</span>
+              </label>
+              <textarea id="input-project-goal" rows="3" placeholder="例如：做成同事双击就能打开的小工具，把每周分散的文字自动整理成清爽的一页总结。"></textarea>
+            </div>
+
+            <details class="optional-drawer">
+              <summary>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                <span>更多补充（可选：不想踩的坑 / 电脑存放位置）</span>
+              </summary>
+              <div class="optional-grid">
+                <div class="field">
+                  <label for="input-redlines">
+                    <span>明确不做 / 最不想踩的坑</span>
+                  </label>
+                  <textarea id="input-redlines" rows="2" placeholder="例如：不要让别人装一堆软件、界面别花哨难看、不要改坏原始文件"></textarea>
+                </div>
+                <div class="field">
+                  <label for="input-workspace-path">
+                    <span>电脑里的存放文件夹（可选）</span>
+                  </label>
+                  <input type="text" id="input-workspace-path" value="" placeholder="不填也完全不影响，例如：桌面上的项目文件夹">
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-block">
+          <div class="step-heading">
+            <div class="step-heading-left">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3>你的专属行动方案（实时生成）</h3>
+            </div>
+            <span class="field-hint">上面一改，下面立刻跟着更新，直接点复制就能用</span>
+          </div>
+
+          <div class="output-shell">
+            <div class="output-tabs" role="tablist" aria-label="切换方案内容">
+              <button type="button" class="output-tab is-active" data-output-tab="tab-kickoff" role="tab" aria-selected="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>发给 AI 的开工任务书</span>
+              </button>
+              <button type="button" class="output-tab" data-output-tab="tab-review" role="tab" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>交稿前的「挑刺验收」指令</span>
+              </button>
+              <button type="button" class="output-tab" data-output-tab="tab-archive" role="tab" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>保存项目档案</span>
+              </button>
+              <button type="button" class="output-tab" data-output-tab="tab-share" role="tab" aria-selected="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span>发给朋友一起用</span>
+              </button>
+            </div>
+
+            <!-- TAB 1: KICKOFF BRIEF -->
+            <div class="output-panel is-active" id="tab-kickoff" role="tabpanel">
+              <div class="panel-toolbar">
+                <span class="panel-meta">把下面这段话直接复制发给你的 AI 助手，它会按顺序做好调研、立规矩、出成品并自己查错把关。</span>
+                <div class="panel-actions">
+                  <button type="button" class="btn btn-primary" id="btn-copy-kickoff">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>一键复制任务书</span>
+                  </button>
+                  <button type="button" class="btn btn-outline" id="btn-download-kickoff">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>保存为文档</span>
+                  </button>
+                </div>
+              </div>
+              <div class="editorial-paper" id="out-kickoff-preview"></div>
+            </div>
+
+            <!-- TAB 2: PRE-DELIVERY REVIEW PROMPT -->
+            <div class="output-panel" id="tab-review" role="tabpanel">
+              <div class="panel-toolbar">
+                <span class="panel-meta">快交稿时，新开一个干净的对话窗口发下面这段话，让它站在严苛读者的立场帮你提前挑出所有硬伤。</span>
+                <div class="panel-actions">
+                  <button type="button" class="btn btn-primary" id="btn-copy-review">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>一键复制验收指令</span>
+                  </button>
+                  <button type="button" class="btn btn-outline" id="btn-download-review">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>保存验收指令</span>
+                  </button>
+                </div>
+              </div>
+              <div class="editorial-paper" id="out-review-preview"></div>
+
+              <details class="dev-drawer">
+                <summary>
+                  <span>专业开发者：一键命令行复核脚本（日常使用可忽略）</span>
+                  <span>展开查看</span>
+                </summary>
+                <div class="dev-drawer-body">
+                  <div class="panel-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-copy-dev-cmd">复制命令</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-download-dev-cmd">下载复核脚本</button>
+                  </div>
+                  <pre class="dev-code" id="out-dev-cmd"></pre>
+                </div>
+              </details>
+            </div>
+
+            <!-- TAB 3: PROJECT ARCHIVE DOWNLOADS -->
+            <div class="output-panel" id="tab-archive" role="tabpanel">
+              <div class="panel-toolbar">
+                <div class="archive-tabs" role="tablist" aria-label="切换项目档案内容">
+                  <button type="button" class="archive-tab is-active" data-archive-key="goal_doc" role="tab" aria-selected="true">项目目标与边界说明</button>
+                  <button type="button" class="archive-tab" data-archive-key="guide_doc" role="tab" aria-selected="false">操作手册与避坑记录</button>
+                  <button type="button" class="archive-tab" data-archive-key="check_doc" role="tab" aria-selected="false">交稿把关标准</button>
+                  <button type="button" class="archive-tab" data-archive-key="auto_tool" role="tab" aria-selected="false">自动检查小工具</button>
+                </div>
+                <div class="panel-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-copy-archive">复制当前内容</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-download-archive">
+                    <span id="btn-download-archive-label">下载这份文档</span>
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-download-all-archive">打包下载完整项目档案</button>
+                </div>
+              </div>
+              <div class="editorial-paper" id="out-archive-preview"></div>
+            </div>
+
+            <!-- TAB 4: SHARE WITH FRIENDS -->
+            <div class="output-panel" id="tab-share" role="tabpanel">
+              <div class="share-grid">
+                <div class="share-card">
+                  <div>
+                    <h4>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                        <polyline points="13 2 13 9 20 9"></polyline>
+                      </svg>
+                      <span>方式一：微信 / QQ 直接发文件，双击就开</span>
+                    </h4>
+                    <p>这个页面把所有内容都装进了一个文件里，不需要安装任何软件，也不挑网络。</p>
+                    <ol class="share-steps">
+                      <li>找到你正在打开的这个文件，直接发给同事、朋友或团队成员。</li>
+                      <li>对方收到后，在电脑上直接<strong>双击打开</strong>就能马上开始规划自己的项目。</li>
+                      <li>勾选过的自查进度会自动保存在对方自己的浏览器里，刷新也不会丢。</li>
+                    </ol>
+                  </div>
+                  <div>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-copy-share-msg">复制给朋友的推荐话术</button>
+                  </div>
+                </div>
+
+                <div class="share-card">
+                  <div>
+                    <h4>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                      </svg>
+                      <span>方式二：10 秒变成在线网址，手机也能点开</span>
+                    </h4>
+                    <p>如果想在手机微信里直接点开使用，可以免费生成一个长期有效的专属网址。</p>
+                    <ol class="share-steps">
+                      <li>在浏览器打开免费拖放页面：<span class="inline-pill">app.netlify.com/drop</span></li>
+                      <li>把配套的 <span class="inline-pill">web-workflow</span> 整个文件夹直接拖进页面里的虚线框。</li>
+                      <li>等 10 秒钟就会出现一个专属链接，发到微信群里大家点开就能直接用。</li>
+                    </ol>
+                  </div>
+                  <div>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-copy-netlify-url">复制拖放网址</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 7-STEP EDITORIAL VISUAL ROADMAP -->
+    <section id="workflow-section" class="section" aria-labelledby="workflow-title">
+      <div class="section-head">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>有条不紊 · 七步闭环</span>
+        </span>
+        <h2 id="workflow-title">从想法到成品的「七步路线图」</h2>
+        <p class="lead">点一下图里的任意一步，下面就会展开这一步怎么少走弯路、高手和普通做法差在哪，还会顺手把你的项目名字填进现成的沟通话术里。</p>
+      </div>
+
+      <div class="card roadmap-card">
+        <div class="roadmap-toolbar">
+          <div class="step-pills" role="tablist" aria-label="快速切换步骤">
+            <button type="button" class="step-pill is-active" data-stage-btn="1" role="tab" aria-selected="true">1. 先看全貌</button>
+            <button type="button" class="step-pill" data-stage-btn="2" role="tab" aria-selected="false">2. 立好规矩</button>
+            <button type="button" class="step-pill" data-stage-btn="3" role="tab" aria-selected="false">3. 定好样子</button>
+            <button type="button" class="step-pill" data-stage-btn="4" role="tab" aria-selected="false">4. 分头推进</button>
+            <button type="button" class="step-pill" data-stage-btn="5" role="tab" aria-selected="false">5. 自动查错</button>
+            <button type="button" class="step-pill" data-stage-btn="6" role="tab" aria-selected="false">6. 找茬把关</button>
+            <button type="button" class="step-pill" data-stage-btn="7" role="tab" aria-selected="false">7. 沉淀经验</button>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-prev-stage" aria-label="上一步">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>上一步</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-next-stage" aria-label="下一步">
+              <span>下一步</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="svg-scroll-wrap">
+          <svg class="workflow-svg" viewBox="0 0 1120 426" role="img" aria-label="从想法到验收成功的闭环路线图（含并行推进、自动修复与打回返工）">
+            <defs>
+              <marker id="arr-main" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1D4ED8"></path>
+              </marker>
+              <marker id="arr-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"></path>
+              </marker>
+              <marker id="arr-reject" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"></path>
+              </marker>
+              <marker id="arr-pass" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"></path>
+              </marker>
+              <marker id="arr-soft" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3B82F6"></path>
+              </marker>
+            </defs>
+
+            <rect x="12" y="12" width="1096" height="370" rx="20" fill="#F8FAFE" stroke="#E2EAF6" stroke-width="1.2"></rect>
+
+            <!-- ROW 1 MAIN FORWARD ARROWS: 1 -> 2 -> 3 -> 4 -->
+            <line x1="252" y1="78" x2="292" y2="78" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-main)"></line>
+            <line x1="518" y1="78" x2="558" y2="78" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-main)"></line>
+            <line x1="784" y1="78" x2="824" y2="78" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-main)"></line>
+
+            <!-- 4 -> 5 (Right vertical forward arrow) -->
+            <line x1="1028" y1="134" x2="1028" y2="210" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arr-main)"></line>
+            <rect x="974" y="158" width="108" height="24" rx="12" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
+            <text x="1028" y="174" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="700">做好立刻查错</text>
+
+            <!-- LOOP 1 (AMBER): 5 <-> 4 Auto-Fix Loop (up to 3 rounds) -->
+            <path d="M 884 214 L 884 140" fill="none" stroke="#D97706" stroke-width="2.4" stroke-dasharray="6 3" marker-end="url(#arr-warn)"></path>
+            <rect x="812" y="158" width="144" height="24" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"></rect>
+            <text x="884" y="174" text-anchor="middle" fill="#92400E" font-size="12" font-weight="700">有错来回自修 ≤3轮</text>
+
+            <!-- 5 -> 6 (Passed auto check -> enter strict review) -->
+            <line x1="828" y1="258" x2="664" y2="258" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arr-main)"></line>
+            <rect x="678" y="246" width="134" height="24" rx="12" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
+            <text x="745" y="262" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="700">自检通过 · 送挑刺</text>
+
+            <!-- LOOP 2 (CRIMSON ROSE): 6 -> 4 Strict Rejection & Rework Loop (up to 2 rounds) -->
+            <path d="M 548 214 L 548 176 Q 548 168 556 168 L 792 168 Q 800 168 800 160 L 800 112 Q 800 104 808 104 L 824 104" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#arr-reject)"></path>
+            <rect x="572" y="156" width="194" height="26" rx="13" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"></rect>
+            <text x="669" y="173" text-anchor="middle" fill="#B91C1C" font-size="12" font-weight="800">不达标打回重修（最多 2 轮）</text>
+
+            <!-- 6 -> 7 (EMERALD GREEN PASS: Verified Success!) -->
+            <line x1="436" y1="258" x2="262" y2="258" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-pass)"></line>
+            <rect x="276" y="245" width="144" height="26" rx="13" fill="#ECFDF5" stroke="#34D399" stroke-width="1.3"></rect>
+            <text x="348" y="262" text-anchor="middle" fill="#047857" font-size="12.5" font-weight="800">验收成功 · 正式交稿</text>
+
+            <!-- LOOP 3 (BLUE): 7 -> 2 Reuse lessons for next project -->
+            <path d="M 144 214 L 144 176 Q 144 168 152 168 L 400 168 Q 408 168 408 160 L 408 134" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-soft)"></path>
+            <rect x="196" y="156" width="166" height="24" rx="12" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
+            <text x="279" y="172" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="700">好经验反哺下个项目</text>
+
+            <!-- ESCALATION TO HUMAN (From both 5 and 6 if max loops exceeded) -->
+            <path d="M 946 304 L 946 342 Q 946 350 938 350 L 826 350" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-warn)"></path>
+            <path d="M 548 304 L 548 342 Q 548 350 556 350 L 580 350" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-reject)"></path>
+            <rect x="584" y="332" width="238" height="34" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"></rect>
+            <text x="703" y="353" text-anchor="middle" fill="#92400E" font-size="12.5" font-weight="800">超限仍卡住 → 立刻找你拍板</text>
+
+            <!-- STEP CARDS: ROW 1 -->
+            <g class="stage-node is-active" data-stage="1" role="button" tabindex="0" aria-pressed="true" aria-label="第 1 步：先看全貌">
+              <rect class="node-bg" x="30" y="30" width="222" height="98" rx="16"></rect>
+              <rect class="node-badge" x="44" y="42" width="30" height="24" rx="8"></rect>
+              <text class="node-num" x="59" y="58.5" text-anchor="middle">1</text>
+              <text class="node-title" x="84" y="59.5">先看全貌</text>
+              <text class="node-sub" x="44" y="88">摸清盲区、借力现成好方案</text>
+              <text class="node-sub" x="44" y="108">避免一上来闷头走弯路</text>
+            </g>
+
+            <g class="stage-node" data-stage="2" role="button" tabindex="0" aria-pressed="false" aria-label="第 2 步：立好规矩">
+              <rect class="node-bg" x="296" y="30" width="222" height="98" rx="16"></rect>
+              <rect class="node-badge" x="310" y="42" width="30" height="24" rx="8"></rect>
+              <text class="node-num" x="325" y="58.5" text-anchor="middle">2</text>
+              <text class="node-title" x="350" y="59.5">立好规矩</text>
+              <text class="node-sub" x="310" y="88">写清目标边界与绝对底线</text>
+              <text class="node-sub" x="310" y="108">防止越改越偏、越做越乱</text>
+            </g>
+
+            <g class="stage-node" data-stage="3" role="button" tabindex="0" aria-pressed="false" aria-label="第 3 步：定好样子">
+              <rect class="node-bg" x="562" y="30" width="222" height="98" rx="16"></rect>
+              <rect class="node-badge" x="576" y="42" width="30" height="24" rx="8"></rect>
+              <text class="node-num" x="591" y="58.5" text-anchor="middle">3</text>
+              <text class="node-title" x="616" y="59.5">定好样子</text>
+              <text class="node-sub" x="576" y="88">先敲定风格、排版与标准</text>
+              <text class="node-sub" x="576" y="108">消灭做到一半推倒重来</text>
+            </g>
+
+            <!-- STEP 4: EXPLICIT PARALLEL TRACKS VISUAL -->
+            <g class="stage-node" data-stage="4" role="button" tabindex="0" aria-pressed="false" aria-label="第 4 步：分头并行推进">
+              <rect class="node-bg" x="828" y="26" width="256" height="106" rx="16"></rect>
+              <rect class="node-badge" x="842" y="38" width="30" height="24" rx="8"></rect>
+              <text class="node-num" x="857" y="54.5" text-anchor="middle">4</text>
+              <text class="node-title" x="882" y="55.5">分头并行推进</text>
+              <rect x="842" y="72" width="70" height="22" rx="6" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
+              <text x="877" y="87" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="700">核心功能</text>
+              <rect x="920" y="72" width="70" height="22" rx="6" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
+              <text x="955" y="87" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="700">界面设计</text>
+              <rect x="998" y="72" width="72" height="22" rx="6" fill="#EEF4FF" stroke="#BFDBFE" stroke-width="1"></rect>
+              <text x="1034" y="87" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="700">测试核对</text>
+              <text class="node-sub" x="842" y="114">多路并行不打架 · 被打回也回这里修</text>
+            </g>
+
+            <!-- STEP CARDS: ROW 2 -->
+            <g class="stage-node" data-stage="5" role="button" tabindex="0" aria-pressed="false" aria-label="第 5 步：自动查错">
+              <rect class="node-bg" x="828" y="214" width="256" height="90" rx="16"></rect>
+              <rect class="node-badge" x="842" y="226" width="30" height="24" rx="8"></rect>
+              <text class="node-num" x="857" y="242.5" text-anchor="middle">5</text>
+              <text class="node-title" x="882" y="243.5">自动查错</text>
+              <text class="node-sub" x="842" y="272">程序逐项自动验真、抓低级错误</text>
+              <text class="node-sub" x="842" y="290">没过就自动回第 4 步修好再测</text>
+            </g>
+
+            <g class="stage-node" data-stage="6" role="button" tabindex="0" aria-pressed="false" aria-label="第 6 步：找茬把关">
+              <rect class="node-bg" x="436" y="214" width="224" height="90" rx="16"></rect>
+              <rect class="node-badge" x="450" y="226" width="30" height="24" rx="8"></rect>
+              <text class="node-num" x="465" y="242.5" text-anchor="middle">6</text>
+              <text class="node-title" x="490" y="243.5">找茬把关</text>
+              <text class="node-sub" x="450" y="272">换独立挑剔视角审查 + 肉眼看图</text>
+              <text class="node-sub" x="450" y="290">发现硬伤直接打回 · 零硬伤才放行</text>
+            </g>
+
+            <!-- STEP 7: EMERALD VERIFIED SUCCESS MILESTONE -->
+            <g class="stage-node" data-stage="7" role="button" tabindex="0" aria-pressed="false" aria-label="第 7 步：验收成功与经验沉淀">
+              <rect class="node-bg" x="30" y="214" width="228" height="90" rx="16" style="stroke:#10B981;stroke-width:2;"></rect>
+              <rect class="node-badge" x="44" y="226" width="30" height="24" rx="8" style="fill:#059669;"></rect>
+              <text class="node-num" x="59" y="242.5" text-anchor="middle" style="fill:#FFFFFF;">7</text>
+              <text class="node-title" x="84" y="243.5" style="fill:#047857;">验收成功 · 沉淀</text>
+              <text class="node-sub" x="44" y="272">正式交稿可用，好经验存成模板</text>
+              <text class="node-sub" x="44" y="290">下次做同类项目直接复用省力气</text>
+            </g>
+
+            <!-- LEGEND -->
+            <g transform="translate(30, 406)">
+              <line x1="0" y1="0" x2="24" y2="0" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-main)"></line>
+              <text x="32" y="4" fill="#475569" font-size="12.5" font-weight="600">主线推进</text>
+
+              <line x1="106" y1="0" x2="130" y2="0" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-warn)"></line>
+              <text x="138" y="4" fill="#475569" font-size="12.5" font-weight="600">自动来回修复</text>
+
+              <line x1="238" y1="0" x2="262" y2="0" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-reject)"></line>
+              <text x="270" y="4" fill="#B91C1C" font-size="12.5" font-weight="700">不达标打回重修</text>
+
+              <line x1="384" y1="0" x2="408" y2="0" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-pass)"></line>
+              <text x="416" y="4" fill="#047857" font-size="12.5" font-weight="700">验收成功交付</text>
+
+              <text x="1060" y="4" text-anchor="end" fill="#1D4ED8" font-size="12.5" font-weight="700">点击任意卡片查看下方详解与沟通话术</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- STEP DETAIL CARD -->
+      <article class="card inspector" id="stage-inspector" aria-live="polite">
+        <div class="inspector-header">
+          <div class="inspector-title-group">
+            <div class="inspector-num" id="insp-code">1</div>
+            <div>
+              <h3 class="inspector-title" id="insp-title"></h3>
+              <p class="inspector-tagline" id="insp-tagline"></p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="insp-copy-top">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>复制这一步的沟通话术</span>
+          </button>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="detail-box">
+            <h4 class="detail-box-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+              <span>这一步解决什么问题</span>
+            </h4>
+            <p id="insp-goal"></p>
+          </div>
+
+          <div class="detail-box">
+            <h4 class="detail-box-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5"></path>
+                <path d="M8 21H3v-5"></path>
+                <path d="M21 3l-7 7"></path>
+                <path d="M3 21l7-7"></path>
+              </svg>
+              <span>普通做法 vs 高手做法</span>
+            </h4>
+            <div class="compare-stack">
+              <div class="compare-col compare-amateur">
+                <span class="compare-label">普通做法（容易返工）</span>
+                <span id="insp-amateur"></span>
+              </div>
+              <div class="compare-col compare-expert">
+                <span class="compare-label">高手做法（稳且省心）</span>
+                <span id="insp-expert"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <h4 class="detail-box-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span>这一步结束时你能拿到什么</span>
+            </h4>
+            <ul class="evidence-list" id="insp-evidence"></ul>
+          </div>
+        </div>
+
+        <div class="stage-prompt-bar">
+          <div class="stage-prompt-content">
+            <div class="stage-prompt-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>这一步可以直接发给 AI 的话（已自动填入你的项目名）</span>
+            </div>
+            <p class="stage-prompt-text" id="insp-prompt"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="insp-copy-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>一键复制</span>
+          </button>
+        </div>
+      </article>
+
+      <div class="print-only">
+        <h3>七步路线图速查表</h3>
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th>步骤</th>
+              <th>解决什么问题</th>
+              <th>能拿到什么</th>
+              <th>沟通话术</th>
+            </tr>
+          </thead>
+          <tbody id="print-stages-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 4-DIMENSION PRE-DELIVERY SELF-CHECK -->
+    <section id="acceptance-section" class="section" aria-labelledby="matrix-title">
+      <div class="section-head">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>发出去前最后核对一遍</span>
+        </span>
+        <h2 id="matrix-title">交稿前 4 个维度把把关</h2>
+        <p class="lead">不管做网页、写论文还是做工具，正式发给别人前花两分钟勾一遍这 12 项。勾完自动存在你的浏览器里，还能一键导出成文字记录留底。</p>
+      </div>
+
+      <div class="card matrix-shell">
+        <div class="matrix-status-bar">
+          <div class="progress-summary">
+            <div class="progress-top">
+              <span class="progress-count" id="matrix-progress-text">已核对 0 / 12 项</span>
+              <span class="readiness-pill" id="matrix-readiness-pill">还差 12 项待确认</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="matrix-progressbar">
+              <div class="progress-fill" id="matrix-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="matrix-controls">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-check-all">全部勾选</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-checks">重新开始</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-copy-report">复制检查记录</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-export-report">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>导出这份检查记录</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="angle-tabs" role="tablist" aria-label="按维度筛选检查项">
+          <button type="button" class="angle-tab is-active" data-angle-tab="all" role="tab" aria-selected="true">
+            <span class="angle-tab-top">
+              <span>全部 4 个维度</span>
+              <span id="tab-count-all">0/12</span>
+            </span>
+            <span class="angle-tab-meta">总览全部 12 项</span>
+          </button>
+          <button type="button" class="angle-tab" data-angle-tab="direction" role="tab" aria-selected="false">
+            <span class="angle-tab-top">
+              <span>方向与结构</span>
+              <span id="tab-count-direction">0/3</span>
+            </span>
+            <span class="angle-tab-meta">对不对 · 好不好改</span>
+          </button>
+          <button type="button" class="angle-tab" data-angle-tab="safety" role="tab" aria-selected="false">
+            <span class="angle-tab-top">
+              <span>稳妥与容错</span>
+              <span id="tab-count-safety">0/3</span>
+            </span>
+            <span class="angle-tab-meta">会不会出错卡死</span>
+          </button>
+          <button type="button" class="angle-tab" data-angle-tab="craft" role="tab" aria-selected="false">
+            <span class="angle-tab-top">
+              <span>观感与顺手</span>
+              <span id="tab-count-craft">0/3</span>
+            </span>
+            <span class="angle-tab-meta">舒不舒服 · 顺不顺手</span>
+          </button>
+          <button type="button" class="angle-tab" data-angle-tab="usable" role="tab" aria-selected="false">
+            <span class="angle-tab-top">
+              <span>外行可用度</span>
+              <span id="tab-count-usable">0/3</span>
+            </span>
+            <span class="angle-tab-meta">拿到手能不能直接用</span>
+          </button>
+        </div>
+
+        <div id="acceptance-groups"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 6 EVERYDAY PHRASES -->
+    <section id="prompts-section" class="section" aria-labelledby="prompts-title">
+      <div class="section-head">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>随手复制 · 一说就懂</span>
+        </span>
+        <h2 id="prompts-title">平时和 AI 聊天，直接复制这 6 句</h2>
+        <p class="lead">不用记任何复杂指令。遇到下面这 6 种常见情况，点一下复制粘贴发出去，AI 就能明白你想要的高标准。</p>
+      </div>
+
+      <div class="prompt-grid" id="lazy-prompt-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-meta">
+        <span>智枢 · 从想法到完美成品</span>
+        <span>|</span>
+        <span>完全在本地运行，不用装软件，发给朋友也能直接打开</span>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-outline btn-sm" href="#launcher-section">回到顶部</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-text">已复制到剪贴板</span>
+  </div>
+  <script>
+(function () {
+  'use strict';
+
+  var STORAGE_CHECK_KEY = 'zhishu_human_checklist_v2';
+  var REVIEW4_SCRIPT = 'C:\\Users\\Administrator\\.gemini\\config\\skills\\codex-collab\\scripts\\run_codex_review4.ps1';
+
+  var PRESETS = [
+    {
+      id: 'web_tool',
+      name: '做网页或小工具',
+      desc: '发给同事/朋友点开就能用',
+      reviewMode: 'general',
+      defaultName: '团队周报自动整理工具',
+      defaultGoal: '做一个发给同事双击就能打开的小工具网页，界面清爽好看、手机和电脑上都能顺手操作，不用装任何软件。',
+      defaultRedlines: '不让使用者安装任何环境；断网也能正常打开；界面清爽克制，不堆砌花哨装饰，手机上不出现错位和横向滚动。',
+      defaultDir: '我的网页小工具',
+      icon: '<rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>'
+    },
+    {
+      id: 'research_paper',
+      name: '写论文或做研究',
+      desc: '从查文献、理数据到过盲审',
+      reviewMode: 'mechanics',
+      defaultName: '实验数据复核与论文修订',
+      defaultGoal: '把实验数据、核心推导、高清配图和正文结论逐项核对清楚，消除数据打架和表达短板，顺利通过严苛审稿。',
+      defaultRedlines: '绝不凭空编造或篡改原始数据；绝不偷偷删掉异常样本而不做说明；所有图表的数字必须和正文严丝合缝。',
+      defaultDir: '我的科研论文项目',
+      icon: '<path d="M9 3h6"></path><path d="M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3"></path>'
+    },
+    {
+      id: 'automation',
+      name: '写自动效率工具',
+      desc: '把重复枯燥的手工活交给程序',
+      reviewMode: 'general',
+      defaultName: '批量文件整理与汇总助手',
+      defaultGoal: '做一个能自动批量处理文件夹内容的效率小助手，支持中文文件名和异常提醒，一键输出整理好的汇总表。',
+      defaultRedlines: '绝不擅自删除或覆盖原始文件；遇到格式不对的文件温和跳过并给出清单；不包含任何个人隐私信息。',
+      defaultDir: '我的自动效率助手',
+      icon: '<polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line>'
+    },
+    {
+      id: 'software_product',
+      name: '做完整软件产品',
+      desc: '长期迭代也不容易越改越乱',
+      reviewMode: 'general',
+      defaultName: '轻量级日常管理软件',
+      defaultGoal: '打造一款界面直观、运行稳定、后续加功能也不容易改崩的完整小软件，带一键启动入口和完善自检。',
+      defaultRedlines: '不盲目引入复杂难维护的大框架；不把核心数据和界面混在一起；每次更新前必须跑通核心功能测试。',
+      defaultDir: '我的软件产品',
+      icon: '<rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M2 20h20"></path>'
+    },
+    {
+      id: 'domain_learning',
+      name: '系统学一门新领域',
+      desc: '零基础快速看懂全貌、补齐盲区',
+      reviewMode: 'general',
+      defaultName: '陌生领域全景学习手册',
+      defaultGoal: '围绕想学的新主题，画出一张一看就懂的知识全景图、补齐关键前置概念和常见坑点，整理成离线学习手册。',
+      defaultRedlines: '不复制粘贴晦涩难懂的百科长文；不漏掉入门最容易卡壳的前置知识；每个核心概念都要配大白话例子。',
+      defaultDir: '我的主题学习手册',
+      icon: '<circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>'
+    },
+    {
+      id: 'content_video',
+      name: '做短视频或内容',
+      desc: '从选题拆解、脚本到成片复盘',
+      reviewMode: 'general',
+      defaultName: '高完成度主题内容企划',
+      defaultGoal: '打通选题打磨、节奏分镜、素材清单和成片质检，做出开头抓人、信息密度高、字幕画面零穿帮的成品。',
+      defaultRedlines: '不用有版权风险的素材和字体；不写空洞套话和生硬模板腔；发布前必须完整回看音画同步与字幕错字。',
+      defaultDir: '我的内容创作企划',
+      icon: '<polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect>'
+    }
+  ];
+
+  var STEPS = [
+    {
+      id: '1',
+      title: '先看全貌：摸清盲区，借力成熟方案',
+      tagline: '花 10 分钟看清全局，省下后面 3 天走弯路',
+      goal: '在急着动手前，先把这个领域有哪些核心环节、大家最容易踩什么坑、网上有没有已经验证过的成熟好方案摸清楚，决定哪些直接借鉴、哪些自己做。',
+      amateur: '一上来就让 AI 直接开写，做到一半才发现方向选歪了，或者早就有更省事的成熟方案。',
+      expert: '先画清全貌和盲区，横向比完 2-3 种现成思路，选定最短最稳的路线再开工。',
+      deliverables: [
+        '一张清晰的全貌梳理与常见暗坑提醒',
+        '现成可借鉴方案对比与取舍结论',
+        '明确的最短落地路线，不走冤枉路'
+      ],
+      promptTpl: '我要做「{{NAME}}」，希望做成这样：{{GOAL}}。先别急着直接动手做，请先帮我摸清这件事的全貌、外行最容易踩的坑，以及有没有值得直接借鉴的成熟方案，给我一条最短最稳的做法。'
+    },
+    {
+      id: '2',
+      title: '立好规矩：写清目标边界与防跑偏底线',
+      tagline: '先把边界和底线白纸黑字写下来，防止越改越乱',
+      goal: '把“要做成什么样、坚决不做哪些多余功能、以后怎么判断合不合格”写进项目的说明档案里，这样哪怕改到第 20 轮，AI 和你都不会跑偏。',
+      amateur: '全靠聊天记录随口交代，聊久了 AI 忘掉前面说过的要求，修一个问题顺手改坏三个老地方。',
+      expert: '开工前先把目标、底线和验收口径固定成清晰文档，后续每一步都照着这份规矩核对。',
+      deliverables: [
+        '一份简洁明了的目标与边界说明',
+        '操作备忘与已经踩过的坑记录',
+        '清晰可执行的交稿把关标准'
+      ],
+      promptTpl: '针对「{{NAME}}」，在正式开始前，请先帮我把规矩立好：整理一份简洁的目标与边界说明（明确红线：{{REDLINES}}）、日常操作备忘，以及交稿前的把关清单，确保后面越改越稳不跑偏。'
+    },
+    {
+      id: '3',
+      title: '定好样子：敲定视觉风格与核心标准',
+      tagline: '先对齐“长什么样、算不算合格”，消灭做到一半推倒重来',
+      goal: '先把成品的整体视觉气质、排版留白、信息结构以及关键指标敲定下来。做给真实用户看的东西，要清爽、克制、像精品应用，绝不敷衍。',
+      amateur: '想到哪做到哪，颜色刺眼、满屏拥挤，或者数据口径前后打架，做完了看着别扭只能重来。',
+      expert: '先定好统一的排版节奏、清晰配色与核心结构，确认方向舒服耐看后再大面积展开。',
+      deliverables: [
+        '清爽耐看的配色、字号与布局方案',
+        '清晰统一的内容结构，不前后打架',
+        '提前想好的重点检验场景'
+      ],
+      promptTpl: '请先为「{{NAME}}」定好样子和核心标准：界面和呈现方式要像成熟精品产品一样清爽耐看、说人话、好上手，电脑和手机看着都舒服；同时把核心数据结构和检验标准先对齐清楚。'
+    },
+    {
+      id: '4',
+      title: '分头推进：按模块有序落地，互不覆盖',
+      tagline: '把互不干扰的部分拆开推进，又快又不容易撞车',
+      goal: '把一整件大事拆成几个清晰的独立部分（比如内容、界面、核心逻辑、说明文档），明确每一块各自负责什么、谁改哪个文件，井然有序地拼成完整成品。',
+      amateur: '把所有东西全塞在一个超大文件里来回覆盖，改一行牵动全身，最后谁都不敢动。',
+      expert: '按清晰边界分模块推进，每个部分保持精炼易读，全部完成后再统一串起来联调。',
+      deliverables: [
+        '分工清晰、彼此不打架的模块划分',
+        '简洁好维护的完整成品',
+        '各部分衔接顺畅，没有遗留垃圾文件'
+      ],
+      promptTpl: '请按清晰模块把「{{NAME}}」稳步落成完整成品：把不同部分拆开有序推进、互不覆盖，每个模块保持清爽好维护，最后统一串通检查，直接交付可运行的完整结果。'
+    },
+    {
+      id: '5',
+      title: '自动查错：先跑一遍硬性检查，拦下基础错漏',
+      tagline: '不靠嘴说“应该没问题”，拿实打实的运行结果说话',
+      goal: '凡是能让电脑自动检查的细节——有没有报错、按钮灵不灵、格式对不对、会不会溢出——全部真跑一遍。遇到错误就按原因自己修好重测，最多连续试 3 次，绝不糊弄。',
+      amateur: '做完直接说“已经好了”，压根没亲自运行过；或者一报错就偷偷关掉检查项糊弄过关。',
+      expert: '真实跑完所有检查并确认零报错；如果连续修 3 次还卡住，立刻停手把真实卡点讲清楚交给人类定夺。',
+      deliverables: [
+        '真实跑通检查的明确结果，零报错',
+        '常见边界情况和异常输入均已验证',
+        '遇到真卡点如实说明，绝不掩盖'
+      ],
+      promptTpl: '请为「{{NAME}}」真实跑一遍全面自检（检查功能、语法、格式、极端输入和离线可用性）；遇到报错请按真实原因自动修好并重测，最多试 3 轮，绝不跳过检查，如果 3 轮仍卡住请直接告诉我卡在哪里。'
+    },
+    {
+      id: '6',
+      title: '找茬把关：换个独立视角挑刺 + 亲眼看成品',
+      tagline: '自己写完容易盲目自信，换双挑剔的眼睛提前把硬伤清零',
+      goal: '新开一个干净的独立视角，从“方向对不对、稳不稳妥、看着舒不舒服、外行能不能直接用”四个方面逐条找茬，同时真正打开成品亲眼看一遍电脑和手机效果，把所有明显硬伤修干净再交付。',
+      amateur: '自己觉得还行就直接发给老板或朋友，结果对方一打开就发现字被挡住、按钮点不动或数据算错。',
+      expert: '独立挑刺 + 亲眼看真实成品，按具体证据把硬伤彻底清零（最多返工 2 轮），确保交出去有底气。',
+      deliverables: [
+        '四个维度的独立挑刺意见与逐条修复记录',
+        '电脑和手机真实画面亲眼核验通过',
+        '彻底清零明显硬伤，安心交付'
+      ],
+      promptTpl: '「{{NAME}}」快要交稿了，请你站在严苛独立评审的立场帮我把最后一道关：从方向是否跑偏、极端情况是否稳妥、视觉排版是否舒服、外行拿到手能不能直接用这四个维度挑刺，并实际核验最终呈现效果，帮我把所有明显硬伤彻底修干净。'
+    },
+    {
+      id: '7',
+      title: '沉淀经验：留存好用的套路，越做越轻松',
+      tagline: '每做成一件事，就攒下一份下次能直接复用的好资产',
+      goal: '把这次跑通的好做法、避过的坑、好用的话术和检查标准保存下来；长期维护的项目每隔一段时间清理一次多余累赘，让它越用越顺手，而不是越来越臃肿。',
+      amateur: '交完稿就把经验全忘在旧聊天记录里，过两个月再做类似的事情，又把同样的坑重新踩一遍。',
+      expert: '项目收尾顺手把精华存成可复用模板，以后遇到同类需求一句话就能直接起飞。',
+      deliverables: [
+        '沉淀下来的可复用模板与避坑清单',
+        '干净精简的项目目录与最新说明',
+        '下一次启动更快更稳的经验复利'
+      ],
+      promptTpl: '「{{NAME}}」已经顺利完成了，请帮我做个清爽收尾：把这次最管用的做法和避过的坑整理成一份下次能直接复用的精简经验模板，并顺手清理掉项目里多余的临时内容。'
+    }
+  ];
+
+  var DIMENSIONS = [
+    {
+      id: 'direction',
+      title: '方向对不对、好不好改',
+      role: '确认没有偏离最初目标，以后想调整也很轻松',
+      icon: '<path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path>',
+      items: [
+        {
+          id: 'dir-1',
+          must: true,
+          title: '紧扣最初想做的事，没有乱塞多余累赘',
+          desc: '成品解决的正是你最在乎的问题，没有顺手加进一堆用不着、反而增加麻烦的东西。'
+        },
+        {
+          id: 'dir-2',
+          must: false,
+          title: '关键内容集中在一处，改一处就能全同步',
+          desc: '重要的名字、数据或文字不会东写一份西写一份，避免改完前面忘了后面导致前后打架。'
+        },
+        {
+          id: 'dir-3',
+          must: false,
+          title: '结构干净利落，没有遗留的半成品垃圾',
+          desc: '文件夹和内容条理清楚，没有多余的草稿、无效选项或让人困惑的废弃按钮。'
+        }
+      ]
+    },
+    {
+      id: 'safety',
+      title: '稳不稳妥、会不会出错',
+      role: '测试遇到奇怪内容、断网或误操作时会不会卡死',
+      icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>',
+      items: [
+        {
+          id: 'saf-1',
+          must: true,
+          title: '不泄露个人隐私，也不怕断网失效',
+          desc: '成品里没有误留密码、私密路径或随时可能打不开的外部网络资源，发给别人很安心。'
+        },
+        {
+          id: 'saf-2',
+          must: true,
+          title: '遇到空内容、超长文字或奇怪输入不会崩溃',
+          desc: '随便输很长的一段话、留空不填，或者放进带中文空格的文件名，都不会突然白屏报错。'
+        },
+        {
+          id: 'saf-3',
+          must: false,
+          title: '操作失误时有温和提示，而且能轻松退回',
+          desc: '万一点错或没填全，会用大白话告诉用户怎么处理，不会弹出一串看不懂的英文代码。'
+        }
+      ]
+    },
+    {
+      id: 'craft',
+      title: '看着舒不舒服、顺不顺手',
+      role: '像真实用户一样亲眼看一遍成品，确认美观耐看',
+      icon: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>',
+      items: [
+        {
+          id: 'crf-1',
+          must: true,
+          title: '已在电脑和手机上亲眼看过，零遮挡零错位',
+          desc: '不是光听 AI 说做好了，而是真实打开看过：按钮没被截断、文字没重叠、手机上也不用左右乱拖。'
+        },
+        {
+          id: 'crf-2',
+          must: false,
+          title: '字号清晰、配色克制，看着像认真打磨的作品',
+          desc: '文字和背景反差清楚不费眼，留白舒服，没有廉价粗糙感，拿出去给同事老板看很有面子。'
+        },
+        {
+          id: 'crf-3',
+          must: false,
+          title: '第一次打开就能看懂，核心动作一两步完成',
+          desc: '不需要读长篇说明书就能上手，点按钮之后有立刻看得见的反馈，操作起来很顺滑。'
+        }
+      ]
+    },
+    {
+      id: 'usable',
+      title: '发给外行能不能直接用',
+      role: '确认核心信息准确无误，不懂技术的人也能直接上手',
+      icon: '<polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>',
+      items: [
+        {
+          id: 'usb-1',
+          must: true,
+          title: '核心流程全部亲自试跑通过，不是靠猜',
+          desc: '从头到尾点了一遍主要功能，复制、保存、导出或计算结果全部真实可用。'
+        },
+        {
+          id: 'usb-2',
+          must: true,
+          title: '核心数字、文字、结论 100% 准确无漏项',
+          desc: '最关键的信息逐项核对过，没有张冠李戴、漏字算错或自相矛盾的地方。'
+        },
+        {
+          id: 'usb-3',
+          must: false,
+          title: '发给不懂技术的朋友，不用折腾安装就能直接开',
+          desc: '换一台普通电脑或手机，不需要配环境、不用装插件，打开就能马上享受到完整功能。'
+        }
+      ]
+    }
+  ];
+
+  var EVERYDAY_PHRASES = [
+    {
+      title: '想把一件事从头到尾稳妥做成',
+      when: '刚有想法，希望 AI 按清晰步骤帮我一做到底',
+      tag: '全流程省心版',
+      icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
+      tpl: '我想做「{{NAME}}」，最终希望达成：{{GOAL}}。请帮我一步步稳妥做完：先摸清全貌和常见坑，再写清边界和做法，定好清爽耐看的风格，分模块实现并自己实测查错，最后换个挑剔的视角把硬伤全修干净再交给我。'
+    },
+    {
+      title: '遇到完全不熟的新领域',
+      when: '刚接触陌生主题，怕盲人摸象走弯路',
+      tag: '先看全貌',
+      icon: '<circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>',
+      tpl: '我对「{{NAME}}」涉及的领域还不熟，先别急着动手。请先用大白话帮我画一张全景知识图，告诉我入门最容易踩的坑，再对比两三个成熟的现成方案，给我一条最省力的路线。'
+    },
+    {
+      title: '怕做到后面越改越乱',
+      when: '准备长期打磨一个项目，想提前立好边界',
+      tag: '立好规矩',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line>',
+      tpl: '在正式开始「{{NAME}}」之前，先帮我立好规矩：用简洁的文档写清楚我们的核心目标、明确不做的红线（{{REDLINES}}）以及交稿把关标准，后面每次改动都照这个守住底线。'
+    },
+    {
+      title: '想把页面做得好看、像精品应用',
+      when: '要做网页、工具或展示页，不想有粗糙模板感',
+      tag: '审美把关',
+      icon: '<rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>',
+      tpl: '帮我把「{{NAME}}」做得好看一点、不要太普通：界面全用自然的大白话给人看，留白舒朗、配色克制高级、字号清楚不费眼，电脑和手机打开都不变形，发给不懂技术的朋友也能双击直接用。'
+    },
+    {
+      title: '发给别人前最后把一道关',
+      when: '差不多做好了，想提前揪出自己没注意到的毛病',
+      tag: '交稿前挑刺',
+      icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path>',
+      tpl: '「{{NAME}}」快要发出去了，请你别客气，站在最挑剔的真实用户立场帮我找茬：从目标有没有跑偏、奇怪操作会不会卡死、界面看着舒不舒服、外行能不能直接用这四个方面逐条检查，有硬伤直接帮我改好再复查。'
+    },
+    {
+      title: '这次做得顺手，想留给以后复用',
+      when: '刚跑通一套很爽的做法，不想下次从零摸索',
+      tag: '沉淀经验',
+      icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>',
+      tpl: '「{{NAME}}」这次跑得很顺，请帮我把里面最值钱的做法、避坑清单和关键步骤提炼成一份精简模板存下来，同时把项目里多余没用的东西清理干净，以后做同类事情直接复用。'
+    }
+  ];
+
+  var state = {
+    presetId: 'web_tool',
+    activeOutputTab: 'tab-kickoff',
+    activeArchiveKey: 'goal_doc',
+    activeStepId: '1',
+    activeAngle: 'all',
+    checkedMap: {}
+  };
+
+  var toastTimer = null;
+
+  function getPreset(id) {
+    for (var i = 0; i < PRESETS.length; i++) {
+      if (PRESETS[i].id === id) return PRESETS[i];
+    }
+    return PRESETS[0];
+  }
+
+  function getStep(id) {
+    for (var i = 0; i < STEPS.length; i++) {
+      if (STEPS[i].id === id) return STEPS[i];
+    }
+    return STEPS[0];
+  }
+
+  function getStepIndex(id) {
+    for (var i = 0; i < STEPS.length; i++) {
+      if (STEPS[i].id === id) return i;
+    }
+    return 0;
+  }
+
+  function getUserInputs() {
+    var preset = getPreset(state.presetId);
+    var nameEl = document.getElementById('input-project-name');
+    var goalEl = document.getElementById('input-project-goal');
+    var redEl = document.getElementById('input-redlines');
+    var dirEl = document.getElementById('input-workspace-path');
+
+    var name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : preset.defaultName;
+    var goal = (goalEl && goalEl.value.trim()) ? goalEl.value.trim() : preset.defaultGoal;
+    var redlines = (redEl && redEl.value.trim()) ? redEl.value.trim() : preset.defaultRedlines;
+    var folder = (dirEl && dirEl.value.trim()) ? dirEl.value.trim() : preset.defaultDir;
+
+    return {
+      name: name,
+      goal: goal,
+      redlines: redlines,
+      folder: folder,
+      preset: preset
+    };
+  }
+
+  function fillTpl(tpl, data) {
+    return tpl
+      .replace(/\{\{NAME\}\}/g, data.name)
+      .replace(/\{\{GOAL\}\}/g, data.goal)
+      .replace(/\{\{REDLINES\}\}/g, data.redlines)
+      .replace(/\{\{FOLDER\}\}/g, data.folder);
+  }
+
+  function safeFilename(raw, fallback) {
+    var cleaned = String(raw || '').replace(/[\\/:*?"<>|\r\n\t]+/g, '_').replace(/\s+/g, '_').replace(/^_+|_+$/g, '');
+    return cleaned || fallback || 'project';
+  }
+
+  function psSingleQuote(str) {
+    return "'" + String(str || '').replace(/'/g, "''") + "'";
+  }
+
+  function formatTimestamp() {
+    var d = new Date();
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' +
+      pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  /* Safe localStorage */
+  function loadCheckedState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_CHECK_KEY);
+      if (!raw) return {};
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') return parsed;
+    } catch (e) {}
+    return {};
+  }
+
+  function saveCheckedState() {
+    try {
+      window.localStorage.setItem(STORAGE_CHECK_KEY, JSON.stringify(state.checkedMap));
+    } catch (e) {}
+  }
+
+  /* Safe copy & download */
+  function copyText(text, onDone) {
+    function done(ok) {
+      if (typeof onDone === 'function') onDone(ok);
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(function () {
+        done(true);
+      }).catch(function () {
+        done(fallbackCopy(text));
+      });
+      return;
+    }
+    done(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function downloadTextFile(filename, content) {
+    try {
+      var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showToast('已保存：' + filename);
+    } catch (e) {
+      showToast('当前环境暂不支持直接下载，可以点旁边的复制按钮');
+    }
+  }
+
+  function showToast(msg) {
+    var toast = document.getElementById('toast');
+    var txt = document.getElementById('toast-text');
+    if (!toast || !txt) return;
+    txt.textContent = msg;
+    toast.classList.add('is-visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('is-visible');
+    }, 2200);
+  }
+
+  function flashCopied(btn, originalLabel) {
+    if (!btn) return;
+    var span = btn.querySelector('span');
+    btn.classList.add('is-copied');
+    if (span) {
+      span.textContent = '已复制';
+    } else {
+      btn.textContent = '已复制';
+    }
+    setTimeout(function () {
+      btn.classList.remove('is-copied');
+      if (span) {
+        span.textContent = originalLabel;
+      } else {
+        btn.textContent = originalLabel;
+      }
+    }, 1500);
+  }
+
+  /* Content Generators (Warm Human Chinese) */
+  function buildKickoffBrief(data) {
+    return [
+      '你好，我想请你帮我把下面这件事一步步做成拿得出手的成品：',
+      '',
+      '【项目名称】' + data.name,
+      '【所属方向】' + data.preset.name + '（' + data.preset.desc + '）',
+      '【做到什么样才算满意】' + data.goal,
+      '【明确不做 / 最不想踩的坑】' + data.redlines,
+      '',
+      '请你默认帮我一做到底，中间不用反复反问，只有在涉及删数据、外发、花钱或实在卡住时再找我拍板。请按下面七个步骤稳稳推进：',
+      '',
+      '1. 先看全貌：先花一点时间摸清这件事的关键环节、常见暗坑和可借鉴的成熟好方案，选一条最短最稳的路线再动手。',
+      '2. 立好规矩：先把项目的目标边界、避坑备忘和交稿把关标准整理成清晰说明，防止越做到后面越乱。',
+      '3. 定好样子：先对齐整体风格、排版体验和核心标准——如果涉及界面，要像成熟精品产品一样清爽克制、说人话、电脑和手机看着都舒服。',
+      '4. 分头推进：把不同模块拆开有序推进、互不覆盖，保持结构简洁易读，最后完整串通。',
+      '5. 自动查错：做完后请你真实跑一遍全面检查（功能、格式、极端输入和离线体验），有错自己按原因修好再重测，最多连续试 3 轮，绝不跳过检查糊弄；如果 3 轮还卡住立刻如实告诉我。',
+      '6. 找茬把关：正式交给我前，换一个最挑剔的独立视角，从「方向对不对、稳不稳妥、看着舒不舒服、外行能不能直接用」四个维度逐条找茬，并亲眼核验最终呈现效果，把所有明显硬伤清零再交付。',
+      '7. 沉淀经验：完成后顺手给我一份简洁的交付总结，把这次最管用的做法留存下来方便以后复用。'
+    ].join('\n');
+  }
+
+  function buildReviewPrompt(data) {
+    return [
+      '请你暂时忘掉之前的开发过程，站在一位「眼光很毒、绝不客套」的独立把关人立场，帮我给即将交稿的「' + data.name + '」做一次全面挑刺验收。',
+      '',
+      '【我们原本想做成的样子】',
+      data.goal,
+      '',
+      '【必须守住的底线】',
+      data.redlines,
+      '',
+      '请你逐一核查下面 4 个维度，挑出所有真正影响体验或准确性的硬伤，每一条都请给出具体位置或实测现象（不要泛泛夸奖，也不要凭空猜测）：',
+      '',
+      '1. 方向对不对、好不好改：有没有偏离最初目标？有没有多塞进累赘的东西？以后想改一处会不会到处打架？',
+      '2. 稳不稳妥、会不会出错：遇到空内容、超长文字、奇怪文件名、断网或误操作时，会不会报错或卡死？有没有遗留个人隐私或失效链接？',
+      '3. 看着舒不舒服、顺不顺手：请真实打开成品看看电脑和手机上的呈现效果——有没有遮挡、错位、字太小或生硬的机器味？第一次打开能不能一两步上手？',
+      '4. 外行能不能直接用：核心数字、文字、功能是否全部亲自跑通准确？发给不懂技术的朋友，能不能零折腾直接用起来？',
+      '',
+      '最后请告诉我两件事：',
+      '- 哪些是「必须立刻修掉的硬伤」（有的话请直接帮我逐条修好并复查）；',
+      '- 全部修干净后，是否已经可以放心交稿。'
+    ].join('\n');
+  }
+
+  function buildDevReviewCommand(data) {
+    var mode = data.preset.reviewMode;
+    var workDir = data.folder.indexOf(':') >= 0 ? data.folder : ('D:\\Workspace\\' + safeFilename(data.name, 'my-project'));
+    var outFile = workDir.replace(/[\\\/]+$/, '') + '\\docs\\reviews\\acceptance_latest.md';
+    var targetText = '对照项目目标与把关标准，对「' + data.name + '」做 4 视角独立复核（目标：' + data.goal + '；底线：' + data.redlines + '）。';
+    return [
+      '$ErrorActionPreference = "Stop"',
+      '$ReviewScript = ' + psSingleQuote(REVIEW4_SCRIPT),
+      '$WorkDir      = ' + psSingleQuote(workDir),
+      '$OutFile      = ' + psSingleQuote(outFile),
+      '$Target       = ' + psSingleQuote(targetText),
+      '$Images       = @()',
+      '',
+      '& $ReviewScript -Profile ' + psSingleQuote(mode) + ' -WorkDir $WorkDir -Target $Target -Images $Images -OutFile $OutFile',
+      'if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }'
+    ].join('\n');
+  }
+
+  function buildArchiveFiles(data) {
+    var goalDoc = [
+      '# 项目目标与边界说明 · ' + data.name,
+      '',
+      '## 我们想做成什么',
+      '- **项目名称**：' + data.name,
+      '- **所属方向**：' + data.preset.name,
+      '- **满意标准**：' + data.goal,
+      '',
+      '## 明确不做与防跑偏底线',
+      '- ' + data.redlines,
+      '- 不跳过真实检查就直接交稿，不凭感觉猜“应该没问题”。',
+      '- 保持结构清爽，不把所有内容挤成一个难改的大杂烩。',
+      '',
+      '## 什么时候可以放心交付',
+      '1. 所有核心功能与边界情况都已经亲自实测通过。',
+      '2. 已经从四个维度完成挑刺把关，并亲眼看过电脑和手机效果。',
+      '3. 发给不熟悉细节的朋友，不需要折腾就能直接上手。'
+    ].join('\n');
+
+    var guideDoc = [
+      '# 操作手册与避坑记录 · ' + data.name,
+      '',
+      '## 基本信息',
+      '- **项目名称**：' + data.name,
+      '- **存放位置**：' + data.folder,
+      '- **更新时间**：' + formatTimestamp(),
+      '',
+      '## 常用推进节奏',
+      '1. 每次大改前先回头看一眼《项目目标与边界说明》，确认方向没歪。',
+      '2. 改动完成后先跑一遍基础查错，遇到问题按根因修复（最多连续试 3 轮）。',
+      '3. 准备正式发给别人前，用《交稿把关标准》逐项核对并亲眼看一遍成品。',
+      '',
+      '## 避坑提醒',
+      '- 重点守住这些底线：' + data.redlines,
+      '- 如果反复修改 3 次仍卡住，先停下来重新核对最初假设，不要越补越乱。'
+    ].join('\n');
+
+    var checkDoc = [
+      '# 交稿把关标准 · ' + data.name,
+      '',
+      '正式发给别人之前，请逐一核对下面 4 个维度（所有关键项必须全部确认）：',
+      '',
+      '## 1. 方向对不对、好不好改',
+      '- 是否完全贴合最初目标，没有顺手塞进多余累赘？',
+      '- 核心内容是否集中管理，改一处就能同步，不会前后打架？',
+      '- 文件结构是否干净整洁，没有残留草稿或无用垃圾？',
+      '',
+      '## 2. 稳不稳妥、会不会出错',
+      '- 是否确保没有个人隐私泄露，也不依赖容易失效的外链？',
+      '- 遇到空内容、超长文本、特殊文件名或断网时会不会卡死？',
+      '- 点错操作时是否给出温和的大白话提示，并能轻松恢复？',
+      '',
+      '## 3. 看着舒不舒服、顺不顺手',
+      '- 是否已经在电脑和手机上亲眼看过成品，没有遮挡与错位？',
+      '- 字号、配色与留白是否舒服耐看，没有粗糙敷衍感？',
+      '- 第一次打开的人能不能一两步就完成最核心的操作？',
+      '',
+      '## 4. 发给外行能不能直接用',
+      '- 关键功能和计算是否全部亲自实跑验证过？',
+      '- 里面的核心文字、数字和导出结果是否完全准确？',
+      '- 换一台普通设备，不懂技术的人能不能直接打开就用？'
+    ].join('\n');
+
+    var autoTool = [
+      '# 自动检查小工具（可保存为 scripts/check.ps1 运行）',
+      'Set-StrictMode -Version Latest',
+      '$ErrorActionPreference = "Stop"',
+      '$root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)',
+      'Write-Host "开始检查项目：' + data.name.replace(/"/g, '') + '" -ForegroundColor Cyan',
+      '',
+      '$oversize = @()',
+      'if (Test-Path "$root\\src") {',
+      '  Get-ChildItem "$root\\src" -Recurse -File -Include "*.py","*.js","*.ts","*.ps1" | ForEach-Object {',
+      '    $n = [System.IO.File]::ReadAllLines($_.FullName).Length',
+      '    if ($n -gt 400) { $oversize += "$($_.Name) ($n lines)" }',
+      '  }',
+      '}',
+      'if ($oversize.Count -gt 0) { throw ("以下模块超过 400 行建议拆分: " + ($oversize -join ", ")) }',
+      '',
+      'if (Test-Path "$root\\tests") {',
+      '  python -m pytest "$root\\tests" -q',
+      '  if ($LASTEXITCODE -ne 0) { throw "自动化测试未通过，请先修复后再交稿" }',
+      '}',
+      '',
+      'Write-Host "全部自动检查已通过！" -ForegroundColor Green',
+      'exit 0'
+    ].join('\n');
+
+    return {
+      goal_doc: { label: '项目目标与边界说明', filename: safeFilename(data.name, '项目') + '_目标与边界说明.md', content: goalDoc },
+      guide_doc: { label: '操作手册与避坑记录', filename: safeFilename(data.name, '项目') + '_操作手册与避坑记录.md', content: guideDoc },
+      check_doc: { label: '交稿把关标准', filename: safeFilename(data.name, '项目') + '_交稿把关标准.md', content: checkDoc },
+      auto_tool: { label: '自动检查小工具', filename: 'check.ps1', content: autoTool }
+    };
+  }
+
+  function buildFullArchiveBundle(data) {
+    var files = buildArchiveFiles(data);
+    return [
+      '# ' + data.name + ' · 完整项目档案合集',
+      '',
+      '- **导出时间**：' + formatTimestamp(),
+      '- **项目方向**：' + data.preset.name,
+      '',
+      '---',
+      '',
+      '## 一、项目目标与边界说明',
+      files.goal_doc.content,
+      '',
+      '---',
+      '',
+      '## 二、操作手册与避坑记录',
+      files.guide_doc.content,
+      '',
+      '---',
+      '',
+      '## 三、交稿把关标准',
+      files.check_doc.content,
+      '',
+      '---',
+      '',
+      '## 四、开工任务书（可直接发给 AI）',
+      buildKickoffBrief(data)
+    ].join('\n');
+  }
+
+  function buildChecklistReport(data) {
+    var total = 0;
+    var done = 0;
+    var body = [];
+    for (var i = 0; i < DIMENSIONS.length; i++) {
+      var dim = DIMENSIONS[i];
+      body.push('## ' + (i + 1) + '. ' + dim.title);
+      for (var j = 0; j < dim.items.length; j++) {
+        var it = dim.items[j];
+        total += 1;
+        var ok = !!state.checkedMap[it.id];
+        if (ok) done += 1;
+        body.push('- [' + (ok ? 'x' : ' ') + '] ' + (it.must ? '【关键项】' : '【建议项】') + it.title + ' — ' + it.desc);
+      }
+      body.push('');
+    }
+    var statusText = (done === total && total > 0)
+      ? '全部确认完成，可以放心交付！'
+      : ('已核对 ' + done + ' / ' + total + ' 项，还差 ' + (total - done) + ' 项待确认');
+    return [
+      '# 交稿前自查记录 · ' + data.name,
+      '',
+      '- **记录时间**：' + formatTimestamp(),
+      '- **项目方向**：' + data.preset.name,
+      '- **满意标准**：' + data.goal,
+      '- **当前状态**：' + statusText,
+      '',
+      body.join('\n')
+    ].join('\n');
+  }
+
+  /* Renderers */
+  function renderPresets() {
+    var grid = document.getElementById('preset-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    for (var i = 0; i < PRESETS.length; i++) {
+      var p = PRESETS[i];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-btn' + (p.id === state.presetId ? ' is-active' : '');
+      btn.setAttribute('data-preset-id', p.id);
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', p.id === state.presetId ? 'true' : 'false');
+
+      var iconWrap = document.createElement('span');
+      iconWrap.className = 'preset-icon';
+      iconWrap.setAttribute('aria-hidden', 'true');
+      iconWrap.innerHTML =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        p.icon + '</svg>';
+
+      var txtWrap = document.createElement('span');
+      txtWrap.className = 'preset-text';
+
+      var nameEl = document.createElement('span');
+      nameEl.className = 'preset-name';
+      nameEl.textContent = p.name;
+
+      var descEl = document.createElement('span');
+      descEl.className = 'preset-desc';
+      descEl.textContent = p.desc;
+
+      txtWrap.appendChild(nameEl);
+      txtWrap.appendChild(descEl);
+
+      btn.appendChild(iconWrap);
+      btn.appendChild(txtWrap);
+      grid.appendChild(btn);
+    }
+  }
+
+  function applyPreset(presetId, fillFields) {
+    var preset = getPreset(presetId);
+    state.presetId = preset.id;
+
+    if (fillFields) {
+      var nameEl = document.getElementById('input-project-name');
+      var goalEl = document.getElementById('input-project-goal');
+      var redEl = document.getElementById('input-redlines');
+      if (nameEl) nameEl.value = preset.defaultName;
+      if (goalEl) goalEl.value = preset.defaultGoal;
+      if (redEl) redEl.value = preset.defaultRedlines;
+    }
+
+    var btns = document.querySelectorAll('[data-preset-id]');
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].getAttribute('data-preset-id') === preset.id;
+      btns[i].classList.toggle('is-active', active);
+      btns[i].setAttribute('aria-checked', active ? 'true' : 'false');
+    }
+
+    refreshAllOutputs();
+  }
+
+  function refreshAllOutputs() {
+    var data = getUserInputs();
+
+    var kickoffEl = document.getElementById('out-kickoff-preview');
+    if (kickoffEl) kickoffEl.textContent = buildKickoffBrief(data);
+
+    var reviewEl = document.getElementById('out-review-preview');
+    if (reviewEl) reviewEl.textContent = buildReviewPrompt(data);
+
+    var devCmdEl = document.getElementById('out-dev-cmd');
+    if (devCmdEl) devCmdEl.textContent = buildDevReviewCommand(data);
+
+    var archives = buildArchiveFiles(data);
+    var curArc = archives[state.activeArchiveKey] || archives.goal_doc;
+    var arcEl = document.getElementById('out-archive-preview');
+    if (arcEl) arcEl.textContent = curArc.content;
+
+    var dlLbl = document.getElementById('btn-download-archive-label');
+    if (dlLbl) dlLbl.textContent = '下载「' + curArc.label + '」';
+
+    renderStep(state.activeStepId);
+    renderEverydayPhrases();
+    renderPrintTable();
+  }
+
+  function switchOutputTab(tabId) {
+    state.activeOutputTab = tabId;
+    var tabs = document.querySelectorAll('[data-output-tab]');
+    for (var i = 0; i < tabs.length; i++) {
+      var active = tabs[i].getAttribute('data-output-tab') === tabId;
+      tabs[i].classList.toggle('is-active', active);
+      tabs[i].setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('.output-panel');
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].classList.toggle('is-active', panels[j].id === tabId);
+    }
+  }
+
+  function switchArchive(key) {
+    state.activeArchiveKey = key;
+    var tabs = document.querySelectorAll('[data-archive-key]');
+    for (var i = 0; i < tabs.length; i++) {
+      var active = tabs[i].getAttribute('data-archive-key') === key;
+      tabs[i].classList.toggle('is-active', active);
+      tabs[i].setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+    refreshAllOutputs();
+  }
+
+  function renderStep(stepId) {
+    var step = getStep(stepId);
+    var data = getUserInputs();
+    state.activeStepId = step.id;
+
+    var nodes = document.querySelectorAll('.stage-node');
+    for (var i = 0; i < nodes.length; i++) {
+      var match = nodes[i].getAttribute('data-stage') === step.id;
+      nodes[i].classList.toggle('is-active', match);
+      nodes[i].setAttribute('aria-pressed', match ? 'true' : 'false');
+    }
+
+    var pills = document.querySelectorAll('[data-stage-btn]');
+    for (var j = 0; j < pills.length; j++) {
+      var pMatch = pills[j].getAttribute('data-stage-btn') === step.id;
+      pills[j].classList.toggle('is-active', pMatch);
+      pills[j].setAttribute('aria-selected', pMatch ? 'true' : 'false');
+    }
+
+    document.getElementById('insp-code').textContent = step.id;
+    document.getElementById('insp-title').textContent = step.title;
+    document.getElementById('insp-tagline').textContent = step.tagline;
+    document.getElementById('insp-goal').textContent = step.goal;
+    document.getElementById('insp-amateur').textContent = step.amateur;
+    document.getElementById('insp-expert').textContent = step.expert;
+    document.getElementById('insp-prompt').textContent = fillTpl(step.promptTpl, data);
+
+    var evWrap = document.getElementById('insp-evidence');
+    evWrap.innerHTML = '';
+    for (var e = 0; e < step.deliverables.length; e++) {
+      var li = document.createElement('li');
+      li.innerHTML =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<polyline points="20 6 9 17 4 12"></polyline></svg>';
+      var span = document.createElement('span');
+      span.textContent = step.deliverables[e];
+      li.appendChild(span);
+      evWrap.appendChild(li);
+    }
+
+    var idx = getStepIndex(step.id);
+    var prevBtn = document.getElementById('btn-prev-stage');
+    var nextBtn = document.getElementById('btn-next-stage');
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === STEPS.length - 1;
+  }
+
+  function renderPrintTable() {
+    var tbody = document.getElementById('print-stages-tbody');
+    if (!tbody) return;
+    var data = getUserInputs();
+    tbody.innerHTML = '';
+    for (var i = 0; i < STEPS.length; i++) {
+      var s = STEPS[i];
+      var tr = document.createElement('tr');
+
+      var td1 = document.createElement('td');
+      var b = document.createElement('strong');
+      b.textContent = s.id + '. ' + s.title.split('：')[0];
+      td1.appendChild(b);
+
+      var td2 = document.createElement('td');
+      td2.textContent = s.goal;
+
+      var td3 = document.createElement('td');
+      td3.textContent = s.deliverables.join('；');
+
+      var td4 = document.createElement('td');
+      td4.textContent = fillTpl(s.promptTpl, data);
+
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tr.appendChild(td3);
+      tr.appendChild(td4);
+      tbody.appendChild(tr);
+    }
+  }
+
+  function renderChecklist() {
+    var container = document.getElementById('acceptance-groups');
+    if (!container) return;
+    container.innerHTML = '';
+
+    for (var i = 0; i < DIMENSIONS.length; i++) {
+      var dim = DIMENSIONS[i];
+      var group = document.createElement('div');
+      group.className = 'angle-group';
+      group.setAttribute('data-angle-group', dim.id);
+
+      var head = document.createElement('div');
+      head.className = 'angle-group-head';
+      head.innerHTML =
+        '<h3 class="angle-group-title">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        dim.icon + '</svg><span></span></h3><span class="angle-group-role"></span>';
+      head.querySelector('.angle-group-title span').textContent = (i + 1) + '. ' + dim.title;
+      head.querySelector('.angle-group-role').textContent = dim.role;
+
+      var grid = document.createElement('div');
+      grid.className = 'checklist-grid';
+
+      for (var j = 0; j < dim.items.length; j++) {
+        var item = dim.items[j];
+        var checked = !!state.checkedMap[item.id];
+
+        var label = document.createElement('label');
+        label.className = 'check-item' + (checked ? ' is-checked' : '');
+        label.setAttribute('data-check-item', item.id);
+
+        var input = document.createElement('input');
+        input.type = 'checkbox';
+        input.className = 'check-input';
+        input.checked = checked;
+        input.setAttribute('data-check-id', item.id);
+
+        var box = document.createElement('span');
+        box.className = 'check-box';
+        box.setAttribute('aria-hidden', 'true');
+        box.innerHTML =
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+          '<polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+        var body = document.createElement('span');
+        body.className = 'check-body';
+
+        var top = document.createElement('span');
+        top.className = 'check-top';
+
+        var prio = document.createElement('span');
+        prio.className = 'priority-tag ' + (item.must ? 'prio-must' : 'prio-nice');
+        prio.textContent = item.must ? '关键项' : '建议项';
+
+        var titleSpan = document.createElement('span');
+        titleSpan.className = 'check-title';
+        titleSpan.textContent = item.title;
+
+        top.appendChild(prio);
+        top.appendChild(titleSpan);
+
+        var descSpan = document.createElement('span');
+        descSpan.className = 'check-desc';
+        descSpan.textContent = item.desc;
+
+        body.appendChild(top);
+        body.appendChild(descSpan);
+
+        label.appendChild(input);
+        label.appendChild(box);
+        label.appendChild(body);
+        grid.appendChild(label);
+      }
+
+      group.appendChild(head);
+      group.appendChild(grid);
+      container.appendChild(group);
+    }
+
+    applyAngleFilter(state.activeAngle);
+    updateProgressUI();
+  }
+
+  function applyAngleFilter(angleId) {
+    state.activeAngle = angleId;
+    var tabs = document.querySelectorAll('[data-angle-tab]');
+    for (var i = 0; i < tabs.length; i++) {
+      var active = tabs[i].getAttribute('data-angle-tab') === angleId;
+      tabs[i].classList.toggle('is-active', active);
+      tabs[i].setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+    var groups = document.querySelectorAll('[data-angle-group]');
+    for (var j = 0; j < groups.length; j++) {
+      var gId = groups[j].getAttribute('data-angle-group');
+      groups[j].classList.toggle('is-hidden', angleId !== 'all' && gId !== angleId);
+    }
+  }
+
+  function updateProgressUI() {
+    var total = 0;
+    var done = 0;
+
+    for (var i = 0; i < DIMENSIONS.length; i++) {
+      var dim = DIMENSIONS[i];
+      var dDone = 0;
+      for (var j = 0; j < dim.items.length; j++) {
+        total += 1;
+        if (state.checkedMap[dim.items[j].id]) {
+          done += 1;
+          dDone += 1;
+        }
+      }
+      var tabCount = document.getElementById('tab-count-' + dim.id);
+      if (tabCount) tabCount.textContent = dDone + '/' + dim.items.length;
+    }
+
+    var allCount = document.getElementById('tab-count-all');
+    if (allCount) allCount.textContent = done + '/' + total;
+
+    var isReady = done === total && total > 0;
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    var bar = document.getElementById('matrix-progressbar');
+    var fill = document.getElementById('matrix-progress-fill');
+    if (bar) bar.setAttribute('aria-valuenow', String(done));
+    if (fill) {
+      fill.style.width = pct + '%';
+      fill.classList.toggle('is-ready', isReady);
+    }
+
+    var countText = document.getElementById('matrix-progress-text');
+    if (countText) countText.textContent = '已核对 ' + done + ' / ' + total + ' 项';
+
+    var pill = document.getElementById('matrix-readiness-pill');
+    if (pill) {
+      pill.classList.toggle('is-ready', isReady);
+      if (isReady) {
+        pill.textContent = '全部确认，放心交付！';
+      } else {
+        pill.textContent = '已核对 ' + done + ' / ' + total + ' · 还差 ' + (total - done) + ' 项';
+      }
+    }
+  }
+
+  function renderEverydayPhrases() {
+    var grid = document.getElementById('lazy-prompt-grid');
+    if (!grid) return;
+    var data = getUserInputs();
+    grid.innerHTML = '';
+
+    for (var i = 0; i < EVERYDAY_PHRASES.length; i++) {
+      (function (item) {
+        var card = document.createElement('article');
+        card.className = 'card prompt-card';
+
+        var head = document.createElement('div');
+        head.className = 'prompt-card-head';
+
+        var left = document.createElement('div');
+        left.className = 'prompt-icon-title';
+        left.innerHTML =
+          '<span class="prompt-icon" aria-hidden="true">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          item.icon + '</svg></span>';
+
+        var txtWrap = document.createElement('div');
+        var h3 = document.createElement('h3');
+        h3.textContent = item.title;
+        var pWhen = document.createElement('p');
+        pWhen.className = 'prompt-when';
+        pWhen.textContent = item.when;
+        txtWrap.appendChild(h3);
+        txtWrap.appendChild(pWhen);
+        left.appendChild(txtWrap);
+
+        var tag = document.createElement('span');
+        tag.className = 'prompt-tag';
+        tag.textContent = item.tag;
+
+        head.appendChild(left);
+        head.appendChild(tag);
+
+        var phraseText = fillTpl(item.tpl, data);
+        var quote = document.createElement('p');
+        quote.className = 'prompt-quote';
+        quote.textContent = phraseText;
+
+        var foot = document.createElement('div');
+        foot.className = 'prompt-card-foot';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-primary btn-sm';
+        btn.innerHTML =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+          '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>复制这句话</span>';
+
+        btn.addEventListener('click', function () {
+          copyText(phraseText, function (ok) {
+            if (ok) {
+              flashCopied(btn, '复制这句话');
+              showToast('已复制：' + item.title);
+            } else {
+              showToast('复制失败，请手动选中文本复制');
+            }
+          });
+        });
+
+        foot.appendChild(btn);
+
+        card.appendChild(head);
+        card.appendChild(quote);
+        card.appendChild(foot);
+        grid.appendChild(card);
+      })(EVERYDAY_PHRASES[i]);
+    }
+  }
+
+  function bindEvents() {
+    var presetGrid = document.getElementById('preset-grid');
+    if (presetGrid) {
+      presetGrid.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-preset-id]');
+        if (!btn) return;
+        applyPreset(btn.getAttribute('data-preset-id'), true);
+      });
+    }
+
+    var inputIds = ['input-project-name', 'input-project-goal', 'input-redlines', 'input-workspace-path'];
+    for (var i = 0; i < inputIds.length; i++) {
+      var el = document.getElementById(inputIds[i]);
+      if (el) el.addEventListener('input', refreshAllOutputs);
+    }
+
+    var resetFormBtn = document.getElementById('btn-reset-form');
+    if (resetFormBtn) {
+      resetFormBtn.addEventListener('click', function () {
+        applyPreset(state.presetId, true);
+        showToast('已填入当前方向的参考示例');
+      });
+    }
+
+    var outTabs = document.querySelectorAll('[data-output-tab]');
+    for (var t = 0; t < outTabs.length; t++) {
+      outTabs[t].addEventListener('click', function () {
+        switchOutputTab(this.getAttribute('data-output-tab'));
+      });
+    }
+
+    var copyKickoff = document.getElementById('btn-copy-kickoff');
+    if (copyKickoff) {
+      copyKickoff.addEventListener('click', function () {
+        copyText(buildKickoffBrief(getUserInputs()), function (ok) {
+          if (ok) {
+            flashCopied(copyKickoff, '一键复制任务书');
+            showToast('已复制开工任务书，可以直接粘贴发给 AI');
+          }
+        });
+      });
+    }
+
+    var dlKickoff = document.getElementById('btn-download-kickoff');
+    if (dlKickoff) {
+      dlKickoff.addEventListener('click', function () {
+        var data = getUserInputs();
+        downloadTextFile(safeFilename(data.name, '项目') + '_开工任务书.md', buildKickoffBrief(data));
+      });
+    }
+
+    var copyReview = document.getElementById('btn-copy-review');
+    if (copyReview) {
+      copyReview.addEventListener('click', function () {
+        copyText(buildReviewPrompt(getUserInputs()), function (ok) {
+          if (ok) {
+            flashCopied(copyReview, '一键复制验收指令');
+            showToast('已复制交稿前挑刺验收指令');
+          }
+        });
+      });
+    }
+
+    var dlReview = document.getElementById('btn-download-review');
+    if (dlReview) {
+      dlReview.addEventListener('click', function () {
+        var data = getUserInputs();
+        downloadTextFile(safeFilename(data.name, '项目') + '_交稿挑刺指令.md', buildReviewPrompt(data));
+      });
+    }
+
+    var copyDevCmd = document.getElementById('btn-copy-dev-cmd');
+    if (copyDevCmd) {
+      copyDevCmd.addEventListener('click', function () {
+        copyText(buildDevReviewCommand(getUserInputs()), function (ok) {
+          if (ok) {
+            flashCopied(copyDevCmd, '复制命令');
+            showToast('已复制命令行复核脚本');
+          }
+        });
+      });
+    }
+
+    var dlDevCmd = document.getElementById('btn-download-dev-cmd');
+    if (dlDevCmd) {
+      dlDevCmd.addEventListener('click', function () {
+        var data = getUserInputs();
+        downloadTextFile('review_' + safeFilename(data.name, 'project') + '.ps1', buildDevReviewCommand(data));
+      });
+    }
+
+    var arcTabs = document.querySelectorAll('[data-archive-key]');
+    for (var a = 0; a < arcTabs.length; a++) {
+      arcTabs[a].addEventListener('click', function () {
+        switchArchive(this.getAttribute('data-archive-key'));
+      });
+    }
+
+    var copyArc = document.getElementById('btn-copy-archive');
+    if (copyArc) {
+      copyArc.addEventListener('click', function () {
+        var files = buildArchiveFiles(getUserInputs());
+        var cur = files[state.activeArchiveKey] || files.goal_doc;
+        copyText(cur.content, function (ok) {
+          if (ok) {
+            flashCopied(copyArc, '复制当前内容');
+            showToast('已复制：' + cur.label);
+          }
+        });
+      });
+    }
+
+    var dlArc = document.getElementById('btn-download-archive');
+    if (dlArc) {
+      dlArc.addEventListener('click', function () {
+        var files = buildArchiveFiles(getUserInputs());
+        var cur = files[state.activeArchiveKey] || files.goal_doc;
+        downloadTextFile(cur.filename, cur.content);
+      });
+    }
+
+    var dlAllArc = document.getElementById('btn-download-all-archive');
+    if (dlAllArc) {
+      dlAllArc.addEventListener('click', function () {
+        var data = getUserInputs();
+        downloadTextFile(safeFilename(data.name, '项目') + '_完整项目档案.md', buildFullArchiveBundle(data));
+      });
+    }
+
+    var copyShareMsg = document.getElementById('btn-copy-share-msg');
+    if (copyShareMsg) {
+      copyShareMsg.addEventListener('click', function () {
+        var msg = '分享你一个很好用的小工具「智枢」：不用装软件、双击就能直接打开，用大白话写下想做的事，立刻帮你理出七步行动路线、给 AI 的任务书和交稿前检查表，平时做项目或写方案特别省心。';
+        copyText(msg, function (ok) {
+          if (ok) {
+            flashCopied(copyShareMsg, '复制给朋友的推荐话术');
+            showToast('已复制推荐话术，直接粘贴发给朋友即可');
+          }
+        });
+      });
+    }
+
+    var copyNetlify = document.getElementById('btn-copy-netlify-url');
+    if (copyNetlify) {
+      copyNetlify.addEventListener('click', function () {
+        copyText('app.netlify.com/drop', function (ok) {
+          if (ok) {
+            flashCopied(copyNetlify, '复制拖放网址');
+            showToast('已复制 app.netlify.com/drop');
+          }
+        });
+      });
+    }
+
+    /* Roadmap interactions */
+    var nodes = document.querySelectorAll('.stage-node');
+    for (var n = 0; n < nodes.length; n++) {
+      nodes[n].addEventListener('click', function () {
+        renderStep(this.getAttribute('data-stage'));
+      });
+      nodes[n].addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          renderStep(this.getAttribute('data-stage'));
+        } else if (ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          var nextIdx = Math.min(STEPS.length - 1, getStepIndex(state.activeStepId) + 1);
+          renderStep(STEPS[nextIdx].id);
+        } else if (ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          var prevIdx = Math.max(0, getStepIndex(state.activeStepId) - 1);
+          renderStep(STEPS[prevIdx].id);
+        }
+      });
+    }
+
+    var stepPills = document.querySelectorAll('[data-stage-btn]');
+    for (var sp = 0; sp < stepPills.length; sp++) {
+      stepPills[sp].addEventListener('click', function () {
+        renderStep(this.getAttribute('data-stage-btn'));
+      });
+    }
+
+    var prevBtn = document.getElementById('btn-prev-stage');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        var idx = getStepIndex(state.activeStepId);
+        if (idx > 0) renderStep(STEPS[idx - 1].id);
+      });
+    }
+
+    var nextBtn = document.getElementById('btn-next-stage');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        var idx = getStepIndex(state.activeStepId);
+        if (idx < STEPS.length - 1) renderStep(STEPS[idx + 1].id);
+      });
+    }
+
+    function copyCurrentStepPrompt(btn, label) {
+      var step = getStep(state.activeStepId);
+      copyText(fillTpl(step.promptTpl, getUserInputs()), function (ok) {
+        if (ok) {
+          flashCopied(btn, label);
+          showToast('已复制第 ' + step.id + ' 步沟通话术');
+        }
+      });
+    }
+
+    var copyTop = document.getElementById('insp-copy-top');
+    if (copyTop) {
+      copyTop.addEventListener('click', function () {
+        copyCurrentStepPrompt(copyTop, '复制这一步的沟通话术');
+      });
+    }
+
+    var copyBar = document.getElementById('insp-copy-bar');
+    if (copyBar) {
+      copyBar.addEventListener('click', function () {
+        copyCurrentStepPrompt(copyBar, '一键复制');
+      });
+    }
+
+    /* Checklist interactions */
+    var groupsWrap = document.getElementById('acceptance-groups');
+    if (groupsWrap) {
+      groupsWrap.addEventListener('change', function (ev) {
+        var input = ev.target;
+        if (!input || !input.matches('[data-check-id]')) return;
+        var id = input.getAttribute('data-check-id');
+        state.checkedMap[id] = !!input.checked;
+        var row = input.closest('[data-check-item]');
+        if (row) row.classList.toggle('is-checked', !!input.checked);
+        saveCheckedState();
+        updateProgressUI();
+      });
+    }
+
+    var angleTabs = document.querySelectorAll('[data-angle-tab]');
+    for (var at = 0; at < angleTabs.length; at++) {
+      angleTabs[at].addEventListener('click', function () {
+        applyAngleFilter(this.getAttribute('data-angle-tab'));
+      });
+    }
+
+    var checkAllBtn = document.getElementById('btn-check-all');
+    if (checkAllBtn) {
+      checkAllBtn.addEventListener('click', function () {
+        for (var i = 0; i < DIMENSIONS.length; i++) {
+          for (var j = 0; j < DIMENSIONS[i].items.length; j++) {
+            state.checkedMap[DIMENSIONS[i].items[j].id] = true;
+          }
+        }
+        saveCheckedState();
+        renderChecklist();
+        showToast('已确认全部 12 项，可以放心交付');
+      });
+    }
+
+    var resetChecksBtn = document.getElementById('btn-reset-checks');
+    if (resetChecksBtn) {
+      resetChecksBtn.addEventListener('click', function () {
+        state.checkedMap = {};
+        saveCheckedState();
+        renderChecklist();
+        showToast('已清空勾选，可以重新开始核对');
+      });
+    }
+
+    var copyReportBtn = document.getElementById('btn-copy-report');
+    if (copyReportBtn) {
+      copyReportBtn.addEventListener('click', function () {
+        copyText(buildChecklistReport(getUserInputs()), function (ok) {
+          if (ok) {
+            flashCopied(copyReportBtn, '复制检查记录');
+            showToast('已复制交稿前检查记录');
+          }
+        });
+      });
+    }
+
+    var exportReportBtn = document.getElementById('btn-export-report');
+    if (exportReportBtn) {
+      exportReportBtn.addEventListener('click', function () {
+        var data = getUserInputs();
+        downloadTextFile(safeFilename(data.name, '项目') + '_交稿前检查记录.md', buildChecklistReport(data));
+      });
+    }
+
+    var printBtn = document.getElementById('btn-print-page');
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+  }
+
+  /* Init */
+  state.checkedMap = loadCheckedState();
+  renderPresets();
+  applyPreset('web_tool', true);
+  renderChecklist();
+  bindEvents();
+})();
+  </script>
+</body>
+</html>
