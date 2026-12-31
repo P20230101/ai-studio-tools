@@ -2194,6 +2194,13 @@ details[open] > summary .chev-ico {
     overflow: visible !important;
     width: auto !important;
     max-width: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .fourline-grid,
+  .paper-watermark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .topbar,
   .mobile-quick-bar,
@@ -2256,9 +2263,12 @@ details[open] > summary .chev-ico {
     width: 210mm !important;
     min-height: 296mm !important;
   }
+  .answer-sheet-page {
+    page: answerSheet;
+  }
 }
   </style>
-  <style id="dynamic-page-style">@page { size: 364mm 257mm; margin: 0; }</style>
+  <style id="dynamic-page-style">@page { size: 364mm 257mm; margin: 0; } @page answerSheet { size: 210mm 297mm; margin: 0; }</style>
 </head>
 <body>
   <!-- Swiss-Editorial Topbar (58px desktop / 54px mobile) -->
@@ -2298,9 +2308,9 @@ details[open] > summary .chev-ico {
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         打印 / 保存 PDF
       </button>
-      <button type="button" class="btn btn-subtle desktop-only" id="btn-export-doc">
+      <button type="button" class="btn btn-subtle desktop-only" id="btn-export-doc" title="导出标准 .docx Word 文档，支持 Word / WPS / 微信直接预览零乱码">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        导出 Word
+        导出 Word (.docx)
       </button>
       <div class="more-export-wrap desktop-only" id="topbar-more-wrap">
         <button type="button" class="btn btn-subtle" id="btn-topbar-more" aria-haspopup="true" aria-expanded="false">
@@ -2340,7 +2350,7 @@ details[open] > summary .chev-ico {
           </button>
           <button type="button" class="menu-item-btn" id="btn-m-export-doc" role="menuitem">
             <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            导出 Word 文档
+            导出 Word (.docx)
           </button>
           <button type="button" class="menu-item-btn" id="btn-m-export-html" role="menuitem">
             <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -2397,7 +2407,7 @@ details[open] > summary .chev-ico {
           </button>
           <div class="drop-hint">直接拖进来也行，语文数学英语都支持，原图一张不丢</div>
         </div>
-        <input type="file" id="file-input" accept=".docx,.txt,.md,.json" hidden />
+        <input type="file" id="file-input" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.txt,.md,.json" hidden />
 
         <div class="quick-source-row">
           <button type="button" class="btn btn-subtle btn-sm" id="btn-open-paste">
@@ -2761,6 +2771,32 @@ details[open] > summary .chev-ico {
     </div>
   </div>
 
+  <!-- WeChat Built-in Browser Download/Print Tip Modal (#wechat-tip-modal) -->
+  <div class="modal-backdrop" id="wechat-tip-modal" role="dialog" aria-modal="true" aria-labelledby="wechat-tip-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="wechat-tip-title">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          请在默认浏览器中打开以完成下载或打印
+        </div>
+        <button type="button" class="btn-icon" id="btn-close-wechat-tip" aria-label="关闭微信提示">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="paste-hint">检测到您正在微信内置浏览器中打开本页，微信会拦截网页直接<strong id="wechat-tip-action">导出或打印试卷</strong>。</p>
+        <div class="share-msg-box">
+          <div class="share-msg-label">只需两步即可顺利保存</div>
+          <p class="share-msg-text">1. 点击屏幕右上角的「···」菜单按钮；<br/>2. 选择「在默认浏览器打开」（Safari / Chrome / 系统浏览器），然后即可直接下载标准 Word (.docx) 文档或打印保存 PDF。</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="paste-hint">所有排版均在本地浏览器完成，切换浏览器同样安全离线</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-close-wechat-tip-foot">我知道了</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Zero-Friction Share Guide Modal (#share-modal) -->
   <div class="modal-backdrop" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
     <div class="modal-card">
@@ -3098,6 +3134,8 @@ details[open] > summary .chev-ico {
   /* =========================================================
      3. Utility Helpers (Safe HTML, Text & Measurement)
      ========================================================= */
+  const IS_WECHAT = /MicroMessenger/i.test(navigator.userAgent || "");
+
   function cloneJson(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -3111,6 +3149,38 @@ details[open] > summary .chev-ico {
       .replace(/'/g, "&#39;");
   }
 
+  function escapeXml(str) {
+    return String(str == null ? "" : str)
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function decodeTextBufferAuto(buf) {
+    const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    if (u8.length >= 3 && u8[0] === 0xEF && u8[1] === 0xBB && u8[2] === 0xBF) {
+      return new TextDecoder("utf-8").decode(u8.subarray(3));
+    }
+    if (u8.length >= 2 && u8[0] === 0xFF && u8[1] === 0xFE) {
+      return new TextDecoder("utf-16le").decode(u8.subarray(2));
+    }
+    if (u8.length >= 2 && u8[0] === 0xFE && u8[1] === 0xFF) {
+      return new TextDecoder("utf-16be").decode(u8.subarray(2));
+    }
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(u8);
+    } catch (_) {
+      try {
+        return new TextDecoder("gb18030").decode(u8);
+      } catch (__) {
+        return new TextDecoder("utf-8").decode(u8);
+      }
+    }
+  }
+
   function isSafeImageUri(uri) {
     return typeof uri === "string" && /^data:image\/(?:png|jpeg|jpg|gif|webp|bmp);base64,[A-Za-z0-9+/=\s]+$/i.test(uri);
   }
@@ -3120,7 +3190,24 @@ details[open] > summary .chev-ico {
   }
 
   function visibleLen(text) {
-    return String(text || "").replace(/\[\/?u\]|\[(?:grid|img|asset|asset_grid|asset_wide):[^\]]*\]/g, "").length;
+    const stripped = String(text || "").replace(/\[\/?u\]|\[(?:grid|img|asset|asset_grid|asset_wide):[^\]]*\]/g, "");
+    let total = 0;
+    for (let i = 0; i < stripped.length; i++) {
+      const code = stripped.charCodeAt(i);
+      if (
+        (code >= 0x2E80 && code <= 0x9FFF) ||
+        (code >= 0xAC00 && code <= 0xD7AF) ||
+        (code >= 0xF900 && code <= 0xFAFF) ||
+        (code >= 0xFE30 && code <= 0xFE6F) ||
+        (code >= 0xFF00 && code <= 0xFF60) ||
+        (code >= 0xFFE0 && code <= 0xFFE6)
+      ) {
+        total += 2;
+      } else {
+        total += 1;
+      }
+    }
+    return total;
   }
 
   function fontSizeZhHint(pt) {
@@ -3175,7 +3262,10 @@ details[open] > summary .chev-ico {
   }
 
   function downloadBlob(content, filename, mimeType) {
-    const blob = new Blob([content], { type: mimeType });
+    const part = content instanceof Uint8Array
+      ? content
+      : (content instanceof ArrayBuffer ? new Uint8Array(content) : content);
+    const blob = part instanceof Blob ? part : new Blob([part], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -3183,9 +3273,9 @@ details[open] > summary .chev-ico {
     document.body.appendChild(a);
     a.click();
     setTimeout(function () {
-      document.body.removeChild(a);
+      if (a.parentNode) a.parentNode.removeChild(a);
       URL.revokeObjectURL(url);
-    }, 200);
+    }, 30000);
   }
 
   /* =========================================================
@@ -3755,7 +3845,14 @@ details[open] > summary .chev-ico {
       throw new Error("DOCX 压缩目录越界或已损坏。");
     }
 
-    const decoder = new TextDecoder("utf-8");
+    const utf8Decoder = new TextDecoder("utf-8");
+    const utf8FatalDecoder = new TextDecoder("utf-8", { fatal: true });
+    let gbkDecoder = null;
+    try {
+      gbkDecoder = new TextDecoder("gb18030");
+    } catch (_) {
+      gbkDecoder = null;
+    }
     const entries = {};
     const entriesLower = {};
     let declaredTotalUncomp = 0;
@@ -3763,6 +3860,7 @@ details[open] > summary .chev-ico {
     let ptr = cdOffset;
     for (let i = 0; i < cdCount; i++) {
       if (ptr + 46 > len || view.getUint32(ptr, true) !== 0x02014b50) break;
+      const flags = view.getUint16(ptr + 8, true);
       const method = view.getUint16(ptr + 10, true);
       const compSize = view.getUint32(ptr + 20, true);
       const uncompSize = view.getUint32(ptr + 24, true);
@@ -3777,7 +3875,17 @@ details[open] > summary .chev-ico {
       if (ptr + 46 + nameLen > len) {
         throw new Error("DOCX 条目名称越界。");
       }
-      const name = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+      const nameRaw = bytes.subarray(ptr + 46, ptr + 46 + nameLen);
+      let name = "";
+      if ((flags & 0x0800) !== 0) {
+        name = utf8Decoder.decode(nameRaw);
+      } else {
+        try {
+          name = utf8FatalDecoder.decode(nameRaw);
+        } catch (_) {
+          name = gbkDecoder ? gbkDecoder.decode(nameRaw) : utf8Decoder.decode(nameRaw);
+        }
+      }
       ptr += 46 + nameLen + extraLen + commentLen;
 
       if (!name || name.endsWith("/")) continue;
@@ -3843,7 +3951,13 @@ details[open] > summary .chev-ico {
   }
 
   function resolveDocxTargetPath(target) {
-    const clean = String(target || "").trim().replace(/\\/g, "/");
+    let decoded = String(target || "").trim();
+    try {
+      decoded = decodeURIComponent(decoded);
+    } catch (_) {
+      /* Preserve raw path when target contains non-UTF-8 percent sequences */
+    }
+    const clean = decoded.replace(/\\/g, "/");
     if (!clean || /^[a-z][a-z0-9+.-]*:/i.test(clean)) return "";
     const isAbs = clean.startsWith("/");
     const stack = isAbs ? [] : ["word"];
@@ -3870,12 +3984,17 @@ details[open] > summary .chev-ico {
     return null;
   }
 
+  function hasXmlParseError(xmlDoc) {
+    if (!xmlDoc) return true;
+    return xmlDoc.getElementsByTagName("parsererror").length > 0 ||
+      xmlDoc.getElementsByTagNameNS("*", "parsererror").length > 0;
+  }
+
   async function parseDocxArrayBuffer(arrayBuffer, filename) {
     const zip = await readZipEntries(arrayBuffer);
     const docBytes = await zip.getBytes("word/document.xml");
     if (!docBytes) throw new Error("DOCX 中未找到 word/document.xml。");
 
-    const decoder = new TextDecoder("utf-8");
     const domParser = new DOMParser();
 
     // 1. Parse relationships & extract referenced raster media to base64
@@ -3883,20 +4002,22 @@ details[open] > summary .chev-ico {
     const relTypeMap = {};
     const relBytes = await zip.getBytes("word/_rels/document.xml.rels");
     if (relBytes) {
-      const relXml = domParser.parseFromString(decoder.decode(relBytes), "application/xml");
-      const relNodes = relXml.getElementsByTagNameNS("*", "Relationship");
-      for (let i = 0; i < relNodes.length; i++) {
-        const rn = relNodes[i];
-        const targetMode = (rn.getAttribute("TargetMode") || "").toLowerCase();
-        if (targetMode === "external") continue;
-        const id = rn.getAttribute("Id");
-        const target = rn.getAttribute("Target") || "";
-        const relType = rn.getAttribute("Type") || "";
-        if (id && target) {
-          const resolved = resolveDocxTargetPath(target);
-          if (resolved) {
-            relMap[id] = resolved;
-            relTypeMap[id] = relType;
+      const relXml = domParser.parseFromString(decodeTextBufferAuto(relBytes), "application/xml");
+      if (!hasXmlParseError(relXml)) {
+        const relNodes = relXml.getElementsByTagNameNS("*", "Relationship");
+        for (let i = 0; i < relNodes.length; i++) {
+          const rn = relNodes[i];
+          const targetMode = (rn.getAttribute("TargetMode") || "").toLowerCase();
+          if (targetMode === "external") continue;
+          const id = rn.getAttribute("Id");
+          const target = rn.getAttribute("Target") || "";
+          const relType = rn.getAttribute("Type") || "";
+          if (id && target) {
+            const resolved = resolveDocxTargetPath(target);
+            if (resolved) {
+              relMap[id] = resolved;
+              relTypeMap[id] = relType;
+            }
           }
         }
       }
@@ -3949,8 +4070,11 @@ details[open] > summary .chev-ico {
       }
     }
 
-    // 2. Walk word/document.xml preserving mc:Choice textboxes, images & phonics underlines
-    const xmlDoc = domParser.parseFromString(decoder.decode(docBytes), "application/xml");
+    // 2. Walk word/document.xml preserving mc:Choice textboxes, w:sdt, w:ins, images & phonics underlines
+    const xmlDoc = domParser.parseFromString(decodeTextBufferAuto(docBytes), "application/xml");
+    if (hasXmlParseError(xmlDoc)) {
+      throw new Error("DOCX 内部 XML 格式损坏，无法解析（请用 Word 或 WPS 另存为新的 .docx 后重试）。");
+    }
     const body = xmlDoc.getElementsByTagNameNS("*", "body")[0];
     if (!body) throw new Error("无法读取 DOCX 正文节点（w:body）。");
 
@@ -3986,18 +4110,12 @@ details[open] > summary .chev-ico {
         const child = node.childNodes[i];
         if (child.nodeType !== 1) continue;
         const ln = localName(child);
-        if (ln === "del") continue;
+        if (ln === "del" || ln === "sdtPr" || ln === "sdtEndPr") continue;
         if (ln === "Fallback" && skipFallback) continue;
 
         if (ln === "txbxContent") {
           const tbLines = [];
-          for (let j = 0; j < child.childNodes.length; j++) {
-            const p = child.childNodes[j];
-            if (p.nodeType === 1 && localName(p) === "p") {
-              const pLines = paragraphToLines(p);
-              for (let k = 0; k < pLines.length; k++) tbLines.push(pLines[k]);
-            }
-          }
+          extractBlockLines(child, tbLines);
           if (tbLines.length) parts.push("\n" + tbLines.join("  ") + "\n");
           continue;
         }
@@ -4067,64 +4185,80 @@ details[open] > summary .chev-ico {
       }).filter(Boolean);
     }
 
-    const lines = [];
-    for (let i = 0; i < body.childNodes.length; i++) {
-      const child = body.childNodes[i];
-      if (child.nodeType !== 1) continue;
-      const ln = localName(child);
-      if (ln === "p") {
-        const pLines = paragraphToLines(child);
-        for (let k = 0; k < pLines.length; k++) lines.push(pLines[k]);
-      } else if (ln === "tbl") {
-        const trs = [];
-        for (let r = 0; r < child.childNodes.length; r++) {
-          if (child.childNodes[r].nodeType === 1 && localName(child.childNodes[r]) === "tr") {
-            trs.push(child.childNodes[r]);
-          }
-        }
-        if (trs.length === 1) {
-          const tcs = [];
-          for (let c = 0; c < trs[0].childNodes.length; c++) {
-            if (trs[0].childNodes[c].nodeType === 1 && localName(trs[0].childNodes[c]) === "tc") {
-              tcs.push(trs[0].childNodes[c]);
-            }
-          }
-          if (tcs.length === 1) {
-            for (let p = 0; p < tcs[0].childNodes.length; p++) {
-              if (tcs[0].childNodes[p].nodeType === 1 && localName(tcs[0].childNodes[p]) === "p") {
-                const pLines = paragraphToLines(tcs[0].childNodes[p]);
-                for (let k = 0; k < pLines.length; k++) lines.push(pLines[k]);
-              }
-            }
-            continue;
-          }
-        }
-        const rowsText = [];
-        for (let r = 0; r < trs.length; r++) {
-          const cells = [];
-          for (let c = 0; c < trs[r].childNodes.length; c++) {
-            const tc = trs[r].childNodes[c];
-            if (tc.nodeType !== 1 || localName(tc) !== "tc") continue;
-            const cLines = [];
-            for (let p = 0; p < tc.childNodes.length; p++) {
-              if (tc.childNodes[p].nodeType === 1 && localName(tc.childNodes[p]) === "p") {
-                const pLines = paragraphToLines(tc.childNodes[p]);
-                for (let k = 0; k < pLines.length; k++) cLines.push(pLines[k]);
-              }
-            }
-            const joined = cLines.join(" ").trim();
-            if (joined) cells.push(joined);
-          }
-          if (cells.length) rowsText.push(cells.join("    "));
-        }
-        const flat = rowsText.join(" ");
-        if (flat.indexOf("题号") !== -1 && flat.indexOf("总分") !== -1) continue;
-        for (let r = 0; r < rowsText.length; r++) lines.push(rowsText[r]);
+    function collectTableRows(node, trs) {
+      for (let i = 0; i < node.childNodes.length; i++) {
+        const ch = node.childNodes[i];
+        if (ch.nodeType !== 1) continue;
+        const ln = localName(ch);
+        if (ln === "tr") trs.push(ch);
+        else if (ln === "sdt" || ln === "sdtContent" || ln === "ins") collectTableRows(ch, trs);
       }
     }
 
+    function collectTableCells(node, tcs) {
+      for (let i = 0; i < node.childNodes.length; i++) {
+        const ch = node.childNodes[i];
+        if (ch.nodeType !== 1) continue;
+        const ln = localName(ch);
+        if (ln === "tc") tcs.push(ch);
+        else if (ln === "sdt" || ln === "sdtContent" || ln === "ins") collectTableCells(ch, tcs);
+      }
+    }
+
+    function extractBlockLines(container, outLines) {
+      for (let i = 0; i < container.childNodes.length; i++) {
+        const child = container.childNodes[i];
+        if (child.nodeType !== 1) continue;
+        const ln = localName(child);
+        if (ln === "del" || ln === "sdtPr" || ln === "sdtEndPr") continue;
+        if (ln === "p") {
+          const pLines = paragraphToLines(child);
+          for (let k = 0; k < pLines.length; k++) outLines.push(pLines[k]);
+        } else if (ln === "sdt") {
+          for (let j = 0; j < child.childNodes.length; j++) {
+            const sub = child.childNodes[j];
+            if (sub.nodeType === 1 && localName(sub) === "sdtContent") {
+              extractBlockLines(sub, outLines);
+            }
+          }
+        } else if (ln === "sdtContent" || ln === "ins") {
+          extractBlockLines(child, outLines);
+        } else if (ln === "tbl") {
+          const trs = [];
+          collectTableRows(child, trs);
+          if (trs.length === 1) {
+            const tcs = [];
+            collectTableCells(trs[0], tcs);
+            if (tcs.length === 1) {
+              extractBlockLines(tcs[0], outLines);
+              continue;
+            }
+          }
+          const rowsText = [];
+          for (let r = 0; r < trs.length; r++) {
+            const tcs = [];
+            collectTableCells(trs[r], tcs);
+            const cells = [];
+            for (let c = 0; c < tcs.length; c++) {
+              const cLines = [];
+              extractBlockLines(tcs[c], cLines);
+              const joined = cLines.join(" ").trim();
+              if (joined) cells.push(joined);
+            }
+            if (cells.length) rowsText.push(cells.join("    "));
+          }
+          const flat = rowsText.join(" ");
+          if (flat.indexOf("题号") !== -1 && flat.indexOf("总分") !== -1) continue;
+          for (let r = 0; r < rowsText.length; r++) outLines.push(rowsText[r]);
+        }
+      }
+    }
+
+    const lines = [];
+    extractBlockLines(body, lines);
+
     const parsedDoc = parseLinesToExam(lines, {
-      autoFix: true,
+      autoFix: state.autoFix,
       assets: assets,
       sourceMeta: {
         origin: "本地导入 DOCX: " + filename,
@@ -4563,10 +4697,13 @@ details[open] > summary .chev-ico {
 
     const totalVal = secWithScore > 0 ? secTotal : partTotal;
     const breakdown = partSummaries.length > 1 ? ("（" + partSummaries.join(" + ") + "）") : "";
+    const STANDARD_FULL_SCORES = [50, 60, 70, 80, 90, 100, 120, 150];
+    const isStandardTotal = STANDARD_FULL_SCORES.some(function (sc) {
+      return Math.abs(totalVal - sc) < 0.01;
+    });
     const targetOk = !hasPartMismatch && (
       (partWithScore > 0 && secWithScore > 0 && Math.abs(secTotal - partTotal) < 0.01) ||
-      Math.abs(totalVal - 100) < 0.01 ||
-      (partWithScore === 0 && secWithScore > 0 && Math.abs(totalVal - 100) < 0.01)
+      isStandardTotal
     );
 
     if (targetOk) {
@@ -4666,43 +4803,6 @@ details[open] > summary .chev-ico {
 
     chunks.push('<div class="page-footer">配套答题卡 · 请在对应题号框或横线内工整作答</div>');
     return '<section class="paper-sheet sheet-a4 answer-sheet-page">' + chunks.join("") + "</section>";
-  }
-
-  function buildWordAnswerSheetHtml(doc) {
-    const out = [
-      '<br clear="all" style="page-break-before:always;" />',
-      '<p class="exam-title">' + escapeHtml(doc.title || "试卷") + " · 配套答题卡</p>",
-      '<p style="text-align:center;margin:2pt 0 8pt;font-size:10.5pt;">姓名：____________&nbsp;&nbsp;&nbsp;班级：____________&nbsp;&nbsp;&nbsp;考号：__________&nbsp;&nbsp;&nbsp;得分：________</p>'
-    ];
-    (doc.parts || []).forEach(function (part) {
-      const pLabel = (part.title || "") + (part.score_text || "");
-      if (pLabel) out.push('<p class="part-h" style="text-align:left;border-bottom:1pt solid #000;padding-bottom:2pt;">' + escapeHtml(pLabel) + "</p>");
-      (part.sections || []).forEach(function (sec) {
-        const info = collectSectionAnswerSlots(sec);
-        const sTitle = (sec.cn_num ? sec.cn_num + "、" : "") + (sec.title || "").slice(0, 32) + (sec.score_text || "");
-        out.push('<p class="sec-h">' + escapeHtml(sTitle) + "</p>");
-        const cols = info.isBoxType ? 5 : 2;
-        const rows = [];
-        for (let i = 0; i < info.slots.length; i += cols) {
-          const cells = [];
-          for (let c = 0; c < cols; c++) {
-            const num = info.slots[i + c];
-            if (num !== undefined) {
-              cells.push(
-                info.isBoxType
-                  ? ('<td style="border:0.75pt solid #000;padding:4pt 6pt;width:20%;">' + escapeHtml(num) + ". </td>")
-                  : ('<td style="border:none;border-bottom:0.75pt solid #000;padding:5pt 6pt;width:50%;">' + escapeHtml(num) + ". </td>")
-              );
-            } else {
-              cells.push('<td style="border:none;">&nbsp;</td>');
-            }
-          }
-          rows.push("<tr>" + cells.join("") + "</tr>");
-        }
-        out.push('<table style="width:100%;border-collapse:collapse;margin:2pt 0 8pt;">' + rows.join("") + "</table>");
-      });
-    });
-    return out.join("\r\n");
   }
 
   function renderExamSheetsHtml(doc, style, editableMode) {
@@ -4808,280 +4908,1120 @@ details[open] > summary .chev-ico {
   }
 
   /* =========================================================
-     7. Dynamic Print @page & Offline Exporters (Word .doc / HTML / JSON)
+     7. Dynamic Print @page & Pure-JS Native OOXML (.docx) / HTML / JSON Exporters
      ========================================================= */
   function updateDynamicPrintStyle() {
     const s = state.style;
     const styleEl = document.getElementById("dynamic-page-style");
     if (!styleEl) return;
-    styleEl.textContent = "@page { size: " + s.page_w_mm + "mm " + s.page_h_mm + "mm; margin: 0; }";
+    styleEl.textContent =
+      "@page { size: " + s.page_w_mm + "mm " + s.page_h_mm + "mm; margin: 0; }\n" +
+      "@page answerSheet { size: 210mm 297mm; margin: 0; }";
   }
 
-  function wrapBase64Lines(b64, width) {
-    const clean = String(b64 || "").replace(/\s+/g, "");
-    const step = width || 76;
-    const out = [];
-    for (let i = 0; i < clean.length; i += step) {
-      out.push(clean.slice(i, i + step));
-    }
-    return out.join("\r\n");
-  }
+  const UTF8_ENCODER = new TextEncoder();
 
-  function renderWordInline(text, assets, resolveImg) {
-    const getImgSrc = typeof resolveImg === "function"
-      ? resolveImg
-      : function (uri) { return isSafeImageUri(uri) ? uri : ""; };
-    const src = String(text || "");
-    const parts = [];
-    let pos = 0;
-    INLINE_TOKEN_RE.lastIndex = 0;
-    let m;
-    while ((m = INLINE_TOKEN_RE.exec(src)) !== null) {
-      if (m.index > pos) parts.push(escapeHtml(src.slice(pos, m.index)));
-      const tok = m[0];
-      if (tok.startsWith("[u]") && tok.endsWith("[/u]")) {
-        parts.push('<u style="text-decoration:underline;">' + escapeHtml(tok.slice(3, -4)) + "</u>");
-      } else if (tok.startsWith("[asset_wide:") && tok.endsWith("]")) {
-        const imgSrc = getImgSrc(assets[tok.slice(12, -1).trim()]);
-        if (imgSrc) {
-          parts.push('<span style="display:block;text-align:center;"><img src="' + escapeHtml(imgSrc) + '" width="480" style="max-width:98%;height:auto;" /></span>');
-        }
-      } else if (tok.startsWith("[asset_grid:") && tok.indexOf("[asset:") !== -1) {
-        const gm = tok.match(/\[asset_grid:([^\]]+)\]/);
-        const im = tok.match(/\[asset:([^\]]+)\]/);
-        const gsrc = gm ? getImgSrc(assets[gm[1].trim()]) : "";
-        const isrc = im ? getImgSrc(assets[im[1].trim()]) : "";
-        if (gsrc && isrc) {
-          parts.push('<img src="' + escapeHtml(gsrc) + '" width="76" style="vertical-align:middle;" /> <img src="' + escapeHtml(isrc) + '" height="28" style="vertical-align:middle;" />');
-        }
-      } else if (tok.startsWith("[asset_grid:") && tok.endsWith("]")) {
-        const imgSrc = getImgSrc(assets[tok.slice(12, -1).trim()]);
-        if (imgSrc) {
-          parts.push('<img src="' + escapeHtml(imgSrc) + '" width="76" style="vertical-align:middle;" />');
-        } else {
-          parts.push("________");
-        }
-      } else if (tok.startsWith("[asset:") && tok.endsWith("]")) {
-        const imgSrc = getImgSrc(assets[tok.slice(7, -1).trim()]);
-        if (imgSrc) {
-          parts.push('<img src="' + escapeHtml(imgSrc) + '" height="28" style="vertical-align:middle;" />');
-        }
-      } else if (tok.startsWith("[grid:") && tok.endsWith("]")) {
-        parts.push("________（图：" + escapeHtml(iconCn(tok.slice(6, -1).trim())) + "）");
-      } else if (tok.startsWith("[img:") && tok.endsWith("]")) {
-        parts.push("（图：" + escapeHtml(iconCn(tok.slice(5, -1).trim())) + "）");
-      } else if (tok === "______") {
-        parts.push("________");
+  const CRC32_TABLE = (function () {
+    const tbl = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
       }
-      pos = m.index + tok.length;
+      tbl[i] = c >>> 0;
     }
-    if (pos < src.length) parts.push(escapeHtml(src.slice(pos)));
-    return parts.join("");
+    return tbl;
+  })();
+
+  function crc32Bytes(u8) {
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < u8.length; i++) {
+      crc = CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
   }
 
-  function buildWordExportHtml(doc, style) {
-    const assets = doc.assets || {};
-    const bodyPt = style.body_size_pt;
-    const lhPct = Math.round((1.0 + style.line_leading_em * 0.65) * 100);
-    const secFont = style.section_bold ? "SimHei, sans-serif" : "'Times New Roman', SimSun, serif";
-    const secWeight = style.section_bold ? "bold" : "normal";
-    const partFont = style.part_bold ? "SimHei, sans-serif" : "'Times New Roman', SimSun, serif";
-    const partWeight = style.part_bold ? "bold" : "normal";
+  function packZipStore(fileEntries) {
+    const now = new Date();
+    const dosTime =
+      ((now.getHours() & 0x1F) << 11) |
+      ((now.getMinutes() & 0x3F) << 5) |
+      ((now.getSeconds() >> 1) & 0x1F);
+    const dosDate =
+      (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) |
+      (((now.getMonth() + 1) & 0x0F) << 5) |
+      (now.getDate() & 0x1F);
 
-    const mhtmlBoundary = "----=_NextPart_ExamStudio_001";
-    const uriToLocation = {};
-    const mediaAttachments = [];
+    const prepared = [];
+    let localTotalLen = 0;
+    let cdTotalLen = 0;
 
-    function registerWordImage(uri) {
-      if (!isSafeImageUri(uri)) return "";
-      if (uriToLocation[uri]) return uriToLocation[uri];
-      const m = String(uri).match(/^data:image\/([a-z0-9]+);base64,([\s\S]+)$/i);
-      if (!m) return "";
-      const rawExt = m[1].toLowerCase();
-      const mimeExt = rawExt === "jpg" ? "jpeg" : rawExt;
-      const loc = "file:///C:/exam_files/img_" + mediaAttachments.length + "." + rawExt;
-      mediaAttachments.push({
-        location: loc,
-        contentType: "image/" + mimeExt,
-        base64: wrapBase64Lines(m[2], 76)
+    for (let i = 0; i < fileEntries.length; i++) {
+      const ent = fileEntries[i];
+      const nameBytes = UTF8_ENCODER.encode(String(ent.name));
+      const dataBytes = ent.data instanceof Uint8Array
+        ? ent.data
+        : UTF8_ENCODER.encode(String(ent.data == null ? "" : ent.data));
+      const crc = crc32Bytes(dataBytes);
+      const localOffset = localTotalLen;
+      prepared.push({
+        nameBytes: nameBytes,
+        dataBytes: dataBytes,
+        crc: crc,
+        size: dataBytes.length,
+        localOffset: localOffset
       });
-      uriToLocation[uri] = loc;
-      return loc;
+      localTotalLen += 30 + nameBytes.length + dataBytes.length;
+      cdTotalLen += 46 + nameBytes.length;
     }
 
-    function wordItem(it) {
-      if (it.kind === "dialogue") {
-        const sp = it.speaker ? "<b>" + escapeHtml(it.speaker) + ":</b> " : "";
-        return '<p class="q-item">' + sp + renderWordInline(it.stem, assets, registerWordImage) + "</p>";
+    const totalLen = localTotalLen + cdTotalLen + 22;
+    const out = new Uint8Array(totalLen);
+    const view = new DataView(out.buffer);
+    let pos = 0;
+
+    for (let i = 0; i < prepared.length; i++) {
+      const p = prepared[i];
+      view.setUint32(pos, 0x04034b50, true);
+      view.setUint16(pos + 4, 20, true);
+      view.setUint16(pos + 6, 0x0800, true);
+      view.setUint16(pos + 8, 0, true);
+      view.setUint16(pos + 10, dosTime, true);
+      view.setUint16(pos + 12, dosDate, true);
+      view.setUint32(pos + 14, p.crc, true);
+      view.setUint32(pos + 18, p.size, true);
+      view.setUint32(pos + 22, p.size, true);
+      view.setUint16(pos + 26, p.nameBytes.length, true);
+      view.setUint16(pos + 28, 0, true);
+      out.set(p.nameBytes, pos + 30);
+      out.set(p.dataBytes, pos + 30 + p.nameBytes.length);
+      pos += 30 + p.nameBytes.length + p.dataBytes.length;
+    }
+
+    const cdOffset = pos;
+    for (let i = 0; i < prepared.length; i++) {
+      const p = prepared[i];
+      view.setUint32(pos, 0x02014b50, true);
+      view.setUint16(pos + 4, 20, true);
+      view.setUint16(pos + 6, 20, true);
+      view.setUint16(pos + 8, 0x0800, true);
+      view.setUint16(pos + 10, 0, true);
+      view.setUint16(pos + 12, dosTime, true);
+      view.setUint16(pos + 14, dosDate, true);
+      view.setUint32(pos + 16, p.crc, true);
+      view.setUint32(pos + 20, p.size, true);
+      view.setUint32(pos + 24, p.size, true);
+      view.setUint16(pos + 28, p.nameBytes.length, true);
+      view.setUint16(pos + 30, 0, true);
+      view.setUint16(pos + 32, 0, true);
+      view.setUint16(pos + 34, 0, true);
+      view.setUint16(pos + 36, 0, true);
+      view.setUint32(pos + 38, 0, true);
+      view.setUint32(pos + 42, p.localOffset, true);
+      out.set(p.nameBytes, pos + 46);
+      pos += 46 + p.nameBytes.length;
+    }
+
+    view.setUint32(pos, 0x06054b50, true);
+    view.setUint16(pos + 4, 0, true);
+    view.setUint16(pos + 6, 0, true);
+    view.setUint16(pos + 8, prepared.length, true);
+    view.setUint16(pos + 10, prepared.length, true);
+    view.setUint32(pos + 12, cdTotalLen, true);
+    view.setUint32(pos + 16, cdOffset, true);
+    view.setUint16(pos + 20, 0, true);
+
+    return out;
+  }
+
+  function base64ToUint8Array(b64) {
+    const clean = String(b64 || "").replace(/\s+/g, "");
+    const bin = atob(clean);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      out[i] = bin.charCodeAt(i) & 0xFF;
+    }
+    return out;
+  }
+
+  function parseImageDimensions(u8) {
+    if (!u8 || u8.length < 10) return { w: 200, h: 100 };
+    const view = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+
+    // PNG: 89 50 4E 47 0D 0A 1A 0A + IHDR
+    if (
+      u8.length >= 24 &&
+      u8[0] === 0x89 && u8[1] === 0x50 && u8[2] === 0x4E && u8[3] === 0x47 &&
+      u8[4] === 0x0D && u8[5] === 0x0A && u8[6] === 0x1A && u8[7] === 0x0A
+    ) {
+      const w = view.getUint32(16, false);
+      const h = view.getUint32(20, false);
+      if (w > 0 && h > 0) return { w: w, h: h };
+    }
+
+    // JPEG: FF D8 ... SOF0..SOF15
+    if (u8.length >= 4 && u8[0] === 0xFF && u8[1] === 0xD8) {
+      let off = 2;
+      while (off + 4 < u8.length) {
+        if (u8[off] !== 0xFF) {
+          off++;
+          continue;
+        }
+        while (off < u8.length && u8[off] === 0xFF) off++;
+        if (off >= u8.length) break;
+        const marker = u8[off++];
+        if (marker === 0xD9 || marker === 0xDA) break;
+        if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD8)) continue;
+        if (off + 2 > u8.length) break;
+        const segLen = view.getUint16(off, false);
+        if (segLen < 2 || off + segLen > u8.length) break;
+        const isSof =
+          (marker >= 0xC0 && marker <= 0xC3) ||
+          (marker >= 0xC5 && marker <= 0xC7) ||
+          (marker >= 0xC9 && marker <= 0xCB) ||
+          (marker >= 0xCD && marker <= 0xCF);
+        if (isSof && segLen >= 7) {
+          const h = view.getUint16(off + 3, false);
+          const w = view.getUint16(off + 5, false);
+          if (w > 0 && h > 0) return { w: w, h: h };
+        }
+        off += segLen;
       }
-      const prefix = it.has_bracket
-        ? "(&nbsp;&nbsp;&nbsp;) " + escapeHtml(it.number || "") + ". "
-        : (it.number ? escapeHtml(it.number) + ". " : "");
-      let badge = "";
-      if (it.icon_hint) {
-        const imgSrc = registerWordImage(assets[it.icon_hint]);
-        if (imgSrc) {
-          badge = ' <img src="' + escapeHtml(imgSrc) + '" height="28" style="vertical-align:middle;" />';
-        } else {
-          badge = " [图：" + escapeHtml(iconCn(it.icon_hint)) + "]";
+    }
+
+    // GIF: GIF87a / GIF89a
+    if (
+      u8.length >= 10 &&
+      u8[0] === 0x47 && u8[1] === 0x49 && u8[2] === 0x46 && u8[3] === 0x38
+    ) {
+      const w = view.getUint16(6, true);
+      const h = view.getUint16(8, true);
+      if (w > 0 && h > 0) return { w: w, h: h };
+    }
+
+    // BMP: BM
+    if (u8.length >= 26 && u8[0] === 0x42 && u8[1] === 0x4D) {
+      const w = Math.abs(view.getInt32(18, true));
+      const h = Math.abs(view.getInt32(22, true));
+      if (w > 0 && h > 0) return { w: w, h: h };
+    }
+
+    // WebP: RIFF....WEBP
+    if (
+      u8.length >= 30 &&
+      u8[0] === 0x52 && u8[1] === 0x49 && u8[2] === 0x46 && u8[3] === 0x46 &&
+      u8[8] === 0x57 && u8[9] === 0x45 && u8[10] === 0x42 && u8[11] === 0x50
+    ) {
+      const tag = String.fromCharCode(u8[12], u8[13], u8[14], u8[15]);
+      if (tag === "VP8 " && u8.length >= 30) {
+        const w = view.getUint16(26, true) & 0x3FFF;
+        const h = view.getUint16(28, true) & 0x3FFF;
+        if (w > 0 && h > 0) return { w: w, h: h };
+      } else if (tag === "VP8L" && u8.length >= 25) {
+        const bits = view.getUint32(21, true);
+        const w = (bits & 0x3FFF) + 1;
+        const h = ((bits >>> 14) & 0x3FFF) + 1;
+        if (w > 0 && h > 0) return { w: w, h: h };
+      } else if (tag === "VP8X" && u8.length >= 30) {
+        const w = (u8[24] | (u8[25] << 8) | (u8[26] << 16)) + 1;
+        const h = (u8[27] | (u8[28] << 8) | (u8[29] << 16)) + 1;
+        if (w > 0 && h > 0) return { w: w, h: h };
+      }
+    }
+
+    return { w: 200, h: 100 };
+  }
+
+  function buildDocxUint8Array(doc, style) {
+    const assets = (doc && doc.assets) || {};
+    const imgScale = Math.max(0.5, Math.min(1.6, Number(style.img_scale) || 1.0));
+    const rawBodyPt = Number(style.body_size_pt) || 11.5;
+    const bodyPt = style.columns >= 2 ? Math.max(9.5, rawBodyPt - 1.0) : rawBodyPt;
+    const bodyHalfPt = Math.round(bodyPt * 2);
+    const titleHalfPt = Math.round(Math.max(16, (Number(style.title_size_pt) || 20) - (style.columns >= 2 ? 2.5 : 0)) * 2);
+    const lineSpacing240 = Math.round((1.0 + (Number(style.line_leading_em) || 0.88) * 0.28) * 240);
+
+    function mmToTwips(mm) {
+      return Math.round(Number(mm) * 1440 / 25.4);
+    }
+
+    function ptToTwips(pt) {
+      return Math.round(Number(pt) * 20);
+    }
+
+    // Exact standard twips for JIS-B4 / A3 / A4
+    let pgW = mmToTwips(style.page_w_mm || 364);
+    let pgH = mmToTwips(style.page_h_mm || 257);
+    if (style.page_size === "JIS-B4" && style.orientation === "landscape") {
+      pgW = 20636;
+      pgH = 14570;
+    } else if (style.page_size === "A3" && style.orientation === "landscape") {
+      pgW = 23811;
+      pgH = 16838;
+    } else if (style.page_size === "A4" && style.orientation !== "landscape") {
+      pgW = 11906;
+      pgH = 16838;
+    }
+
+    const mTop = mmToTwips(style.margin_top_mm || 15);
+    const mBot = mmToTwips(style.margin_bottom_mm || 15);
+    const mLeft = mmToTwips((style.margin_left_mm || 18) + (style.show_seal_line ? 8 : 0));
+    const mRight = mmToTwips(style.margin_right_mm || 18);
+    const colGapTwips = style.columns >= 2 ? mmToTwips(style.column_gutter_mm || 22) : 720;
+    const usableW = Math.max(4000, pgW - mLeft - mRight);
+    const colWidthTwips = style.columns >= 2 ? Math.floor((usableW - colGapTwips) / 2) : usableW;
+    const maxColEmu = Math.round(colWidthTwips * 635 * 0.96);
+
+    // Media registry (deduplicated per data URI, unique wp:docPr id per drawing instance)
+    const uriToMedia = {};
+    const mediaList = [];
+    const usedExts = { png: "image/png", jpeg: "image/jpeg" };
+    let nextDrawingId = 1;
+
+    function registerMedia(uri) {
+      if (!isSafeImageUri(uri)) return null;
+      if (uriToMedia[uri]) return uriToMedia[uri];
+      const m = String(uri).match(/^data:image\/([a-z0-9]+);base64,([\s\S]+)$/i);
+      if (!m) return null;
+      let ext = m[1].toLowerCase();
+      if (ext === "jpg") ext = "jpeg";
+      const mimeMap = {
+        png: "image/png",
+        jpeg: "image/jpeg",
+        gif: "image/gif",
+        bmp: "image/bmp",
+        webp: "image/webp"
+      };
+      const mime = mimeMap[ext];
+      if (!mime) return null;
+      const bytes = base64ToUint8Array(m[2]);
+      const dims = parseImageDimensions(bytes);
+      const idx = mediaList.length + 1;
+      const rId = "rId" + (idx + 2);
+      const fileName = "image" + idx + "." + ext;
+      const entry = {
+        rId: rId,
+        fileName: fileName,
+        zipPath: "word/media/" + fileName,
+        relTarget: "media/" + fileName,
+        ext: ext,
+        mime: mime,
+        bytes: bytes,
+        pxW: dims.w,
+        pxH: dims.h
+      };
+      usedExts[ext] = mime;
+      mediaList.push(entry);
+      uriToMedia[uri] = entry;
+      return entry;
+    }
+
+    function makeDrawingRun(media, role) {
+      if (!media) return "";
+      const id = nextDrawingId++;
+      const pxW = Math.max(1, media.pxW);
+      const pxH = Math.max(1, media.pxH);
+      let cx = 0;
+      let cy = 0;
+
+      if (role === "wide") {
+        cx = Math.min(maxColEmu, Math.round(colWidthTwips * 635 * 0.94 * Math.min(1.05, imgScale)));
+        cy = Math.round(cx * pxH / pxW);
+        const maxBannerH = Math.round(220 * 9525 * imgScale);
+        if (cy > maxBannerH) {
+          cy = maxBannerH;
+          cx = Math.round(cy * pxW / pxH);
+        }
+      } else if (role === "grid") {
+        cx = Math.round(80 * 9525 * imgScale);
+        cy = Math.round(cx * pxH / pxW);
+        if (cx > maxColEmu) {
+          cx = maxColEmu;
+          cy = Math.round(cx * pxH / pxW);
+        }
+      } else {
+        cy = Math.round(30 * 9525 * imgScale);
+        cx = Math.round(cy * pxW / pxH);
+        const maxInlineW = Math.round(maxColEmu * 0.6);
+        if (cx > maxInlineW) {
+          cx = maxInlineW;
+          cy = Math.round(cx * pxH / pxW);
         }
       }
+
+      cx = Math.max(9525, Math.round(cx));
+      cy = Math.max(9525, Math.round(cy));
+
+      return (
+        "<w:r><w:drawing>" +
+        '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+        '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+        '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+        '<wp:docPr id="' + id + '" name="Picture ' + id + '"/>' +
+        "<wp:cNvGraphicFramePr>" +
+        '<a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>' +
+        "</wp:cNvGraphicFramePr>" +
+        '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+        '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        "<pic:nvPicPr>" +
+        '<pic:cNvPr id="' + id + '" name="' + escapeXml(media.fileName) + '"/>' +
+        "<pic:cNvPicPr/>" +
+        "</pic:nvPicPr>" +
+        "<pic:blipFill>" +
+        '<a:blip r:embed="' + media.rId + '"/>' +
+        "<a:stretch><a:fillRect/></a:stretch>" +
+        "</pic:blipFill>" +
+        "<pic:spPr>" +
+        '<a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+        '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>' +
+        "</pic:spPr>" +
+        "</pic:pic>" +
+        "</a:graphicData>" +
+        "</a:graphic>" +
+        "</wp:inline>" +
+        "</w:drawing></w:r>"
+      );
+    }
+
+    function makeTextRun(text, opts) {
+      if (text == null || text === "") return "";
+      const o = opts || {};
+      const rPrParts = [];
+      if (o.eastAsia || o.ascii) {
+        const ea = escapeXml(o.eastAsia || "宋体");
+        const asc = escapeXml(o.ascii || "Times New Roman");
+        rPrParts.push('<w:rFonts w:ascii="' + asc + '" w:hAnsi="' + asc + '" w:eastAsia="' + ea + '" w:cs="' + asc + '"/>');
+      }
+      if (o.bold) {
+        rPrParts.push("<w:b/><w:bCs/>");
+      }
+      if (o.color) {
+        rPrParts.push('<w:color w:val="' + escapeXml(o.color) + '"/>');
+      }
+      if (o.sz) {
+        rPrParts.push('<w:sz w:val="' + o.sz + '"/><w:szCs w:val="' + o.sz + '"/>');
+      }
+      if (o.underline) {
+        rPrParts.push('<w:u w:val="single"/>');
+      }
+      const rPr = rPrParts.length ? ("<w:rPr>" + rPrParts.join("") + "</w:rPr>") : "";
+      return "<w:r>" + rPr + '<w:t xml:space="preserve">' + escapeXml(text) + "</w:t></w:r>";
+    }
+
+    function makeInlineRuns(text, baseRunOpts) {
+      const src = String(text || "");
+      const runs = [];
+      let pos = 0;
+      INLINE_TOKEN_RE.lastIndex = 0;
+      let m;
+      while ((m = INLINE_TOKEN_RE.exec(src)) !== null) {
+        if (m.index > pos) {
+          runs.push(makeTextRun(src.slice(pos, m.index), baseRunOpts));
+        }
+        const tok = m[0];
+        if (tok.startsWith("[u]") && tok.endsWith("[/u]")) {
+          runs.push(makeTextRun(tok.slice(3, -4), Object.assign({}, baseRunOpts, { underline: true })));
+        } else if (tok.startsWith("[asset_wide:") && tok.endsWith("]")) {
+          const media = registerMedia(assets[tok.slice(12, -1).trim()]);
+          if (media) runs.push(makeDrawingRun(media, "wide"));
+        } else if (tok.startsWith("[asset_grid:") && tok.indexOf("[asset:") !== -1) {
+          const gm = tok.match(/\[asset_grid:([^\]]+)\]/);
+          const im = tok.match(/\[asset:([^\]]+)\]/);
+          const gMedia = gm ? registerMedia(assets[gm[1].trim()]) : null;
+          const iMedia = im ? registerMedia(assets[im[1].trim()]) : null;
+          if (gMedia) runs.push(makeDrawingRun(gMedia, "grid"));
+          if (gMedia && iMedia) runs.push(makeTextRun(" ", baseRunOpts));
+          if (iMedia) runs.push(makeDrawingRun(iMedia, "inline"));
+        } else if (tok.startsWith("[asset_grid:") && tok.endsWith("]")) {
+          const media = registerMedia(assets[tok.slice(12, -1).trim()]);
+          if (media) runs.push(makeDrawingRun(media, "grid"));
+          else runs.push(makeTextRun("________", baseRunOpts));
+        } else if (tok.startsWith("[asset:") && tok.endsWith("]")) {
+          const media = registerMedia(assets[tok.slice(7, -1).trim()]);
+          if (media) runs.push(makeDrawingRun(media, "inline"));
+        } else if (tok.startsWith("[grid:") && tok.endsWith("]")) {
+          runs.push(makeTextRun("________（图：" + iconCn(tok.slice(6, -1).trim()) + "）", baseRunOpts));
+        } else if (tok.startsWith("[img:") && tok.endsWith("]")) {
+          runs.push(makeTextRun("（图：" + iconCn(tok.slice(5, -1).trim()) + "）", baseRunOpts));
+        } else if (tok === "______") {
+          runs.push(makeTextRun("________", baseRunOpts));
+        }
+        pos = m.index + tok.length;
+      }
+      if (pos < src.length) {
+        runs.push(makeTextRun(src.slice(pos), baseRunOpts));
+      }
+      return runs.join("");
+    }
+
+    function makeParagraph(innerRunsXml, opts) {
+      const o = opts || {};
+      const pPr = [];
+      if (o.pStyle) pPr.push('<w:pStyle w:val="' + escapeXml(o.pStyle) + '"/>');
+      if (o.keepNext) pPr.push("<w:keepNext/>");
+      if (o.keepLines) pPr.push("<w:keepLines/>");
+      if (o.pageBreakBefore) pPr.push("<w:pageBreakBefore/>");
+      if (o.bottomBorder) {
+        pPr.push('<w:pBdr><w:bottom w:val="single" w:sz="' + o.bottomBorder + '" w:space="2" w:color="000000"/></w:pBdr>');
+      }
+      if (o.boxBorder) {
+        pPr.push(
+          "<w:pBdr>" +
+          '<w:top w:val="single" w:sz="6" w:space="3" w:color="334155"/>' +
+          '<w:left w:val="single" w:sz="6" w:space="6" w:color="334155"/>' +
+          '<w:bottom w:val="single" w:sz="6" w:space="3" w:color="334155"/>' +
+          '<w:right w:val="single" w:sz="6" w:space="6" w:color="334155"/>' +
+          "</w:pBdr>"
+        );
+      }
+      if (o.shading) {
+        pPr.push('<w:shd w:val="clear" w:color="auto" w:fill="' + escapeXml(o.shading) + '"/>');
+      }
+      const spAttrs = [];
+      if (o.before !== undefined) spAttrs.push('w:before="' + Math.round(o.before) + '"');
+      if (o.after !== undefined) spAttrs.push('w:after="' + Math.round(o.after) + '"');
+      if (o.line !== undefined) spAttrs.push('w:line="' + Math.round(o.line) + '" w:lineRule="auto"');
+      if (spAttrs.length) pPr.push("<w:spacing " + spAttrs.join(" ") + "/>");
+      const indAttrs = [];
+      if (o.leftIndent) indAttrs.push('w:left="' + Math.round(o.leftIndent) + '"');
+      if (o.firstLineChars) indAttrs.push('w:firstLineChars="' + o.firstLineChars + '" w:firstLine="' + Math.round(bodyPt * 20 * 2) + '"');
+      if (indAttrs.length) pPr.push("<w:ind " + indAttrs.join(" ") + "/>");
+      if (o.align) pPr.push('<w:jc w:val="' + escapeXml(o.align) + '"/>');
+
+      return "<w:p>" + (pPr.length ? ("<w:pPr>" + pPr.join("") + "</w:pPr>") : "") + (innerRunsXml || "") + "</w:p>";
+    }
+
+    function makeTable(rowsSpec, colWidthsTwips, opts) {
+      const o = opts || {};
+      const totalW = colWidthsTwips.reduce(function (a, b) { return a + b; }, 0);
+      const borderMode = o.borders || "none";
+      let tblBorders = "";
+      if (borderMode === "grid") {
+        const bSz = o.borderSz || 6;
+        tblBorders =
+          "<w:tblBorders>" +
+          '<w:top w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          '<w:left w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          '<w:bottom w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          '<w:right w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          '<w:insideH w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          '<w:insideV w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          "</w:tblBorders>";
+      } else if (borderMode === "box") {
+        const bSz = o.borderSz || 8;
+        tblBorders =
+          "<w:tblBorders>" +
+          '<w:top w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          '<w:left w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          '<w:bottom w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          '<w:right w:val="single" w:sz="' + bSz + '" w:space="0" w:color="000000"/>' +
+          '<w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+          '<w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+          "</w:tblBorders>";
+      } else {
+        tblBorders =
+          "<w:tblBorders>" +
+          '<w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+          '<w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+          '<w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+          '<w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+          '<w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+          '<w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+          "</w:tblBorders>";
+      }
+
+      const cellPadY = o.cellPadY !== undefined ? o.cellPadY : 40;
+      const cellPadX = o.cellPadX !== undefined ? o.cellPadX : 80;
+      const tblPr =
+        "<w:tblPr>" +
+        '<w:tblW w:w="' + totalW + '" w:type="dxa"/>' +
+        (o.align ? '<w:jc w:val="' + escapeXml(o.align) + '"/>' : "") +
+        tblBorders +
+        '<w:tblLayout w:type="fixed"/>' +
+        "<w:tblCellMar>" +
+        '<w:top w:w="' + cellPadY + '" w:type="dxa"/>' +
+        '<w:left w:w="' + cellPadX + '" w:type="dxa"/>' +
+        '<w:bottom w:w="' + cellPadY + '" w:type="dxa"/>' +
+        '<w:right w:w="' + cellPadX + '" w:type="dxa"/>' +
+        "</w:tblCellMar>" +
+        "</w:tblPr>";
+
+      const tblGrid = "<w:tblGrid>" + colWidthsTwips.map(function (w) {
+        return '<w:gridCol w:w="' + Math.max(200, Math.round(w)) + '"/>';
+      }).join("") + "</w:tblGrid>";
+
+      const rowsXml = rowsSpec.map(function (row, ri) {
+        const keepBoxTogether = (borderMode === "box" || borderMode === "grid") && ri < rowsSpec.length - 1;
+        const trPr = "<w:trPr><w:cantSplit/>" + (row.height ? ('<w:trHeight w:val="' + row.height + '" w:hRule="atLeast"/>') : "") + "</w:trPr>";
+        const cellsXml = row.cells.map(function (cell, ci) {
+          const cw = Math.max(200, Math.round(colWidthsTwips[ci] || colWidthsTwips[colWidthsTwips.length - 1] || 1000));
+          const tcPrParts = ['<w:tcW w:w="' + cw + '" w:type="dxa"/>'];
+          if (cell.bottomBorder) {
+            tcPrParts.push(
+              "<w:tcBorders>" +
+              '<w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+              '<w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+              '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>' +
+              '<w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+              "</w:tcBorders>"
+            );
+          } else if (cell.allBorders) {
+            tcPrParts.push(
+              "<w:tcBorders>" +
+              '<w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/>' +
+              '<w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>' +
+              '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>' +
+              '<w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>' +
+              "</w:tcBorders>"
+            );
+          }
+          if (cell.vAlign) {
+            tcPrParts.push('<w:vAlign w:val="' + escapeXml(cell.vAlign) + '"/>');
+          }
+          const cellP = makeParagraph(cell.runsXml || "", {
+            align: cell.align || "",
+            before: 0,
+            after: 0,
+            line: cell.line || lineSpacing240,
+            keepNext: keepBoxTogether
+          });
+          return "<w:tc><w:tcPr>" + tcPrParts.join("") + "</w:tcPr>" + cellP + "</w:tc>";
+        }).join("");
+        return "<w:tr>" + trPr + cellsXml + "</w:tr>";
+      }).join("");
+
+      return "<w:tbl>" + tblPr + tblGrid + rowsXml + "</w:tbl>";
+    }
+
+    const itemAfter = ptToTwips(Math.max(2.2, (Number(style.para_spacing_pt) || 8.6) * 0.30));
+    const secBefore = ptToTwips(Math.max(5.5, (Number(style.para_spacing_pt) || 8.6) * 0.72));
+    const secAfter = ptToTwips(Math.max(2.4, (Number(style.para_spacing_pt) || 8.6) * 0.32));
+
+    function docxItem(it) {
+      if (it.kind === "dialogue") {
+        const sp = it.speaker ? makeTextRun(it.speaker + ": ", { bold: true }) : "";
+        return makeParagraph(sp + makeInlineRuns(it.stem), { before: 0, after: Math.round(itemAfter * 0.9), line: lineSpacing240, keepLines: true });
+      }
+
+      const prefix = it.has_bracket
+        ? "(   ) " + (it.number || "") + ". "
+        : (it.number ? (it.number + ". ") : "");
+
+      let badgeRuns = "";
+      if (it.icon_hint) {
+        const media = registerMedia(assets[it.icon_hint]);
+        if (media) {
+          badgeRuns = makeTextRun(" ") + makeDrawingRun(media, "inline");
+        } else {
+          badgeRuns = makeTextRun(" [图：" + iconCn(it.icon_hint) + "]");
+        }
+      }
+
       const opts = Array.isArray(it.options) ? it.options : [];
       if (opts.length === 0) {
-        return '<p class="q-item">' + prefix + renderWordInline(it.stem, assets, registerWordImage) + badge + "</p>";
+        return makeParagraph(makeTextRun(prefix) + makeInlineRuns(it.stem) + badgeRuns, {
+          before: 0,
+          after: itemAfter,
+          line: lineSpacing240,
+          keepLines: true
+        });
       }
+
       let maxOpt = 0;
-      opts.forEach(function (o) { const l = visibleLen(o); if (l > maxOpt) maxOpt = l; });
-      if (maxOpt <= 24) {
-        const tds = opts.map(function (o) { return '<td style="border:none;padding:1pt 6pt 1pt 0;">' + renderWordInline(o, assets, registerWordImage) + "</td>"; }).join("");
-        if (!it.stem) {
-          return '<table style="width:100%;border-collapse:collapse;margin-bottom:3pt;"><tr><td style="border:none;width:42pt;white-space:nowrap;padding:1pt 4pt 1pt 0;">' + prefix + "</td>" + tds + "</tr></table>";
-        }
-        return '<p class="q-item">' + prefix + renderWordInline(it.stem, assets, registerWordImage) + badge + '</p><table style="width:100%;border-collapse:collapse;margin-bottom:3pt;"><tr>' + tds + "</tr></table>";
+      let totalOptLen = 0;
+      for (let i = 0; i < opts.length; i++) {
+        const l = visibleLen(opts[i]);
+        if (l > maxOpt) maxOpt = l;
+        totalOptLen += l;
       }
-      const optPs = opts.map(function (o) { return '<p class="q-opt">' + renderWordInline(o, assets, registerWordImage) + "</p>"; }).join("");
-      return '<p class="q-item">' + prefix + renderWordInline(it.stem, assets, registerWordImage) + badge + "</p>" + optPs;
+
+      if (maxOpt <= 24 && totalOptLen <= 66) {
+        if (!it.stem) {
+          const prefW = Math.min(1100, Math.max(760, Math.round(colWidthTwips * 0.14)));
+          const remW = Math.max(1200, colWidthTwips - prefW);
+          const optW = Math.floor(remW / Math.max(1, opts.length));
+          const colWs = [prefW].concat(opts.map(function () { return optW; }));
+          const cells = [{ runsXml: makeTextRun(prefix) }].concat(opts.map(function (o) {
+            return { runsXml: makeInlineRuns(o) };
+          }));
+          return makeTable([{ cells: cells }], colWs, { borders: "none", cellPadY: 20, cellPadX: 35 });
+        }
+        const optW = Math.floor(colWidthTwips / Math.max(1, opts.length));
+        const colWs = opts.map(function () { return optW; });
+        const cells = opts.map(function (o) { return { runsXml: makeInlineRuns(o) }; });
+        return (
+          makeParagraph(makeTextRun(prefix) + makeInlineRuns(it.stem) + badgeRuns, {
+            before: 0,
+            after: 20,
+            line: lineSpacing240,
+            keepNext: true,
+            keepLines: true
+          }) +
+          makeTable([{ cells: cells }], colWs, { borders: "none", cellPadY: 20, cellPadX: 40 })
+        );
+      }
+
+      const blocks = [];
+      if (it.stem || prefix) {
+        blocks.push(makeParagraph(makeTextRun(prefix) + makeInlineRuns(it.stem) + badgeRuns, {
+          before: 0,
+          after: 20,
+          line: lineSpacing240,
+          keepNext: true,
+          keepLines: true
+        }));
+      }
+      opts.forEach(function (o, oi) {
+        blocks.push(makeParagraph(makeInlineRuns(o), {
+          before: 0,
+          after: oi === opts.length - 1 ? itemAfter : 18,
+          line: lineSpacing240,
+          leftIndent: 280,
+          keepNext: oi < opts.length - 1,
+          keepLines: true
+        }));
+      });
+      return blocks.join("");
     }
 
-    function wordSection(sec) {
+    function docxSection(sec) {
       const st = sec.score_text ? (/^[（(]/.test(sec.score_text) ? sec.score_text : "（" + sec.score_text + "）") : "";
-      const out = ['<p class="sec-h">' + escapeHtml((sec.cn_num ? sec.cn_num + "、" : "") + (sec.title || "") + st) + "</p>"];
+      const secTitle = (sec.cn_num ? sec.cn_num + "、" : "") + (sec.title || "") + st;
+      const out = [
+        makeParagraph(
+          makeTextRun(secTitle, {
+            eastAsia: style.section_bold ? "黑体" : "宋体",
+            bold: Boolean(style.section_bold),
+            sz: bodyHalfPt + (style.section_bold ? 1 : 0)
+          }),
+          { pStyle: "ExamSectionHeading", before: secBefore, after: secAfter, line: lineSpacing240, keepNext: true }
+        )
+      ];
+
       if (sec.option_box && sec.option_box.length) {
-        const maxLen = Math.max.apply(null, sec.option_box.map(visibleLen));
+        let maxLen = 0;
+        sec.option_box.forEach(function (o) {
+          const l = visibleLen(o);
+          if (l > maxLen) maxLen = l;
+        });
         const isBank = maxLen <= 14 && sec.option_box.length <= 6;
         if (isBank) {
-          const tds = sec.option_box.map(function (o) { return '<td style="border:none;text-align:center;padding:3pt 4pt;">' + renderWordInline(o, assets, registerWordImage) + "</td>"; }).join("");
-          out.push('<table style="width:100%;border:1pt solid #000;border-collapse:collapse;margin:4pt 0 6pt;"><tr>' + tds + "</tr></table>");
+          const cw = Math.floor(colWidthTwips / sec.option_box.length);
+          const colWs = sec.option_box.map(function () { return cw; });
+          const cells = sec.option_box.map(function (o) { return { runsXml: makeInlineRuns(o), align: "center" }; });
+          out.push(makeTable([{ cells: cells }], colWs, { borders: "box", borderSz: 8, cellPadY: 60, cellPadX: 60 }));
+          out.push(makeParagraph("", { before: 0, after: 40, line: 120 }));
         } else {
+          const halfW = Math.floor(colWidthTwips / 2);
           const rows = [];
           for (let i = 0; i < sec.option_box.length; i += 2) {
-            const c1 = renderWordInline(sec.option_box[i] || "", assets, registerWordImage);
-            const c2 = sec.option_box[i + 1] ? renderWordInline(sec.option_box[i + 1], assets, registerWordImage) : "";
-            rows.push('<tr><td style="border:none;width:50%;padding:2pt 6pt;">' + c1 + '</td><td style="border:none;width:50%;padding:2pt 6pt;">' + c2 + "</td></tr>");
+            rows.push({
+              cells: [
+                { runsXml: makeInlineRuns(sec.option_box[i] || "") },
+                { runsXml: sec.option_box[i + 1] ? makeInlineRuns(sec.option_box[i + 1]) : "" }
+              ]
+            });
           }
-          out.push('<table style="width:100%;border:1pt solid #000;border-collapse:collapse;margin:4pt 0 6pt;">' + rows.join("") + "</table>");
+          out.push(makeTable(rows, [halfW, halfW], { borders: "box", borderSz: 8, cellPadY: 50, cellPadX: 80 }));
+          out.push(makeParagraph("", { before: 0, after: 40, line: 120 }));
         }
       }
+
       if (sec.sub_sections && sec.sub_sections.length) {
         sec.sub_sections.forEach(function (sub) {
-          if (sub.title) out.push('<p style="text-align:center;font-weight:bold;margin:5pt 0 2pt;">' + escapeHtml(sub.title) + "</p>");
-          if (sub.instruction) out.push('<p class="q-item">' + escapeHtml(sub.instruction) + "</p>");
-          (sub.passages || []).forEach(function (p) { out.push('<p class="passage">' + renderWordInline(p, assets, registerWordImage) + "</p>"); });
-          (sub.items || []).forEach(function (it) { out.push(wordItem(it)); });
+          if (sub.title) {
+            out.push(makeParagraph(makeTextRun(sub.title, { bold: true }), {
+              align: "center",
+              before: 80,
+              after: 30,
+              line: lineSpacing240,
+              keepNext: true
+            }));
+          }
+          if (sub.instruction) {
+            out.push(makeParagraph(makeTextRun(sub.instruction), {
+              before: 0,
+              after: itemAfter,
+              line: lineSpacing240,
+              keepNext: true
+            }));
+          }
+          (sub.passages || []).forEach(function (p) {
+            out.push(makeParagraph(makeInlineRuns(p), {
+              before: 40,
+              after: itemAfter,
+              line: lineSpacing240,
+              firstLineChars: 200
+            }));
+          });
+          (sub.items || []).forEach(function (it) { out.push(docxItem(it)); });
         });
-        return out.join("\r\n");
+        return out.join("");
       }
+
       (sec.passages || []).forEach(function (p) {
         if (String(p).trim().startsWith("[asset_wide:")) {
-          out.push('<p style="text-align:center;margin:4pt 0;">' + renderWordInline(p, assets, registerWordImage) + "</p>");
+          out.push(makeParagraph(makeInlineRuns(p), {
+            align: "center",
+            before: 50,
+            after: 80,
+            line: 240,
+            keepLines: true
+          }));
         } else {
-          out.push('<p class="passage">' + renderWordInline(p, assets, registerWordImage) + "</p>");
+          const pLine = sec.kind === "fourline_cloze" ? Math.max(lineSpacing240, 420) : lineSpacing240;
+          out.push(makeParagraph(makeInlineRuns(p), {
+            before: 40,
+            after: Math.round(itemAfter * 1.2),
+            line: pLine,
+            firstLineChars: 200
+          }));
         }
       });
-      (sec.items || []).forEach(function (it) { out.push(wordItem(it)); });
-      return out.join("\r\n");
+
+      (sec.items || []).forEach(function (it) { out.push(docxItem(it)); });
+      return out.join("");
     }
 
-    const bodyChunks = [];
+    const bodyParts = [];
+
     if (style.show_top_rule) {
-      bodyChunks.push('<div style="border-top:1.5pt solid #000;margin-bottom:8pt;"></div>');
+      bodyParts.push(makeParagraph("", { bottomBorder: 12, before: 0, after: 80, line: 80 }));
     }
-    bodyChunks.push('<p class="exam-title">' + escapeHtml(doc.title || "未命名试卷") + "</p>");
+
+    bodyParts.push(makeParagraph(
+      makeTextRun(doc.title || "未命名试卷", { eastAsia: "黑体", bold: true, sz: titleHalfPt }),
+      { pStyle: "ExamTitle", align: "center", before: 0, after: 80, line: 280 }
+    ));
+
+    // Preserve watermark / seal line settings visibly right below exam title
+    const wmText = String(style.watermark || "").trim();
+    const headerNotices = [];
+    if (wmText) headerNotices.push("【" + wmText + "】");
+    if (style.show_seal_line) headerNotices.push("【装订线 · 密封线内不得答题】");
+    if (headerNotices.length > 0) {
+      bodyParts.push(makeParagraph(
+        makeTextRun(headerNotices.join("    "), {
+          eastAsia: "黑体",
+          bold: true,
+          color: "334155",
+          sz: 20
+        }),
+        {
+          align: "center",
+          boxBorder: true,
+          shading: "F1F5F9",
+          before: 0,
+          after: 80,
+          line: 260
+        }
+      ));
+    }
+
     if (doc.subtitle) {
-      bodyChunks.push('<p style="text-align:center;margin:0 0 6pt;font-size:10pt;">' + escapeHtml(doc.subtitle) + "</p>");
+      bodyParts.push(makeParagraph(
+        makeTextRun(doc.subtitle, { color: "334155", sz: Math.max(18, bodyHalfPt - 2) }),
+        { align: "center", before: 0, after: 80, line: 260 }
+      ));
     }
+
     if (style.show_student_bar) {
-      bodyChunks.push('<p style="text-align:center;margin:2pt 0 8pt;font-size:10.5pt;">姓名：____________&nbsp;&nbsp;&nbsp;班级：____________&nbsp;&nbsp;&nbsp;学号：__________&nbsp;&nbsp;&nbsp;得分：________</p>');
+      bodyParts.push(makeParagraph(
+        makeTextRun("姓名：__________   班级：__________   学号：________   得分：______", { sz: Math.max(18, bodyHalfPt - 1) }),
+        { align: "center", before: 20, after: 100, line: 260 }
+      ));
     }
+
     if (style.show_score_table) {
       const cols = (doc.score_columns && doc.score_columns.length) ? doc.score_columns : ["题号", "一", "二", "三", "总分"];
-      const ths = cols.map(function (c) { return '<td style="border:0.75pt solid #000;text-align:center;padding:3pt;">' + escapeHtml(c) + "</td>"; }).join("");
-      const tds = '<td style="border:0.75pt solid #000;text-align:center;padding:3pt;">得分</td>' + cols.slice(1).map(function () { return '<td style="border:0.75pt solid #000;height:18pt;">&nbsp;</td>'; }).join("");
-      bodyChunks.push('<table style="width:94%;margin:0 auto 8pt;border-collapse:collapse;"><tr>' + ths + "</tr><tr>" + tds + "</tr></table>");
+      const scoreTblW = Math.round(colWidthTwips * 0.96);
+      const cw = Math.floor(scoreTblW / cols.length);
+      const colWs = cols.map(function () { return cw; });
+      const szScore = Math.max(18, bodyHalfPt - 2);
+      const headRow = {
+        height: 270,
+        cells: cols.map(function (c) {
+          return { runsXml: makeTextRun(c, { sz: szScore }), align: "center", vAlign: "center" };
+        })
+      };
+      const valRow = {
+        height: 290,
+        cells: [{ runsXml: makeTextRun("得分", { sz: szScore }), align: "center", vAlign: "center" }]
+          .concat(cols.slice(1).map(function () { return { runsXml: "", align: "center", vAlign: "center" }; }))
+      };
+      bodyParts.push(makeTable([headRow, valRow], colWs, { align: "center", borders: "grid", borderSz: 6, cellPadY: 24, cellPadX: 40 }));
+      bodyParts.push(makeParagraph("", { before: 0, after: 30, line: 80 }));
     }
 
     (doc.parts || []).forEach(function (part, idx) {
       if (idx > 0 && style.page_break_between_parts) {
-        bodyChunks.push(style.columns >= 2 ? '<br clear="all" style="mso-break-type:column-break;" />' : '<br clear="all" style="page-break-before:always;" />');
+        const brType = style.columns >= 2 ? "column" : "page";
+        bodyParts.push('<w:p><w:r><w:br w:type="' + brType + '"/></w:r></w:p>');
       }
-      bodyChunks.push('<p class="part-h">' + escapeHtml((part.title || "") + (part.score_text || "")) + "</p>");
+      const pLabel = (part.title || "") + (part.score_text || "");
+      if (pLabel) {
+        bodyParts.push(makeParagraph(
+          makeTextRun(pLabel, {
+            eastAsia: style.part_bold ? "黑体" : "宋体",
+            bold: Boolean(style.part_bold),
+            sz: bodyHalfPt + 2
+          }),
+          { pStyle: "ExamPartHeading", align: "center", before: secBefore, after: secAfter, line: lineSpacing240, keepNext: true }
+        ));
+      }
       (part.sections || []).forEach(function (sec) {
-        bodyChunks.push(wordSection(sec));
+        bodyParts.push(docxSection(sec));
       });
     });
 
+    const footerRefXml = style.show_page_footer ? '<w:footerReference w:type="default" r:id="rId2"/>' : "";
+    const orientAttr = style.orientation === "landscape" ? ' w:orient="landscape"' : "";
+    const colsXml = style.columns >= 2
+      ? ('<w:cols w:num="2" w:space="' + colGapTwips + '"/>')
+      : '<w:cols w:num="1" w:space="720"/>';
+
+    const mainSectPr =
+      "<w:sectPr>" +
+      footerRefXml +
+      '<w:pgSz w:w="' + pgW + '" w:h="' + pgH + '"' + orientAttr + "/>" +
+      '<w:pgMar w:top="' + mTop + '" w:right="' + mRight + '" w:bottom="' + mBot + '" w:left="' + mLeft + '" w:header="454" w:footer="454" w:gutter="0"/>' +
+      colsXml +
+      "</w:sectPr>";
+
+    let finalSectPr = mainSectPr;
+
     if (style.show_answer_sheet) {
-      bodyChunks.push(buildWordAnswerSheetHtml(doc));
+      // End main exam section (e.g. JIS-B4 landscape 2-col) and open an independent A4 portrait 1-col section
+      bodyParts.push("<w:p><w:pPr>" + mainSectPr + "</w:pPr></w:p>");
+
+      const a4W = 11906;
+      const a4H = 16838;
+      const a4MarginX = 1134;
+      const a4MarginY = 1020;
+      const a4ContentW = a4W - a4MarginX * 2;
+
+      bodyParts.push(makeParagraph("", { bottomBorder: 12, before: 0, after: 80, line: 80 }));
+      bodyParts.push(makeParagraph(
+        makeTextRun((doc.title || "试卷") + " · 配套答题卡", { eastAsia: "黑体", bold: true, sz: 34 }),
+        { align: "center", before: 0, after: 60, line: 280 }
+      ));
+      bodyParts.push(makeParagraph(
+        makeTextRun("批改登分与学生作答专用（系统按当前试卷题号自动生成）", { color: "334155", sz: 20 }),
+        { align: "center", before: 0, after: 80, line: 240 }
+      ));
+      bodyParts.push(makeParagraph(
+        makeTextRun("姓名：____________   班级：____________   考号：__________   得分：________", { sz: 21 }),
+        { align: "center", before: 20, after: 100, line: 260 }
+      ));
+
+      const cols = (doc.score_columns && doc.score_columns.length) ? doc.score_columns : ["题号", "一", "二", "三", "总分"];
+      const sCw = Math.floor(a4ContentW / cols.length);
+      const sColWs = cols.map(function () { return sCw; });
+      bodyParts.push(makeTable([
+        { height: 340, cells: cols.map(function (c) { return { runsXml: makeTextRun(c, { sz: 20 }), align: "center", vAlign: "center" }; }) },
+        {
+          height: 380,
+          cells: [{ runsXml: makeTextRun("得分", { sz: 20 }), align: "center", vAlign: "center" }]
+            .concat(cols.slice(1).map(function () { return { runsXml: "", align: "center", vAlign: "center" }; }))
+        }
+      ], sColWs, { align: "center", borders: "grid", borderSz: 6, cellPadY: 40, cellPadX: 50 }));
+
+      (doc.parts || []).forEach(function (part) {
+        const pLabel = (part.title || "") + (part.score_text || "");
+        if (pLabel) {
+          bodyParts.push(makeParagraph(
+            makeTextRun(pLabel, { eastAsia: "黑体", bold: true, sz: 23 }),
+            { bottomBorder: 8, before: 160, after: 80, line: 260, keepNext: true }
+          ));
+        }
+        (part.sections || []).forEach(function (sec) {
+          const info = collectSectionAnswerSlots(sec);
+          const sTitle = (sec.cn_num ? sec.cn_num + "、" : "") + (sec.title || "").slice(0, 32) + (sec.score_text || "");
+          bodyParts.push(makeParagraph(
+            makeTextRun(sTitle, { eastAsia: "黑体", bold: true, sz: 21 }),
+            { before: 100, after: 50, line: 260, keepNext: true }
+          ));
+          const nCols = info.isBoxType ? 5 : 2;
+          const cellW = Math.floor(a4ContentW / nCols);
+          const colWs = [];
+          for (let c = 0; c < nCols; c++) colWs.push(cellW);
+          const rows = [];
+          for (let i = 0; i < info.slots.length; i += nCols) {
+            const cells = [];
+            for (let c = 0; c < nCols; c++) {
+              const num = info.slots[i + c];
+              if (num !== undefined) {
+                cells.push({
+                  runsXml: makeTextRun(num + ". ", { sz: 21 }),
+                  allBorders: info.isBoxType,
+                  bottomBorder: !info.isBoxType,
+                  vAlign: "center"
+                });
+              } else {
+                cells.push({ runsXml: "" });
+              }
+            }
+            rows.push({ height: info.isBoxType ? 380 : 420, cells: cells });
+          }
+          bodyParts.push(makeTable(rows, colWs, { borders: "none", cellPadY: 50, cellPadX: 80 }));
+        });
+      });
+
+      bodyParts.push(makeParagraph(
+        makeTextRun("配套答题卡 · 请在对应题号框或横线内工整作答", { color: "475569", sz: 19 }),
+        { align: "center", before: 180, after: 0, line: 240 }
+      ));
+
+      finalSectPr =
+        "<w:sectPr>" +
+        '<w:type w:val="nextPage"/>' +
+        '<w:pgSz w:w="' + a4W + '" w:h="' + a4H + '"/>' +
+        '<w:pgMar w:top="' + a4MarginY + '" w:right="' + a4MarginX + '" w:bottom="' + a4MarginY + '" w:left="' + a4MarginX + '" w:header="454" w:footer="454" w:gutter="0"/>' +
+        '<w:cols w:num="1" w:space="720"/>' +
+        "</w:sectPr>";
     }
 
-    const wCm = (style.page_w_mm / 10).toFixed(2) + "cm";
-    const hCm = (style.page_h_mm / 10).toFixed(2) + "cm";
-    const mTop = (style.margin_top_mm / 10).toFixed(2) + "cm";
-    const mBot = (style.margin_bottom_mm / 10).toFixed(2) + "cm";
-    const mLeft = (style.margin_left_mm / 10).toFixed(2) + "cm";
-    const mRight = (style.margin_right_mm / 10).toFixed(2) + "cm";
-    const colRule = style.columns >= 2
-      ? "mso-columns:2 even " + (style.column_gutter_mm / 10).toFixed(2) + "cm;"
-      : "";
-    const footerPageRule = style.show_page_footer ? "mso-footer: f1;" : "";
-    const footerHtml = style.show_page_footer
-      ? '<div style="mso-element:footer" id="f1"><p class="MsoFooter" align="center">第 <span style="mso-field-code:\' PAGE \'">1</span> 页 共 <span style="mso-field-code:\' NUMPAGES \'">2</span> 页</p></div>'
-      : "";
+    const xmlHead = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 
-    const htmlPart = [
-      '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">',
-      "<head>",
-      '<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />',
-      "<title>" + escapeHtml(doc.title || "试卷") + "</title>",
-      "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->",
-      "<style>",
-      "@page Section1 {",
-      "  size: " + wCm + " " + hCm + ";",
-      "  mso-page-orientation: " + style.orientation + ";",
-      "  margin: " + mTop + " " + mRight + " " + mBot + " " + mLeft + ";",
-      colRule ? ("  " + colRule) : "",
-      footerPageRule ? ("  " + footerPageRule) : "",
-      "}",
-      "div.Section1 { page: Section1; }",
-      "p.MsoFooter, li.MsoFooter, div.MsoFooter { margin: 0; font-family: 'Times New Roman', SimSun, serif; font-size: 9.5pt; text-align: center; }",
-      "body { font-family: 'Times New Roman', SimSun, serif; font-size: " + bodyPt + "pt; line-height: " + lhPct + "%; color: #000000; }",
-      ".exam-title { font-family: 'Times New Roman', SimHei, sans-serif; font-size: " + (style.title_size_pt || 20) + "pt; font-weight: bold; text-align: center; margin: 0 0 8pt; }",
-      ".part-h { font-family: " + partFont + "; font-weight: " + partWeight + "; font-size: " + (bodyPt + 0.8).toFixed(1) + "pt; text-align: center; margin: 10pt 0 5pt; page-break-after: avoid; }",
-      ".sec-h { font-family: " + secFont + "; font-weight: " + secWeight + "; font-size: " + (bodyPt + 0.3).toFixed(1) + "pt; margin: 9pt 0 4pt; page-break-after: avoid; }",
-      ".q-item { margin: 0 0 4pt; }",
-      ".q-opt { margin: 0 0 2pt 14pt; }",
-      ".passage { text-indent: 2em; margin: 4pt 0 6pt; }",
-      "</style></head>",
-      '<body><div class="Section1">' + bodyChunks.join("\r\n") + "</div>" + footerHtml + "</body></html>"
-    ].filter(Boolean).join("\r\n");
+    const contentTypesXml = xmlHead +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      Object.keys(usedExts).map(function (ext) {
+        return '<Default Extension="' + ext + '" ContentType="' + usedExts[ext] + '"/>';
+      }).join("") +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
+      "</Types>";
 
-    const mimeParts = [
-      "MIME-Version: 1.0",
-      'Content-Type: multipart/related; boundary="' + mhtmlBoundary + '"',
-      "",
-      "--" + mhtmlBoundary,
-      "Content-Location: file:///C:/exam_files/exam.htm",
-      "Content-Transfer-Encoding: 8bit",
-      'Content-Type: text/html; charset="utf-8"',
-      "",
-      htmlPart
+    const rootRelsXml = xmlHead +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      "</Relationships>";
+
+    const stylesXml = xmlHead +
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      "<w:docDefaults>" +
+      "<w:rPrDefault><w:rPr>" +
+      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体" w:cs="Times New Roman"/>' +
+      '<w:color w:val="000000"/>' +
+      '<w:sz w:val="' + bodyHalfPt + '"/><w:szCs w:val="' + bodyHalfPt + '"/>' +
+      '<w:lang w:val="en-US" w:eastAsia="zh-CN"/>' +
+      "</w:rPr></w:rPrDefault>" +
+      '<w:pPrDefault><w:pPr><w:spacing w:before="0" w:after="60" w:line="' + lineSpacing240 + '" w:lineRule="auto"/></w:pPr></w:pPrDefault>' +
+      "</w:docDefaults>" +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal">' +
+      '<w:name w:val="Normal"/>' +
+      "<w:qFormat/>" +
+      "<w:rPr>" +
+      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体" w:cs="Times New Roman"/>' +
+      '<w:sz w:val="' + bodyHalfPt + '"/><w:szCs w:val="' + bodyHalfPt + '"/>' +
+      "</w:rPr>" +
+      "</w:style>" +
+      '<w:style w:type="paragraph" w:styleId="ExamTitle">' +
+      '<w:name w:val="ExamTitle"/>' +
+      '<w:basedOn w:val="Normal"/>' +
+      '<w:pPr><w:jc w:val="center"/></w:pPr>' +
+      "<w:rPr>" +
+      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="黑体" w:cs="Times New Roman"/>' +
+      "<w:b/><w:bCs/>" +
+      '<w:sz w:val="' + titleHalfPt + '"/><w:szCs w:val="' + titleHalfPt + '"/>' +
+      "</w:rPr>" +
+      "</w:style>" +
+      '<w:style w:type="paragraph" w:styleId="ExamPartHeading">' +
+      '<w:name w:val="ExamPartHeading"/>' +
+      '<w:basedOn w:val="Normal"/>' +
+      '<w:pPr><w:keepNext/><w:jc w:val="center"/></w:pPr>' +
+      "<w:rPr>" +
+      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="' + (style.part_bold ? "黑体" : "宋体") + '" w:cs="Times New Roman"/>' +
+      (style.part_bold ? "<w:b/><w:bCs/>" : "") +
+      '<w:sz w:val="' + (bodyHalfPt + 2) + '"/><w:szCs w:val="' + (bodyHalfPt + 2) + '"/>' +
+      "</w:rPr>" +
+      "</w:style>" +
+      '<w:style w:type="paragraph" w:styleId="ExamSectionHeading">' +
+      '<w:name w:val="ExamSectionHeading"/>' +
+      '<w:basedOn w:val="Normal"/>' +
+      "<w:pPr><w:keepNext/></w:pPr>" +
+      "<w:rPr>" +
+      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="' + (style.section_bold ? "黑体" : "宋体") + '" w:cs="Times New Roman"/>' +
+      (style.section_bold ? "<w:b/><w:bCs/>" : "") +
+      '<w:sz w:val="' + (bodyHalfPt + (style.section_bold ? 1 : 0)) + '"/><w:szCs w:val="' + (bodyHalfPt + (style.section_bold ? 1 : 0)) + '"/>' +
+      "</w:rPr>" +
+      "</w:style>" +
+      '<w:style w:type="paragraph" w:styleId="Footer">' +
+      '<w:name w:val="footer"/>' +
+      '<w:basedOn w:val="Normal"/>' +
+      '<w:pPr><w:jc w:val="center"/></w:pPr>' +
+      "<w:rPr>" +
+      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体" w:cs="Times New Roman"/>' +
+      '<w:sz w:val="19"/><w:szCs w:val="19"/>' +
+      "</w:rPr>" +
+      "</w:style>" +
+      "</w:styles>";
+
+    const footerRunPr =
+      "<w:rPr>" +
+      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体" w:cs="Times New Roman"/>' +
+      '<w:sz w:val="19"/><w:szCs w:val="19"/>' +
+      "</w:rPr>";
+
+    const footerXml = xmlHead +
+      '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      "<w:p>" +
+      '<w:pPr><w:pStyle w:val="Footer"/><w:jc w:val="center"/></w:pPr>' +
+      "<w:r>" + footerRunPr + '<w:t xml:space="preserve">第 </w:t></w:r>' +
+      '<w:r><w:fldChar w:fldCharType="begin"/></w:r>' +
+      '<w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>' +
+      '<w:r><w:fldChar w:fldCharType="separate"/></w:r>' +
+      "<w:r>" + footerRunPr + "<w:t>1</w:t></w:r>" +
+      '<w:r><w:fldChar w:fldCharType="end"/></w:r>' +
+      "<w:r>" + footerRunPr + '<w:t xml:space="preserve"> 页 共 </w:t></w:r>' +
+      '<w:r><w:fldChar w:fldCharType="begin"/></w:r>' +
+      '<w:r><w:instrText xml:space="preserve"> NUMPAGES </w:instrText></w:r>' +
+      '<w:r><w:fldChar w:fldCharType="separate"/></w:r>' +
+      "<w:r>" + footerRunPr + "<w:t>2</w:t></w:r>" +
+      '<w:r><w:fldChar w:fldCharType="end"/></w:r>' +
+      "<w:r>" + footerRunPr + '<w:t xml:space="preserve"> 页</w:t></w:r>' +
+      "</w:p>" +
+      "</w:ftr>";
+
+    const docRelsXml = xmlHead +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>' +
+      mediaList.map(function (m) {
+        return '<Relationship Id="' + m.rId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="' + m.relTarget + '"/>';
+      }).join("") +
+      "</Relationships>";
+
+    const documentXml = xmlHead +
+      '<w:document' +
+      ' xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"' +
+      ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"' +
+      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"' +
+      ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"' +
+      ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      "<w:body>" +
+      bodyParts.join("") +
+      finalSectPr +
+      "</w:body>" +
+      "</w:document>";
+
+    const zipFiles = [
+      { name: "[Content_Types].xml", data: contentTypesXml },
+      { name: "_rels/.rels", data: rootRelsXml },
+      { name: "word/styles.xml", data: stylesXml },
+      { name: "word/footer1.xml", data: footerXml },
+      { name: "word/_rels/document.xml.rels", data: docRelsXml },
+      { name: "word/document.xml", data: documentXml }
     ];
-
-    for (let i = 0; i < mediaAttachments.length; i++) {
-      const att = mediaAttachments[i];
-      mimeParts.push(
-        "",
-        "--" + mhtmlBoundary,
-        "Content-Location: " + att.location,
-        "Content-Transfer-Encoding: base64",
-        "Content-Type: " + att.contentType,
-        "",
-        att.base64
-      );
+    for (let i = 0; i < mediaList.length; i++) {
+      zipFiles.push({ name: mediaList[i].zipPath, data: mediaList[i].bytes });
     }
 
-    mimeParts.push("", "--" + mhtmlBoundary + "--", "");
-    return mimeParts.join("\r\n");
+    return packZipStore(zipFiles);
   }
 
   function buildCleanHtmlExport(doc, style) {
@@ -5089,7 +6029,7 @@ details[open] > summary .chev-ico {
     const paperCss = [
       "*, *::before, *::after { box-sizing: border-box; }",
       "body { margin: 0; padding: 24px; background: #eef2f3; display: flex; flex-direction: column; align-items: center; gap: 22px; }",
-      ".paper-sheet { background: #fff; color: #000; font-family: 'Times New Roman', SimSun, serif; display: flex; flex-direction: column; box-shadow: 0 6px 20px rgba(0,0,0,0.12); font-size: var(--paper-font-pt, 11.5pt); line-height: var(--paper-leading, 1.8); }",
+      ".paper-sheet { position: relative; background: #fff; color: #000; font-family: 'Times New Roman', SimSun, serif; display: flex; flex-direction: column; box-shadow: 0 6px 20px rgba(0,0,0,0.12); font-size: var(--paper-font-pt, 11.5pt); line-height: var(--paper-leading, 1.8); }",
       ".paper-sheet.sheet-b4 { width: 364mm; min-height: 256mm; padding: var(--paper-pad-y-mm, 15mm) var(--paper-pad-x-mm, 18mm); }",
       ".paper-sheet.sheet-a3 { width: 420mm; min-height: 296mm; padding: var(--paper-pad-y-mm, 17mm) var(--paper-pad-x-mm, 21mm); }",
       ".paper-sheet.sheet-a4 { width: 210mm; min-height: 296mm; padding: var(--paper-pad-y-mm, 20mm) var(--paper-pad-x-mm, 22mm); }",
@@ -5120,13 +6060,13 @@ details[open] > summary .chev-ico {
       ".nowrap { white-space: nowrap; }",
       ".phonics-u { text-decoration: underline; text-underline-offset: 3px; text-decoration-skip-ink: none; }",
       ".blank-line { display: inline-block; width: 3.3em; border-bottom: 1px solid #000; margin: 0 2px; }",
-      ".fourline-grid { display: inline-block; width: 78px; height: 15px; vertical-align: middle; margin: 0 3px; background: repeating-linear-gradient(to bottom, #475569 0, #475569 1px, transparent 1px, transparent 4.5px); border-bottom: 1px solid #334155; }",
+      ".fourline-grid { display: inline-block; width: 78px; height: 15px; vertical-align: middle; margin: 0 3px; background: repeating-linear-gradient(to bottom, #475569 0, #475569 1px, transparent 1px, transparent 4.5px); border-bottom: 1px solid #334155; -webkit-print-color-adjust: exact; print-color-adjust: exact; }",
       ".pic-badge { display: inline-block; font-size: 11px; padding: 1px 6px; border: 1px solid #64748b; border-radius: 3px; }",
       ".asset-banner-wrap { text-align: center; margin: 4px 0 8px; }",
       ".orig-banner-img { width: calc(98% * var(--img-scale, 1)); max-width: 100%; max-height: calc(220px * var(--img-scale, 1)); object-fit: contain; height: auto; }",
       ".orig-inline-img { height: calc(32px * var(--img-scale, 1)); width: auto; vertical-align: middle; margin: 0 3px; }",
       ".orig-grid-img { width: calc(82px * var(--img-scale, 1)); height: auto; vertical-align: middle; margin: 0 3px; }",
-      ".paper-watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; overflow: hidden; z-index: 2; }",
+      ".paper-watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; overflow: hidden; z-index: 2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }",
       ".paper-watermark span { font-family: SimHei, sans-serif; font-size: 56pt; font-weight: 700; letter-spacing: 0.25em; color: rgba(15,23,42,0.055); transform: rotate(-28deg); white-space: nowrap; }",
       ".orig-pair { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; white-space: nowrap; }",
       ".page-footer { text-align: center; font-size: 9.5pt; margin-top: 10px; }",
@@ -5148,7 +6088,8 @@ details[open] > summary .chev-ico {
       ".as-line-cell { display: flex; align-items: baseline; gap: 6px; font-size: 10.5pt; }",
       ".as-ans-line { flex: 1; border-bottom: 1px solid #000; height: 18px; }",
       "@page { size: " + style.page_w_mm + "mm " + style.page_h_mm + "mm; margin: 0; }",
-      "@media print { body { background: #fff; padding: 0; gap: 0; display: block; } .paper-sheet { box-shadow: none; break-after: page; } .paper-sheet:last-child { break-after: auto; } }"
+      "@page answerSheet { size: 210mm 297mm; margin: 0; }",
+      "@media print { html, body { background: #fff; padding: 0; gap: 0; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .paper-sheet { box-shadow: none; break-after: page; } .paper-sheet:last-child { break-after: auto; } .answer-sheet-page { page: answerSheet; } }"
     ].join("\n");
 
     return [
@@ -5806,7 +6747,7 @@ details[open] > summary .chev-ico {
         const imgN = Object.keys(doc.assets || {}).length;
         showToast("导入成功：" + doc.title + (imgN ? "（保留 " + imgN + " 张原图）" : ""));
       } else if (ext === ".json") {
-        const text = await file.text();
+        const text = decodeTextBufferAuto(await file.arrayBuffer());
         const parsed = JSON.parse(text);
         state.doc = sanitizeImportedDocument(parsed, name);
         state.docSnapshot = cloneJson(state.doc);
@@ -5818,7 +6759,7 @@ details[open] > summary .chev-ico {
         fitPreviewToWidth();
         showToast("已载入备份试卷：" + state.doc.title);
       } else if (ext === ".txt" || ext === ".md") {
-        const text = await file.text();
+        const text = decodeTextBufferAuto(await file.arrayBuffer());
         const rawLines = text.split(/\r?\n/);
         state.lastRawInput = { lines: rawLines, origin: "本地导入文本: " + name };
         const doc = parseLinesToExam(rawLines, {
@@ -6259,8 +7200,12 @@ details[open] > summary .chev-ico {
     document.getElementById("btn-zoom-fit").addEventListener("click", function () {
       fitPreviewToWidth();
     });
+    let lastViewportWidth = window.innerWidth;
     window.addEventListener("resize", function () {
-      fitPreviewToWidth();
+      if (window.innerWidth !== lastViewportWidth) {
+        lastViewportWidth = window.innerWidth;
+        fitPreviewToWidth();
+      }
     });
 
     // Popovers (Desktop More, Mobile Export, Mobile More)
@@ -6285,9 +7230,20 @@ details[open] > summary .chev-ico {
       if (!inside) closeAllPopovers();
     });
 
+    function showWechatGuide(actionLabel) {
+      const actEl = document.getElementById("wechat-tip-action");
+      if (actEl) actEl.textContent = actionLabel || "导出或打印试卷";
+      openModal("wechat-tip-modal");
+      showToast("微信内置浏览器不支持直接下载/打印，请点右上角「···」选择「在默认浏览器打开」");
+    }
+
     // Hero Exports + Secondary Popover Exports
     function doPrintPdf() {
       closeAllPopovers();
+      if (IS_WECHAT) {
+        showWechatGuide("打印 / 保存 PDF");
+        return;
+      }
       state.activeStep = 3;
       updateStepper();
       updateDynamicPrintStyle();
@@ -6296,22 +7252,42 @@ details[open] > summary .chev-ico {
     }
     function doExportWord() {
       closeAllPopovers();
+      if (IS_WECHAT) {
+        showWechatGuide("导出 Word (.docx)");
+        return;
+      }
       state.activeStep = 3;
       updateStepper();
-      const html = buildWordExportHtml(state.doc, state.style);
-      const fname = sanitizeFilename(state.doc.title) + ".doc";
-      downloadBlob(html, fname, "application/msword;charset=utf-8");
-      showToast("已导出 Word 文件：" + fname);
+      try {
+        const docxBytes = buildDocxUint8Array(state.doc, state.style);
+        const fname = sanitizeFilename(state.doc.title) + ".docx";
+        downloadBlob(
+          docxBytes,
+          fname,
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        );
+        showToast("已导出标准 Word 文档 (.docx)：" + fname);
+      } catch (err) {
+        showToast("导出 Word 失败：" + (err && err.message ? err.message : String(err)));
+      }
     }
     function doExportCleanHtml() {
       closeAllPopovers();
-      const html = buildCleanHtmlExport(state.doc, state.style);
+      if (IS_WECHAT) {
+        showWechatGuide("保存独立网页 (.html)");
+        return;
+      }
+      const html = "\uFEFF" + buildCleanHtmlExport(state.doc, state.style);
       const fname = sanitizeFilename(state.doc.title) + ".html";
       downloadBlob(html, fname, "text/html;charset=utf-8");
       showToast("已导出纯净网页版：" + fname);
     }
     function doExportJson() {
       closeAllPopovers();
+      if (IS_WECHAT) {
+        showWechatGuide("保存备份文件 (.json)");
+        return;
+      }
       const fname = sanitizeFilename(state.doc.title) + "_备份.json";
       downloadBlob(JSON.stringify(state.doc, null, 2), fname, "application/json;charset=utf-8");
       showToast("已导出试卷备份文件：" + fname);
@@ -6397,6 +7373,13 @@ details[open] > summary .chev-ico {
     document.getElementById("btn-close-sidebar").addEventListener("click", function () { toggleMobileSidebar(false); });
     document.getElementById("sidebar-backdrop").addEventListener("click", function () { toggleMobileSidebar(false); });
 
+    // WeChat Built-in Browser Guide Modal
+    document.getElementById("btn-close-wechat-tip").addEventListener("click", function () { closeModal("wechat-tip-modal"); });
+    document.getElementById("btn-close-wechat-tip-foot").addEventListener("click", function () { closeModal("wechat-tip-modal"); });
+    document.getElementById("wechat-tip-modal").addEventListener("click", function (e) {
+      if (e.target.id === "wechat-tip-modal") closeModal("wechat-tip-modal");
+    });
+
     // Global Escape key closes ALL modals, drawers & popovers
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
@@ -6404,11 +7387,25 @@ details[open] > summary .chev-ico {
         closeModal("qa-modal");
         closeModal("share-modal");
         closeModal("format-help-modal");
+        closeModal("wechat-tip-modal");
         closeAllPopovers();
         toggleMobileSidebar(false);
       }
     });
   }
+
+  // Expose safe verification & scripting hooks for offline testing
+  window.buildDocxUint8Array = buildDocxUint8Array;
+  window.__examStudio = {
+    getState: function () { return state; },
+    buildDocxUint8Array: buildDocxUint8Array,
+    buildCleanHtmlExport: buildCleanHtmlExport,
+    parseDocxArrayBuffer: parseDocxArrayBuffer,
+    decodeTextBufferAuto: decodeTextBufferAuto,
+    computeScoreAudit: computeScoreAudit,
+    visibleLen: visibleLen,
+    renderAll: renderAll
+  };
 
   // Initialize on DOM ready
   document.addEventListener("DOMContentLoaded", function () {
