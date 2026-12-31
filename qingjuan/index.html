@@ -10,28 +10,28 @@ html[dir=ltr],[data-sonner-toaster][dir=ltr]{--toast-icon-margin-start: -3px;--t
   </style>
   <style>
 :root {
-  /* Swiss-Editorial SaaS + Adobe Spectrum + MASTER.md Tokens (WCAG AA >= 4.5:1) */
+  /* Architectural Print-Studio Palette — Warm Xuan-Paper & Deep Ink-Teal (De-AI 18 Laws) */
   --color-primary: #0f766e;
   --color-primary-bright: #0d9488;
-  --color-primary-hover: #115e59;
+  --color-primary-hover: #0b5e58;
   --color-primary-soft: #f0fdfa;
   --color-primary-border: #99f6e4;
   --color-accent: #c2410c;
   --color-accent-hover: #9a3412;
   --color-accent-soft: #fff7ed;
 
-  --color-bg: #f4f7f6;
-  --color-dot: rgba(15, 118, 110, 0.09);
+  --color-bg: #f3f2ee;
+  --color-dot: rgba(45, 42, 36, 0.085);
   --color-surface: #ffffff;
-  --color-surface-subtle: #f8fafc;
-  --color-track: #f1f5f9;
-  --color-hairline: #e2e8f0;
-  --color-border: #cbd5e1;
-  --color-border-strong: #94a3b8;
-  --color-ink: #0f172a;
-  --color-ink-2: #334155;
-  --color-ink-teal: #115e59;
-  --color-muted: #475569;
+  --color-surface-subtle: #faf9f6;
+  --color-track: #f2f1ec;
+  --color-hairline: #e5e3dc;
+  --color-border: #d2cfc6;
+  --color-border-strong: #9c988c;
+  --color-ink: #17191c;
+  --color-ink-2: #3b4048;
+  --color-ink-teal: #0f766e;
+  --color-muted: #64625b;
   --color-ring: #0f766e;
 
   --ok-bg: #ecfdf5;
@@ -47,15 +47,21 @@ html[dir=ltr],[data-sonner-toaster][dir=ltr]{--toast-icon-margin-start: -3px;--t
   --err-ink: #b91c1c;
   --err-border: #fecaca;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px -6px rgba(15, 23, 42, 0.07);
-  --shadow-paper: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
-  --shadow-pop: 0 14px 32px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
-  --shadow-modal: 0 24px 54px -12px rgba(15, 23, 42, 0.22), 0 8px 20px -6px rgba(15, 23, 42, 0.08);
-  --ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --qj-radius-sm: 6px;
+  --qj-radius-md: 8px;
+  --qj-radius-lg: 10px;
+  --qj-border: #e5e3dc;
+  --qj-border-strong: #d2cfc6;
+  --qj-bg: #faf9f6;
+  --shadow-xs: none;
+  --shadow-card: none;
+  --shadow-paper: 0 1px 2px rgba(23, 25, 28, 0.06), 0 14px 34px -12px rgba(23, 25, 28, 0.14), 0 0 0 1px rgba(23, 25, 28, 0.05);
+  --shadow-pop: 0 12px 28px -6px rgba(23, 25, 28, 0.14), 0 3px 8px -2px rgba(23, 25, 28, 0.06);
+  --shadow-modal: 0 22px 48px -12px rgba(23, 25, 28, 0.22), 0 6px 16px -4px rgba(23, 25, 28, 0.08);
+  --ease: 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after {
@@ -127,18 +133,18 @@ summary:focus-visible,
 }
 
 /* =========================================================
-   Flagship Single-Layer Frosted Topbar (58px Apple/Linear)
+   Clean Single-Layer Editorial Topbar (54px)
    ========================================================= */
 .topbar {
-  height: 58px;
-  min-height: 58px;
+  height: 54px;
+  min-height: 54px;
   width: 100%;
   max-width: 100%;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  padding: 0 18px;
+  background: rgba(252, 251, 248, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-hairline);
+  padding: 0 16px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -157,29 +163,28 @@ summary:focus-visible,
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
   overflow: hidden;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px -1px rgba(15, 118, 110, 0.28);
 }
 .brand-mark svg {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   display: block;
 }
 
 .brand-title {
   font-weight: 800;
-  font-size: 15.5px;
+  font-size: 15px;
   color: var(--color-ink);
   letter-spacing: -0.025em;
   white-space: nowrap;
@@ -187,15 +192,15 @@ summary:focus-visible,
 
 .topbar-vsep {
   width: 1px;
-  height: 18px;
-  background: rgba(15, 23, 42, 0.12);
+  height: 16px;
+  background: var(--color-border);
   flex-shrink: 0;
 }
 
 .topbar-doc-meta {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -203,7 +208,7 @@ summary:focus-visible,
   font-size: 13.5px;
   font-weight: 600;
   color: var(--color-ink);
-  max-width: 220px;
+  max-width: 240px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -223,39 +228,37 @@ summary:focus-visible,
   flex-shrink: 0;
 }
 
-/* Raycast / Apple Spotlight Centered Search Capsule */
+/* Crisp Editorial Command Search Input Trigger (6px) */
 .cmdk-trigger-btn {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  width: clamp(236px, 24vw, 304px);
-  height: 36px;
-  padding: 0 9px 0 13px;
-  border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  background: #f1f5f9;
-  color: #64748b;
+  width: clamp(232px, 23vw, 296px);
+  height: 34px;
+  padding: 0 8px 0 11px;
+  border-radius: 6px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-track);
+  color: var(--color-muted);
   font-size: 12.5px;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
-  transition: border-color var(--ease), background-color var(--ease), color var(--ease), box-shadow var(--ease);
+  transition: border-color var(--ease), background-color var(--ease), color var(--ease);
 }
 .cmdk-trigger-left {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
   overflow: hidden;
 }
 .cmdk-trigger-btn:hover {
-  border-color: rgba(15, 118, 110, 0.35);
+  border-color: var(--color-border-strong);
   background: #ffffff;
   color: var(--color-ink);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
 }
 .cmdk-trigger-text {
   color: inherit;
@@ -266,56 +269,55 @@ summary:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 7px;
-  border-radius: 6px;
-  border: 1px solid rgba(15, 23, 42, 0.10);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--color-hairline);
   background: #ffffff;
-  color: var(--color-ink-2);
+  color: var(--color-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.35;
   letter-spacing: 0.02em;
-  box-shadow: 0 1px 1px rgba(15, 23, 42, 0.05);
   flex-shrink: 0;
 }
 .cmdk-trigger-btn:hover .cmdk-kbd-pill {
-  border-color: var(--color-primary-border);
-  color: var(--color-primary);
+  border-color: var(--color-border);
+  color: var(--color-ink);
 }
 
-/* Flagship Hero Emerald Gradient CTA & Circular Icon Button */
+/* Single Architectural Solid Primary CTA (No Gradient, No Glow) */
 .btn-hero-print {
-  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  background: #0f766e;
   color: #ffffff;
-  border: 1px solid rgba(15, 118, 110, 0.9);
-  border-radius: 10px;
-  padding: 8px 15px;
+  border: 1px solid #0f766e;
+  border-radius: 6px;
+  padding: 7px 14px;
   font-weight: 600;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px -2px rgba(15, 118, 110, 0.35);
-  transition: transform var(--ease), box-shadow var(--ease), filter var(--ease);
+  box-shadow: none;
+  transition: background-color var(--ease), border-color var(--ease);
 }
 .btn-hero-print:hover {
-  filter: brightness(1.04);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 16px -2px rgba(15, 118, 110, 0.42);
-  transform: translateY(-0.5px);
+  background: #0b5e58;
+  border-color: #0b5e58;
 }
 .btn-hero-print:active {
-  transform: translateY(0);
+  background: #094f4a;
+  border-color: #094f4a;
 }
 
 .btn-export-word {
   background: #ffffff;
   color: var(--color-ink);
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  border-radius: 10px;
-  padding: 8px 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 7px 12px;
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: none;
 }
 .btn-export-word:hover {
-  background: #f8fafc;
-  border-color: rgba(15, 118, 110, 0.45);
+  background: var(--color-surface-subtle);
+  border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
@@ -323,8 +325,8 @@ summary:focus-visible,
   width: 34px;
   height: 34px;
   padding: 0;
-  border-radius: 999px;
-  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 6px;
+  border: 1px solid var(--color-hairline);
   background: #ffffff;
   color: var(--color-ink-2);
   display: inline-grid;
@@ -333,9 +335,9 @@ summary:focus-visible,
   transition: background-color var(--ease), border-color var(--ease), color var(--ease);
 }
 .btn-circle-icon:hover {
-  background: var(--color-primary-soft);
-  border-color: var(--color-primary-border);
-  color: var(--color-primary);
+  background: var(--color-surface-subtle);
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
 }
 
 .topbar-sep {
@@ -373,21 +375,21 @@ summary:focus-visible,
 }
 
 .btn-primary {
-  background: var(--color-primary);
+  background: #0f766e;
   color: #ffffff;
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-xs);
+  border-color: #0f766e;
+  box-shadow: none;
 }
 .btn-primary:hover {
-  background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  background: #0b5e58;
+  border-color: #0b5e58;
 }
 
 .btn-cta {
   background: var(--color-ink);
   color: #ffffff;
   border-color: var(--color-ink);
-  box-shadow: var(--shadow-xs);
+  box-shadow: none;
 }
 .btn-cta:hover {
   background: #1e293b;
@@ -467,28 +469,29 @@ summary:focus-visible,
 }
 
 /* =========================================================
-   Main Split Workspace: Drafting Table + Floating 3-Tab Inspector
+   Main Split Workspace: Warm Paper Desk + Flush Docked Inspector
    ========================================================= */
 .workspace {
   flex: 1;
   width: 100%;
   max-width: 100%;
   display: grid;
-  grid-template-columns: 326px minmax(0, 1fr);
+  grid-template-columns: 316px minmax(0, 1fr);
   min-height: 0;
   position: relative;
-  background-color: #eff3f2;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+  background-color: #f3f2ee;
+  background-image: radial-gradient(rgba(45, 42, 36, 0.085) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
 .sidebar {
-  margin: 12px 0 12px 12px;
-  width: 314px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 30px -10px rgba(15, 23, 42, 0.10);
+  margin: 0;
+  width: 316px;
+  background: #ffffff;
+  border: none;
+  border-right: 1px solid var(--color-hairline);
+  border-radius: 0;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -496,25 +499,25 @@ summary:focus-visible,
 }
 
 .inspector-top {
-  padding: 12px 12px 10px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  padding: 14px 16px 12px;
+  border-bottom: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #ffffff 0%, #fafcfc 100%);
+  background: #ffffff;
 }
 
-/* Apple-style 3-Segment Sliding Pill Switcher */
+/* Crisp 3-Segment Tab Switcher (6px/8px Architectural Radius) */
 .inspector-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 3px;
   padding: 3px;
-  margin: 10px 12px 0;
-  background: #f1f5f9;
-  border: 1px solid rgba(15, 23, 42, 0.05);
-  border-radius: 11px;
+  margin: 4px 16px 0;
+  background: var(--color-track);
+  border: 1px solid var(--color-hairline);
+  border-radius: 8px;
   flex-shrink: 0;
 }
 
@@ -523,18 +526,18 @@ summary:focus-visible,
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 31px;
+  height: 30px;
   padding: 0 8px;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   background: transparent;
-  color: #475569;
+  color: var(--color-muted);
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color var(--ease), color var(--ease), box-shadow var(--ease);
+  transition: background-color var(--ease), color var(--ease);
 }
 .inspector-tab-btn:hover {
   color: var(--color-ink);
@@ -542,7 +545,7 @@ summary:focus-visible,
 .inspector-tab-btn.is-active {
   background: #ffffff;
   color: var(--color-primary);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09), 0 1px 1px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(23, 25, 28, 0.06);
 }
 
 .tab-badge {
@@ -552,7 +555,7 @@ summary:focus-visible,
   min-width: 17px;
   height: 17px;
   padding: 0 5px;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 10.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -561,57 +564,46 @@ summary:focus-visible,
   border: 1px solid var(--warn-border);
 }
 .tab-badge.is-ok {
-  background: var(--ok-bg);
-  color: var(--ok-ink);
-  border-color: var(--ok-border);
+  background: transparent;
+  color: #9c988c;
+  border-color: transparent;
+  font-weight: 500;
+  padding: 0 2px;
 }
 
 .inspector-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 12px 12px 16px;
+  padding: 16px 16px 24px;
 }
 .inspector-scroll::-webkit-scrollbar {
   width: 5px;
 }
 .inspector-scroll::-webkit-scrollbar-thumb {
   background: rgba(148, 163, 184, 0.35);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .inspector-panel {
   display: none;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
 }
 .inspector-panel.is-active {
   display: flex;
 }
 
-/* Bespoke Sample Card Top Stripe & SVG Emblem */
+/* Clean Editorial Sample Card (Zero Rainbow Stripes, Zero Shadows) */
 .sample-card.sample-pill {
   position: relative;
   overflow: hidden;
-  padding: 11px 10px 10px;
-}
-.sample-card.sample-pill::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--sample-accent, #0f766e);
-  opacity: 0.72;
-}
-.sample-card.sample-pill.active::before {
-  opacity: 1;
+  padding: 8px 8px 9px;
 }
 .sample-emblem {
   width: 24px;
   height: 24px;
-  border-radius: 7px;
+  border-radius: 6px;
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
@@ -621,56 +613,57 @@ summary:focus-visible,
 .sample-emblem-cyan { background: #e0f2fe; color: #0369a1; }
 .sample-emblem-amber { background: #fffbeb; color: #b45309; }
 
-/* Quick Section Outline inside Samples Tab */
+/* Flat Open Section Outline inside Samples Tab (Zero Box-in-Box) */
 .sec-outline-card {
-  border: 1px solid var(--color-hairline);
-  border-radius: 12px;
-  background: #fafcfc;
-  overflow: hidden;
+  border: none;
+  border-top: 1px solid var(--color-hairline);
+  border-radius: 0;
+  background: transparent;
+  padding-top: 18px;
   display: flex;
   flex-direction: column;
+  gap: 6px;
 }
 .sec-outline-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 11px;
-  border-bottom: 1px solid var(--color-hairline);
-  background: #ffffff;
+  padding: 0 2px 4px;
+  border-bottom: none;
+  background: transparent;
 }
 .sec-outline-title {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--color-ink);
 }
 .sec-outline-list {
   list-style: none;
   margin: 0;
-  padding: 6px;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 .sec-outline-btn {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 8px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  padding: 6px 6px;
+  border: none;
+  border-radius: 6px;
   background: transparent;
   color: var(--color-ink-2);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   text-align: left;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 .sec-outline-btn:hover {
-  background: #ffffff;
-  border-color: var(--color-primary-border);
+  background: var(--color-track);
   color: var(--color-primary);
 }
 .sec-outline-num {
@@ -695,15 +688,16 @@ summary:focus-visible,
   flex-shrink: 0;
 }
 
-/* Layout Tab Open Sections (No Buried Accordions) */
+/* Layout Tab Flat Hairline Sections (Zero Box-in-Box) */
 .layout-group-card {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 11px;
-  border-radius: 12px;
-  border: 1px solid var(--color-hairline);
-  background: #ffffff;
+  padding: 18px 0 0;
+  border: none;
+  border-top: 1px solid var(--color-hairline);
+  border-radius: 0;
+  background: transparent;
 }
 .layout-group-title {
   font-size: 12px;
@@ -715,40 +709,46 @@ summary:focus-visible,
   gap: 6px;
 }
 
-/* Full-Height Audit Radar Hero Card in Tab 3 */
+/* Open Editorial Audit KPI Bar (Zero Nested White Boxes, Zero Gradients) */
 .audit-radar-hero {
-  border-radius: 14px;
-  padding: 12px;
-  border: 1px solid var(--ok-border);
-  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+  border-radius: 0;
+  padding: 2px 0 18px;
+  border: none;
+  border-bottom: 1px solid var(--color-hairline);
+  background: transparent;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 .audit-radar-hero.has-issues {
-  border-color: var(--warn-border);
-  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+  border-bottom-color: var(--color-hairline);
+  background: transparent;
 }
 .audit-kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  gap: 0;
 }
 .audit-kpi-box {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  border-radius: 10px;
-  padding: 7px 6px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--color-hairline);
+  border-radius: 0;
+  padding: 4px 6px;
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+}
+.audit-kpi-box:last-child {
+  border-right: none;
 }
 .audit-kpi-val {
-  font-size: 16px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--color-ink);
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .audit-kpi-val.is-warn {
@@ -758,8 +758,8 @@ summary:focus-visible,
   color: var(--ok-ink);
 }
 .audit-kpi-lbl {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 500;
   color: var(--color-muted);
 }
 
@@ -824,83 +824,76 @@ summary:focus-visible,
   margin-top: 4px;
 }
 
-/* Step 1: Compact High-Taste Dropzone inside Floating Inspector */
+/* Step 1: Minimalist Dashed Paper Dropzone (Secondary to Hero Print CTA, Zero Box-in-Box) */
 .dropzone {
-  border: 1.5px dashed rgba(15, 118, 110, 0.28);
-  border-radius: 12px;
-  background: rgba(240, 253, 250, 0.45);
-  padding: 10px;
+  border: 1.5px dashed #c4c0b4;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+  padding: 12px 10px 10px;
   text-align: center;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  transition: background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
+  gap: 4px;
+  transition: background-color var(--ease), border-color var(--ease);
 }
 .dropzone:hover,
 .dropzone.dragover {
   background: var(--color-primary-soft);
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.08);
 }
-.drop-cta {
-  width: 100%;
-  padding: 8px 10px;
-  font-size: 13px;
-  border-radius: 9px;
-}
-.drop-hint {
-  font-size: 11.5px;
-  color: var(--color-muted);
-  line-height: 1.35;
-}
-.drop-formats {
+.drop-cta-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  margin-top: 1px;
+  gap: 6px;
+  width: 100%;
+  padding: 2px 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
 }
-.drop-fmt-pill {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: rgba(15, 118, 110, 0.08);
-  color: var(--color-ink-teal);
+.drop-formats-hint {
+  font-size: 11.5px;
+  color: var(--color-muted);
+  line-height: 1.3;
 }
 .sample-mini-svg {
   width: 100%;
-  height: 54px;
+  height: 52px;
   display: block;
-  border-radius: 7px;
-  background: #f8fafc;
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 5px;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-hairline);
 }
-.sample-card-foot {
+.sample-card-meta {
   width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  flex-direction: column;
+  gap: 2px;
   margin-top: 2px;
 }
 .diag-diff-row {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 .diag-diff-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-hairline);
   font-size: 11.5px;
   line-height: 1.35;
 }
@@ -948,12 +941,13 @@ summary:focus-visible,
 .sample-embla-nav {
   width: 24px;
   height: 24px;
+  border-radius: 6px !important;
 }
 
 .micro-label {
   font-size: 12.5px;
-  font-weight: 600;
-  color: var(--color-muted);
+  font-weight: 700;
+  color: var(--color-ink);
 }
 
 #sample-embla .qj-embla-container {
@@ -973,29 +967,27 @@ summary:focus-visible,
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 5px;
-  padding: 9px 10px;
-  border-radius: var(--radius-md);
+  gap: 6px;
+  padding: 8px 8px 9px;
+  border-radius: 8px;
   border: 1.5px solid var(--color-hairline);
   background: var(--color-surface);
   color: var(--color-ink);
   text-align: left;
   cursor: pointer;
   font-family: inherit;
-  box-shadow: var(--shadow-xs);
-  transition: border-color var(--ease), background-color var(--ease), box-shadow var(--ease), transform var(--ease);
+  box-shadow: none;
+  transition: border-color var(--ease), background-color var(--ease);
 }
 
 .sample-card.sample-pill:hover {
-  border-color: var(--color-primary-border);
-  background: #f8fffe;
-  box-shadow: var(--shadow-card);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-subtle);
 }
 
 .sample-card.sample-pill.active {
   border-color: var(--color-primary);
   background: var(--color-primary-soft);
-  box-shadow: 0 4px 12px -4px rgba(15, 118, 110, 0.18);
 }
 
 .sample-card-top {
@@ -1072,13 +1064,14 @@ summary:focus-visible,
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 10px 8px 10px;
-  border-radius: var(--radius-md);
+  padding: 9px 8px 9px;
+  border-radius: 8px;
   border: 1.5px solid var(--color-hairline);
   background: var(--color-surface);
   cursor: pointer;
   font-family: inherit;
-  transition: border-color var(--ease), background-color var(--ease), box-shadow var(--ease);
+  box-shadow: none;
+  transition: border-color var(--ease), background-color var(--ease);
 }
 .style-card:hover {
   border-color: var(--color-border-strong);
@@ -1087,16 +1080,16 @@ summary:focus-visible,
 .style-card.active {
   border-color: var(--color-primary);
   background: var(--color-primary-soft);
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.08);
+  box-shadow: none;
 }
 
 .style-card-check {
   position: absolute;
   top: 6px;
   right: 6px;
-  width: 17px;
-  height: 17px;
-  border-radius: 999px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
   background: var(--color-primary);
   color: #ffffff;
   display: grid;
@@ -1112,7 +1105,7 @@ summary:focus-visible,
 .style-thumb {
   width: 88px;
   height: 54px;
-  margin-bottom: 7px;
+  margin-bottom: 6px;
   display: block;
 }
 
@@ -1127,47 +1120,57 @@ summary:focus-visible,
 }
 
 .style-card-sub {
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--color-muted);
-  margin-top: 3px;
+  margin-top: 2px;
   line-height: 1.25;
 }
 .style-card.active .style-card-sub {
   color: var(--color-primary);
 }
 
-/* Segmented Control (字号与疏密) */
+/* Visual Line-Spacing Density Segmented Control (Law #05) */
 .segmented-control {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
-  padding: 4px;
+  padding: 3px;
   background: var(--color-track);
-  border-radius: 9px;
+  border-radius: 8px;
   border: 1px solid var(--color-hairline);
 }
 
 .seg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--color-muted);
   border-radius: 6px;
-  padding: 7px 6px;
-  font-size: 13px;
+  padding: 7px 6px 6px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
-  transition: background-color var(--ease), color var(--ease), box-shadow var(--ease), border-color var(--ease);
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease);
 }
 .seg-btn:hover {
   color: var(--color-ink);
 }
 .seg-btn.active {
   background: var(--color-surface);
-  color: var(--color-ink);
+  color: var(--color-primary);
   border-color: var(--color-hairline);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(23, 25, 28, 0.05);
+}
+.seg-density-ico {
+  width: 20px;
+  height: 16px;
+  display: block;
 }
 
 /* Collapsible Details Accordions */
@@ -1205,13 +1208,13 @@ summary:focus-visible,
 }
 
 .adv-spec-note {
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--color-muted);
-  background: var(--color-surface-subtle);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-sm);
-  padding: 7px 10px;
-  line-height: 1.45;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  line-height: 1.4;
 }
 
 .summary-left {
@@ -1369,8 +1372,8 @@ details[open] > summary .chev-ico {
   border: 1px solid var(--ok-border);
   font-size: 12px;
   font-weight: 600;
-  padding: 1px 7px;
-  border-radius: 999px;
+  padding: 1px 6px;
+  border-radius: 4px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1385,27 +1388,27 @@ details[open] > summary .chev-ico {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 .diag-item {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-left: 3.5px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 10px 12px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  border: 1px solid var(--color-hairline);
+  border-left: 3px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 11px;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 .diag-warn {
-  border-left-color: #f59e0b;
+  border-left-color: #d97706;
 }
 .diag-info {
-  border-left-color: #0d9488;
+  border-left-color: #0f766e;
 }
 .diag-error {
-  border-left-color: #ef4444;
+  border-left-color: #dc2626;
 }
 .diag-item-head {
   display: flex;
@@ -1422,8 +1425,8 @@ details[open] > summary .chev-ico {
 .diag-tag {
   font-size: 11px;
   font-weight: 700;
-  padding: 1px 7px;
-  border-radius: 999px;
+  padding: 1px 6px;
+  border-radius: 4px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1490,17 +1493,17 @@ details[open] > summary .chev-ico {
   border-top: 1px dashed #e2e8f0;
 }
 .diag-empty {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--ok-ink);
   background: var(--ok-bg);
   border: 1px solid var(--ok-border);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 10px 12px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 /* =========================================================
-   Right Museum-Grade Drafting Table Canvas + Floating Glass Dock
+   Right Warm-Paper Drafting Table Canvas + Floating Editorial Dock
    ========================================================= */
 .canvas-pane {
   position: relative;
@@ -1513,7 +1516,7 @@ details[open] > summary .chev-ico {
   background: transparent;
 }
 
-/* Figma / Miro / Apple Freeform Centered Bottom Floating Glass Dock */
+/* Centered Bottom Floating Dock (Crisp 10px Architectural Radius) */
 .canvas-dock {
   position: absolute;
   bottom: 18px;
@@ -1522,21 +1525,21 @@ details[open] > summary .chev-ico {
   z-index: 25;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 12px 28px -8px rgba(23, 25, 28, 0.16), 0 2px 6px rgba(23, 25, 28, 0.06);
   max-width: calc(100% - 28px);
 }
 
 .dock-group {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .dock-btn {
@@ -1545,8 +1548,8 @@ details[open] > summary .chev-ico {
   justify-content: center;
   gap: 5px;
   height: 30px;
-  padding: 0 10px;
-  border-radius: 999px;
+  padding: 0 9px;
+  border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--color-ink-2);
@@ -1558,8 +1561,8 @@ details[open] > summary .chev-ico {
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 .dock-btn:hover {
-  background: rgba(15, 118, 110, 0.08);
-  color: var(--color-primary);
+  background: var(--color-track);
+  color: var(--color-ink);
 }
 .dock-btn.active {
   background: var(--color-primary);
@@ -1569,7 +1572,7 @@ details[open] > summary .chev-ico {
   width: 28px;
   height: 28px;
   padding: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--color-ink-2);
@@ -1579,13 +1582,13 @@ details[open] > summary .chev-ico {
   transition: background-color 150ms ease, color 150ms ease;
 }
 .dock-icon-btn:hover {
-  background: rgba(15, 118, 110, 0.09);
-  color: var(--color-primary);
+  background: var(--color-track);
+  color: var(--color-ink);
 }
 .dock-sep {
   width: 1px;
-  height: 18px;
-  background: rgba(15, 23, 42, 0.11);
+  height: 16px;
+  background: var(--color-hairline);
   margin: 0 2px;
   flex-shrink: 0;
 }
@@ -1601,28 +1604,14 @@ details[open] > summary .chev-ico {
   font-variant-numeric: tabular-nums;
 }
 
-.sample-badge {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--warn-bg);
-  color: var(--warn-ink);
-  border: 1px solid var(--warn-border);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.sample-badge.is-hidden {
-  display: none;
-}
 .trust-note-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-size: 12px;
   font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: 6px;
   border: 1px solid var(--warn-border);
   background: var(--warn-bg);
   color: var(--warn-ink);
@@ -1630,19 +1619,21 @@ details[open] > summary .chev-ico {
   font-family: inherit;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color var(--ease), transform var(--ease);
+  transition: background-color var(--ease), color var(--ease);
 }
 .trust-note-btn:hover {
   background: #fef3c7;
-  transform: translateY(-0.5px);
 }
 .trust-note-btn.is-ok {
-  background: var(--ok-bg);
-  color: var(--ok-ink);
-  border-color: var(--ok-border);
+  background: transparent;
+  color: var(--color-muted);
+  border-color: transparent;
+  font-weight: 500;
+  padding: 2px 6px;
 }
 .trust-note-btn.is-ok:hover {
-  background: #d1fae5;
+  background: var(--color-track);
+  color: var(--color-ink);
 }
 .trust-note-btn.is-hidden {
   display: none;
@@ -1709,7 +1700,8 @@ details[open] > summary .chev-ico {
   color: var(--ok-ink);
 }
 .badge .nf-num-slot,
-.trust-note-btn .nf-num-slot {
+.trust-note-btn .nf-num-slot,
+.audit-kpi-val .nf-num-slot {
   color: inherit;
 }
 .zoom-readout {
@@ -2210,16 +2202,17 @@ math[display="block"] {
 }
 .print-mode-card {
   border: 1.5px solid var(--color-hairline);
-  border-radius: var(--radius-md);
+  border-radius: 8px;
   background: var(--color-surface);
   padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   text-align: left;
   cursor: pointer;
   font-family: inherit;
-  transition: border-color var(--ease), background-color var(--ease), box-shadow var(--ease);
+  box-shadow: none;
+  transition: border-color var(--ease), background-color var(--ease);
 }
 .print-mode-card:hover {
   border-color: var(--color-primary);
@@ -2228,7 +2221,7 @@ math[display="block"] {
 .print-mode-card.is-recommended {
   border-color: var(--color-primary);
   background: var(--color-primary-soft);
-  box-shadow: 0 2px 10px rgba(15, 118, 110, 0.10);
+  box-shadow: none;
 }
 .print-mode-head {
   display: flex;
@@ -2245,8 +2238,8 @@ math[display="block"] {
 .print-mode-badge {
   font-size: 11px;
   font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
+  padding: 1px 6px;
+  border-radius: 4px;
   background: var(--color-primary);
   color: #ffffff;
   white-space: nowrap;
@@ -2443,14 +2436,14 @@ math[display="block"] {
 }
 
 /* =========================================================
-   Unified 20px Squircle Modals, Glass Backdrops & Sonner Polish
+   Unified 10px Editorial Modals, Glass Backdrops & Sonner Polish
    ========================================================= */
 [data-sonner-toaster][data-y-position="bottom"] {
   --offset-bottom: 76px !important;
   --mobile-offset-bottom: 68px !important;
 }
 [data-sonner-toast][data-styled="true"] {
-  border-radius: 14px !important;
+  border-radius: 10px !important;
   padding-right: 36px !important;
 }
 [data-sonner-toast][data-styled="true"] [data-close-button] {
@@ -2461,7 +2454,7 @@ math[display="block"] {
   transform: none !important;
   width: 22px !important;
   height: 22px !important;
-  border-radius: 999px !important;
+  border-radius: 6px !important;
   border: 1px solid rgba(15, 23, 42, 0.08) !important;
   background: rgba(255, 255, 255, 0.85) !important;
   color: #64748b !important;
@@ -2473,22 +2466,22 @@ math[display="block"] {
 }
 
 [cmdk-overlay] {
-  background: rgba(15, 23, 42, 0.34) !important;
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  background: rgba(23, 25, 28, 0.34) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
 }
 [cmdk-root] {
-  border-radius: 20px !important;
-  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--color-hairline) !important;
 }
 
 .modal-backdrop,
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.34);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(23, 25, 28, 0.34);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: none;
   z-index: 60;
 }
@@ -2509,8 +2502,8 @@ math[display="block"] {
 
 .modal-card {
   background: var(--color-surface);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 20px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
   box-shadow: var(--shadow-modal);
   width: min(680px, 100%);
   max-height: 90vh;
@@ -2600,8 +2593,8 @@ math[display="block"] {
 .share-card-badge {
   font-size: 10.5px;
   font-weight: 700;
-  padding: 1px 7px;
-  border-radius: 999px;
+  padding: 1px 6px;
+  border-radius: 4px;
   background: var(--color-primary-soft);
   color: var(--color-primary);
   border: 1px solid var(--color-primary-border);
@@ -2743,15 +2736,16 @@ math[display="block"] {
   line-height: 1.45;
 }
 
-/* Advanced Header DateBadge & OTP Paper Code Section */
+/* Flat Open Header DateBadge & OTP Paper Code Section (Zero Box-in-Box) */
 .adv-meta-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 10px;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-subtle);
-  border: 1px solid var(--color-hairline);
+  gap: 14px;
+  padding: 18px 0 0;
+  border: none;
+  border-top: 1px solid var(--color-hairline);
+  border-radius: 0;
+  background: transparent;
 }
 .adv-meta-group {
   display: flex;
@@ -2791,6 +2785,7 @@ math[display="block"] {
   width: 28px;
   height: 32px;
   font-size: 13px;
+  border-radius: 6px;
 }
 .btn-link-muted {
   border: none;
@@ -2846,21 +2841,20 @@ math[display="block"] {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 12px;
-  border-radius: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
   border: 1px solid var(--color-hairline);
   background: var(--color-surface);
-  box-shadow: var(--shadow-xs);
+  box-shadow: none;
   user-select: none;
 }
 .reorder-card:hover {
-  border-color: var(--color-primary-border);
-  box-shadow: var(--shadow-card);
+  border-color: var(--color-primary);
 }
 .reorder-grip {
   width: 28px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2873,13 +2867,13 @@ math[display="block"] {
   color: var(--color-ink-2);
 }
 .reorder-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -2915,8 +2909,8 @@ math[display="block"] {
 .reorder-pill {
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
-  border-radius: 999px;
+  padding: 1px 6px;
+  border-radius: 4px;
   font-size: 11px;
   font-weight: 600;
   background: var(--color-track);
@@ -2933,9 +2927,9 @@ math[display="block"] {
   flex-shrink: 0;
 }
 .reorder-arrow-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
   border: 1px solid var(--color-hairline);
   background: var(--color-surface);
   color: var(--color-ink-2);
@@ -2983,8 +2977,8 @@ math[display="block"] {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 3px 9px;
+  border-radius: 6px;
   border: 1px solid var(--color-hairline);
   background: var(--color-surface);
   font-size: 12px;
@@ -3101,10 +3095,10 @@ math[display="block"] {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: 2px 7px;
+  border-radius: 4px;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--ok-bg);
   color: var(--ok-ink);
   border: 1px solid var(--ok-border);
@@ -3113,8 +3107,8 @@ math[display="block"] {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: 2px 7px;
+  border-radius: 4px;
   font-size: 11.5px;
   font-weight: 700;
   background: var(--warn-bg);
@@ -3149,9 +3143,9 @@ math[display="block"] {
 .qj-tour-highlight-ring {
   position: fixed;
   z-index: 2147483001;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 2px solid #0f766e;
-  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.34), 0 0 0 6px rgba(15, 118, 110, 0.24);
+  box-shadow: 0 0 0 9999px rgba(23, 25, 28, 0.36);
   pointer-events: none;
   transition: top 260ms cubic-bezier(0.22, 1, 0.36, 1), left 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), height 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -3160,18 +3154,18 @@ math[display="block"] {
   top: 0;
   left: 0;
   z-index: 2147483002;
-  width: 368px;
+  width: 364px;
   max-width: calc(100vw - 24px);
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  border-radius: 20px;
-  box-shadow: 0 24px 54px -12px rgba(15, 23, 42, 0.26), 0 8px 20px -6px rgba(15, 23, 42, 0.10);
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
+  box-shadow: var(--shadow-modal);
   padding: 16px 18px 14px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
   pointer-events: auto;
-  animation: qj-modal-pop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: qj-modal-pop 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .qj-tour-head {
   display: flex;
@@ -3182,14 +3176,14 @@ math[display="block"] {
 .qj-tour-step-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   font-size: 11.5px;
   font-weight: 700;
   color: var(--color-primary);
   background: var(--color-primary-soft);
   border: 1px solid var(--color-primary-border);
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: 4px;
   font-variant-numeric: tabular-nums;
 }
 .qj-tour-dots {
@@ -3243,11 +3237,11 @@ math[display="block"] {
 .qj-tour-live-box {
   display: none;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   padding: 10px 11px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #fffbeb 0%, #f0fdfa 100%);
-  border: 1px solid #fde68a;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-hairline);
 }
 .qj-tour-live-box.is-visible {
   display: flex;
@@ -3381,7 +3375,7 @@ math[display="block"] {
     flex-shrink: 0;
   }
 
-  /* Natural Vertical Flow: Compact Floating Inspector Card Above Canvas */
+  /* Natural Vertical Flow: Flush Flat Inspector Above Warm Paper Canvas */
   .workspace {
     display: flex;
     flex-direction: column;
@@ -3391,14 +3385,23 @@ math[display="block"] {
   .sidebar {
     position: static;
     transform: none !important;
-    width: auto;
-    margin: 10px 10px 0;
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 20px -8px rgba(15, 23, 42, 0.10);
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--color-hairline);
+    box-shadow: none;
     max-height: none;
     overflow: visible;
   }
+  .inspector-top {
+    padding: 10px 14px 10px;
+  }
+  .inspector-tabs {
+    margin: 0 14px;
+  }
   .inspector-scroll {
+    padding: 12px 14px 14px;
     max-height: 272px;
     overflow-y: auto;
   }
@@ -3412,14 +3415,15 @@ math[display="block"] {
     max-width: 100%;
   }
 
-  /* Compact Bottom Floating Narrow Glass Capsule Dock */
+  /* Compact Bottom Floating Editorial Bar Dock */
   .canvas-dock {
     position: fixed;
     bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
-    padding: 5px 8px;
+    padding: 4px 6px;
     gap: 3px;
+    border-radius: 10px;
     max-width: calc(100vw - 16px);
   }
   .canvas-dock .dock-desktop-only,
@@ -3625,24 +3629,23 @@ math[display="block"] {
       <span class="topbar-vsep" aria-hidden="true"></span>
       <div class="topbar-doc-meta">
         <span class="topbar-doc-title" id="canvas-title">四年级上册英语模拟套餐一</span>
-        <span class="sample-badge" id="canvas-sample-badge">示例</span>
         <button type="button" class="trust-note-btn" id="btn-trust-notes" aria-label="查看教研体检详情"><span id="trust-note-count-wrap"><span class="nf-num-slot" id="nf-issues">0</span> 处待确认</span><span id="trust-note-ok-text" style="display:none;">体检通过</span></button>
       </div>
     </div>
 
-    <!-- Center: Raycast / Spotlight Global Command Capsule -->
+    <!-- Center: Clean Command Search Trigger -->
     <div class="topbar-center">
       <button type="button" class="cmdk-trigger-btn desktop-only" id="btn-cmdk-trigger" aria-label="打开快捷指令面板">
         <span class="cmdk-trigger-left">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span class="cmdk-trigger-text">搜索指令、学科样卷或大题…</span>
+          <span class="cmdk-trigger-text">搜索指令、样卷或大题…</span>
         </span>
         <kbd class="cmdk-kbd-pill">⌘K</kbd>
       </button>
     </div>
 
     <div class="topbar-actions">
-      <button type="button" class="btn btn-export-word desktop-only" id="btn-export-doc">
+      <button type="button" class="btn btn-export-word desktop-only" id="btn-export-doc" title="保留原图、可编辑公式与表格，Word/WPS 打开零乱码">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         导出 Word
       </button>
@@ -3704,50 +3707,46 @@ math[display="block"] {
   <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
   <main class="workspace">
-    <!-- Floating Card 3-Tab Inspector (314px) -->
+    <!-- Flush White Docked 3-Tab Inspector (316px) -->
     <aside class="sidebar" id="sidebar" aria-label="试卷导入、版式与体检检视器">
-      <!-- Fixed Top Fast-Import Strip -->
+      <!-- Top Minimalist Dashed Paper Dropzone (Secondary Focus, Zero Box-in-Box) -->
       <div class="inspector-top">
         <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="选择 Word 或文本试卷，或直接拖拽到此处">
-          <button type="button" class="btn btn-primary drop-cta" id="btn-choose-file">
+          <button type="button" class="drop-cta-ghost" id="btn-choose-file">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             导入试卷
           </button>
-          <div class="drop-formats" aria-hidden="true">
-            <span class="drop-fmt-pill">.docx</span>
-            <span class="drop-fmt-pill">.txt</span>
-            <span class="drop-fmt-pill">.md</span>
-          </div>
+          <span class="drop-formats-hint">支持 docx / txt / md</span>
         </div>
         <input type="file" id="file-input" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.txt,.md,.json" hidden />
 
         <div class="quick-source-row">
           <button type="button" class="btn btn-subtle btn-sm" id="btn-open-paste">
             <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-            粘贴
+            粘贴文本
           </button>
           <button type="button" class="btn btn-subtle btn-sm" id="btn-new-blank">
             <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-            新建
+            新建空白
           </button>
         </div>
       </div>
 
-      <!-- Apple-style 3-Segment Sliding Pill Switcher -->
+      <!-- Crisp 3-Segment Tab Switcher -->
       <div class="inspector-tabs" role="tablist" aria-label="检视器面板切换">
         <button type="button" class="inspector-tab-btn is-active" id="tab-btn-samples" data-inspector-tab="samples" role="tab" aria-selected="true" aria-controls="panel-samples">样卷</button>
         <button type="button" class="inspector-tab-btn" id="tab-btn-layout" data-inspector-tab="layout" role="tab" aria-selected="false" aria-controls="panel-layout">版式</button>
-        <button type="button" class="inspector-tab-btn" id="tab-btn-audit" data-inspector-tab="audit" role="tab" aria-selected="false" aria-controls="panel-audit">体检 <span class="tab-badge" id="tab-audit-badge">0</span></button>
+        <button type="button" class="inspector-tab-btn" id="tab-btn-audit" data-inspector-tab="audit" role="tab" aria-selected="false" aria-controls="panel-audit">体检 <span class="tab-badge" id="tab-audit-badge" style="display:none;"></span></button>
       </div>
 
       <!-- Scrollable Tab Body -->
       <div class="inspector-scroll">
-        <!-- TAB 1: 样卷 (Embla 4-Subject Gallery + Live Section Outline) -->
+        <!-- TAB 1: 样卷 (Embla 4-Subject Gallery + Flat Section Outline) -->
         <section class="inspector-panel is-active" id="panel-samples" role="tabpanel" aria-labelledby="tab-btn-samples">
           <div class="sample-strip">
             <div class="qj-embla" id="sample-embla">
               <div class="sample-strip-head">
-                <span class="micro-label">4 学科内置样卷</span>
+                <span class="micro-label">内置样卷</span>
                 <div class="qj-embla-head-nav">
                   <button type="button" class="qj-embla-nav sample-embla-nav" data-embla-prev aria-label="上一组示例卷">
                     <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
@@ -3759,7 +3758,7 @@ math[display="block"] {
               </div>
               <div class="qj-embla-viewport">
                 <div class="qj-embla-container">
-                  <button type="button" class="qj-embla-slide sample-card sample-pill active" data-sample="doc2_grade4_mock1" style="--sample-accent:#0f766e;">
+                  <button type="button" class="qj-embla-slide sample-card sample-pill active" data-sample="doc2_grade4_mock1">
                     <svg class="sample-mini-svg" viewBox="0 0 112 54" fill="none" aria-hidden="true">
                       <rect x="8" y="4" width="96" height="46" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
                       <line x1="14" y1="9" x2="98" y2="9" stroke="#0F766E" stroke-width="1.2"/>
@@ -3776,12 +3775,12 @@ math[display="block"] {
                       <rect x="62" y="35" width="25" height="2" rx="1" fill="#CBD5E1"/>
                       <rect x="62" y="40" width="28" height="2" rx="1" fill="#CBD5E1"/>
                     </svg>
-                    <span class="sample-card-foot">
+                    <span class="sample-card-meta">
                       <span class="sample-card-name">四年级英语</span>
-                      <span class="sample-tag sample-tag-teal">12图</span>
+                      <span class="sample-card-sub">12 张原图</span>
                     </span>
                   </button>
-                  <button type="button" class="qj-embla-slide sample-card sample-pill" data-sample="doc1_grade6_final" style="--sample-accent:#4f46e5;">
+                  <button type="button" class="qj-embla-slide sample-card sample-pill" data-sample="doc1_grade6_final">
                     <svg class="sample-mini-svg" viewBox="0 0 112 54" fill="none" aria-hidden="true">
                       <rect x="8" y="4" width="96" height="46" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
                       <line x1="14" y1="9" x2="98" y2="9" stroke="#4F46E5" stroke-width="1.2"/>
@@ -3798,12 +3797,12 @@ math[display="block"] {
                       <rect x="62" y="33" width="30" height="2" rx="1" fill="#CBD5E1"/>
                       <rect x="62" y="38" width="24" height="2" rx="1" fill="#CBD5E1"/>
                     </svg>
-                    <span class="sample-card-foot">
+                    <span class="sample-card-meta">
                       <span class="sample-card-name">六年级英语</span>
-                      <span class="sample-tag sample-tag-indigo">期末</span>
+                      <span class="sample-card-sub">听力+阅读</span>
                     </span>
                   </button>
-                  <button type="button" class="qj-embla-slide sample-card sample-pill" data-sample="sample_stem_science" style="--sample-accent:#0284c7;">
+                  <button type="button" class="qj-embla-slide sample-card sample-pill" data-sample="sample_stem_science">
                     <svg class="sample-mini-svg" viewBox="0 0 112 54" fill="none" aria-hidden="true">
                       <rect x="8" y="4" width="96" height="46" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
                       <line x1="14" y1="9" x2="98" y2="9" stroke="#0284C7" stroke-width="1.2"/>
@@ -3823,12 +3822,12 @@ math[display="block"] {
                       <rect x="62" y="36" width="31" height="2" rx="1" fill="#CBD5E1"/>
                       <rect x="62" y="41" width="24" height="2" rx="1" fill="#CBD5E1"/>
                     </svg>
-                    <span class="sample-card-foot">
+                    <span class="sample-card-meta">
                       <span class="sample-card-name">数理化公式</span>
-                      <span class="sample-tag sample-tag-amber">公式表</span>
+                      <span class="sample-card-sub">公式+数据表</span>
                     </span>
                   </button>
-                  <button type="button" class="qj-embla-slide sample-card sample-pill" data-sample="sample_chinese_reading" style="--sample-accent:#d97706;">
+                  <button type="button" class="qj-embla-slide sample-card sample-pill" data-sample="sample_chinese_reading">
                     <svg class="sample-mini-svg" viewBox="0 0 112 54" fill="none" aria-hidden="true">
                       <rect x="8" y="4" width="44" height="46" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
                       <rect x="14" y="9" width="26" height="2.8" rx="1" fill="#0F172A"/>
@@ -3841,9 +3840,9 @@ math[display="block"] {
                       <path d="M64 12 H98 M64 18 H98 M64 24 H98 M64 30 H98 M64 36 H98 M64 42 H98" stroke="#FCD34D" stroke-width="0.9"/>
                       <path d="M64 12 V42 M70.8 12 V42 M77.6 12 V42 M84.4 12 V42 M91.2 12 V42 M98 12 V42" stroke="#FCD34D" stroke-width="0.9"/>
                     </svg>
-                    <span class="sample-card-foot">
+                    <span class="sample-card-meta">
                       <span class="sample-card-name">语文作文格</span>
-                      <span class="sample-tag sample-tag-rose">600字格</span>
+                      <span class="sample-card-sub">600 字方格</span>
                     </span>
                   </button>
                 </div>
@@ -3967,9 +3966,30 @@ math[display="block"] {
           </div>
 
           <div class="segmented-control" role="group" aria-label="字号与疏密选择">
-            <button type="button" class="seg-btn" data-comfort="relaxed" aria-pressed="false">宽松</button>
-            <button type="button" class="seg-btn active" data-comfort="standard" aria-pressed="true">标准</button>
-            <button type="button" class="seg-btn" data-comfort="compact" aria-pressed="false">紧凑省纸</button>
+            <button type="button" class="seg-btn" data-comfort="relaxed" aria-pressed="false" aria-label="宽松护眼">
+              <svg class="seg-density-ico" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <line x1="2" y1="2.5" x2="18" y2="2.5"/>
+                <line x1="2" y1="8" x2="18" y2="8"/>
+                <line x1="2" y1="13.5" x2="13" y2="13.5"/>
+              </svg>
+              <span>宽松</span>
+            </button>
+            <button type="button" class="seg-btn active" data-comfort="standard" aria-pressed="true" aria-label="标准疏密">
+              <svg class="seg-density-ico" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <line x1="2" y1="4.2" x2="18" y2="4.2"/>
+                <line x1="2" y1="8" x2="18" y2="8"/>
+                <line x1="2" y1="11.8" x2="13" y2="11.8"/>
+              </svg>
+              <span>标准</span>
+            </button>
+            <button type="button" class="seg-btn" data-comfort="compact" aria-pressed="false" aria-label="紧凑省纸">
+              <svg class="seg-density-ico" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <line x1="2" y1="5.6" x2="18" y2="5.6"/>
+                <line x1="2" y1="8" x2="18" y2="8"/>
+                <line x1="2" y1="10.4" x2="13" y2="10.4"/>
+              </svg>
+              <span>紧凑</span>
+            </button>
           </div>
 
           <!-- Direct Open Header & Date/OTP Settings (Zero Buried Accordions) -->
@@ -4078,7 +4098,7 @@ math[display="block"] {
                 <span class="audit-kpi-lbl">待确认项</span>
               </div>
             </div>
-            <div class="diag-line-note" id="diag-line-note">教研体检全绿，可直接打印</div>
+            <div class="diag-line-note" id="diag-line-note" style="display:none;"></div>
             <div class="diag-toolbar is-hidden" id="diag-toolbar" style="margin-bottom:0;">
               <button type="button" class="btn btn-primary btn-sm diag-autofix-btn" id="btn-audit-autofix">一键修复可修项</button>
               <button type="button" class="btn btn-outline btn-sm diag-undo-btn is-hidden" id="btn-audit-undo">撤销修复</button>
@@ -4173,8 +4193,8 @@ math[display="block"] {
         </button>
       </div>
       <div class="modal-body">
-        <p class="paste-hint">把题目文本直接粘贴到下方，系统会自动识别试卷标题、听力/笔试板块、中文大题号、选择题、补全对话与阅读理解，并自动检查常见录入小错。</p>
-        <textarea class="paste-area" id="paste-textarea" placeholder="第一行写试卷标题，下面依次粘贴大题（一、... / 1. ...），语文、数学、英语、理化政史通用"></textarea>
+        <p class="paste-hint">把题目直接粘进下方，自动排好标题、大题号、选项与阅读段。</p>
+        <textarea class="paste-area" id="paste-textarea" placeholder="第一行写试卷标题，下面依次粘贴大题（一、... / 1. ...），全学科通用"></textarea>
         <label class="toggle">
           <input type="checkbox" id="paste-autofix" checked />
           <span>排版时智能修复残缺括号、漏写 A. 选项、重复大题号与误拆单词</span>
@@ -4242,25 +4262,25 @@ math[display="block"] {
         <div class="print-mode-grid">
           <button type="button" class="print-mode-card is-recommended" id="btn-print-a4-scaled">
             <div class="print-mode-head">
-              <span class="print-mode-title" id="print-a4-title">A4 横版等比缩印（强烈推荐）</span>
+              <span class="print-mode-title" id="print-a4-title">A4 横版等比缩印</span>
               <span class="print-mode-badge">防歪防裁</span>
             </div>
-            <p class="print-mode-desc" id="print-a4-desc">普通 A4 打印机 / 另存 PDF / Microsoft Print to PDF / WPS PDF 绝不歪转 90°、绝不裁掉右半栏、严格按 2 页出纸。</p>
+            <p class="print-mode-desc" id="print-a4-desc">普通 A4 打印机直接选这项，不歪不裁刚好 2 页</p>
           </button>
           <button type="button" class="print-mode-card" id="btn-print-native">
             <div class="print-mode-head">
-              <span class="print-mode-title" id="print-native-title">原大 B4 / A3 横版（印卷机专印 / 存 PDF）</span>
+              <span class="print-mode-title" id="print-native-title">原大 B4 / A3 横版（速印机 / 存 PDF）</span>
               <span class="print-mode-badge print-mode-badge-alt">原大尺寸</span>
             </div>
-            <p class="print-mode-desc">按真实 B4 / A3 物理大纸尺寸 1:1 导出，适合学校油印机、文印店专印或归档原大电子卷。</p>
+            <p class="print-mode-desc">按真实 B4 / A3 物理大纸尺寸 1:1 导出，适合学校油印机或文印店专印。</p>
           </button>
         </div>
         <div class="print-tip-bar">
-          防坑提醒：请在弹出的打印窗口里把目标选为「另存为 PDF」（或您的打印机），勾选「背景图形」，并取消勾选「页眉和页脚」，边距保持「默认」或「无」。
+          打印设置：勾选「背景图形」、取消「页眉和页脚」、边距选「无」或「默认」。
         </div>
       </div>
       <div class="modal-foot">
-        <span class="paste-hint">打印结束后会自动恢复正常预览尺寸</span>
+        <span class="paste-hint">不改动当前预览排版</span>
         <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-print-prep">取消</button>
       </div>
     </div>
@@ -4459,7 +4479,7 @@ math[display="block"] {
       <h3 class="qj-tour-title" id="qj-tour-title">欢迎来到青卷 · 30 秒上手</h3>
       <p class="qj-tour-desc" id="qj-tour-desc"></p>
       <div class="qj-tour-live-box" id="qj-tour-live-box">
-        <div class="qj-tour-live-hint" id="qj-tour-live-hint">这套数理化真卷故意藏了 3 处命题瑕疵：化学式未下标、物理单位大小写错误、反向设问未加粗。</div>
+        <div class="qj-tour-live-hint" id="qj-tour-live-hint"></div>
         <button type="button" class="btn btn-hero-print btn-sm btn-full" id="btn-tour-live-fix">点我现场修复 3 处瑕疵</button>
       </div>
       <div class="qj-tour-foot">
@@ -10517,7 +10537,7 @@ math[display="block"] {
       sampleBadge.classList.toggle("is-hidden", !state.isSample);
     }
 
-    // Preserve flagship CTA hierarchy: emerald gradient hero Print/PDF + crisp outlined Word export
+    // Preserve single-focus CTA hierarchy: ONLY top-right Print/PDF is solid deep emerald
     const printBtn = document.getElementById("btn-print-pdf");
     const docBtn = document.getElementById("btn-export-doc");
     const importBtn = document.getElementById("btn-choose-file");
@@ -10528,7 +10548,7 @@ math[display="block"] {
       docBtn.className = "btn btn-export-word desktop-only";
     }
     if (importBtn) {
-      importBtn.className = "btn btn-primary drop-cta";
+      importBtn.className = "drop-cta-ghost";
     }
 
     const advSpec = document.getElementById("adv-paper-spec");
@@ -10630,20 +10650,23 @@ math[display="block"] {
       kpiIssuesVal.className = (diags.length > 0 && warnCount > 0) ? "audit-kpi-val is-warn" : "audit-kpi-val is-ok";
     }
     if (tabBadge) {
-      tabBadge.textContent = diags.length > 0 ? String(diags.length) : "OK";
-      tabBadge.className = (diags.length > 0 && warnCount > 0) ? "tab-badge" : "tab-badge is-ok";
+      if (diags.length > 0) {
+        tabBadge.style.display = "";
+        tabBadge.textContent = String(diags.length);
+        tabBadge.className = warnCount > 0 ? "tab-badge" : "tab-badge is-ok";
+      } else {
+        tabBadge.textContent = "";
+        tabBadge.style.display = "none";
+      }
     }
 
     if (noteLine) {
-      const imgPrefix = imgCount > 0 ? (imgCount + " 张原图已保留 · ") : "";
-      if (diags.length === 0) {
-        noteLine.textContent = imgPrefix + "教研体检全绿，可直接打印或导出 Word";
-        noteLine.className = "diag-line-note";
-      } else if (fixableList.length > 0) {
-        noteLine.textContent = imgPrefix + "发现 " + fixableList.length + " 项可一键修复（下方直接处理）";
-        noteLine.className = "diag-line-note is-warn";
+      if (diags.length === 0 || fixableList.length > 0) {
+        noteLine.textContent = "";
+        noteLine.style.display = "none";
       } else {
-        noteLine.textContent = imgPrefix + "共 " + diags.length + " 处细节建议印前人工确认";
+        noteLine.style.display = "";
+        noteLine.textContent = "共 " + diags.length + " 处需人工确认";
         noteLine.className = "diag-line-note is-warn";
       }
     }
@@ -10658,7 +10681,7 @@ math[display="block"] {
       } else {
         fixBtn.disabled = true;
         fixBtn.className = "btn btn-subtle btn-sm diag-autofix-btn";
-        fixBtn.textContent = "所有可修项已清零";
+        fixBtn.textContent = "可修项已清零";
       }
       if (undoBtn) {
         undoBtn.classList.toggle("is-hidden", !state.hasAppliedAuditFix);
@@ -10666,7 +10689,7 @@ math[display="block"] {
     }
 
     if (diags.length === 0) {
-      list.innerHTML = '<li class="diag-empty">教研体检通过：未发现缺图缺表、跳号重号、公式未闭合、单位下标瑕疵或命题争议项，可直接打印或导出 Word。</li>';
+      list.innerHTML = '<li class="diag-empty">' + (imgCount > 0 ? (imgCount + " 张原图已保留，") : "") + "全部检查通过，可直接打印或导出 Word。</li>";
       return;
     }
     list.innerHTML = diags.map(function (d) {
@@ -11760,14 +11783,14 @@ math[display="block"] {
     // 4. Floating UI Tooltips & Topbar More Popover
     if (UI.FloatingUI) {
       const tipDefs = [
-        ["btn-cmdk-trigger", "打开快捷指令面板（Ctrl+K / ⌘K）", "bottom"],
-        ["btn-print-pdf", "打印或另存 PDF（支持 A4 横版防歪缩印）", "bottom"],
-        ["btn-export-doc", "导出标准 Word (.docx)，保留原图、公式与表格", "bottom"],
-        ["btn-topbar-more", "备份项目、纯净网页、微信提示与原稿恢复", "bottom"],
-        ["btn-open-reorder", "拖拽或上下键重排大题，自动顺延题号", "top"],
-        ["btn-open-matrix", "打开教研分值与体检矩阵，一键排序核账", "top"],
-        ["btn-inline-edit", "开启后点击试卷文字直接修改", "top"],
-        ["btn-bw-preview", "模拟学校黑白复印机效果，检查图文清晰度", "top"]
+        ["btn-cmdk-trigger", "快捷指令面板（Ctrl+K / ⌘K）", "bottom"],
+        ["btn-print-pdf", "普通 A4 打印机可选防歪缩印，刚好 2 页不裁切", "bottom"],
+        ["btn-export-doc", "保留原图、可编辑公式与表格，Word/WPS 打开零乱码", "bottom"],
+        ["btn-topbar-more", "备份项目、纯净网页、分享与原稿恢复", "bottom"],
+        ["btn-open-reorder", "拖拽重排大题，自动顺延题号", "top"],
+        ["btn-open-matrix", "按分值与小题数核对全卷结构", "top"],
+        ["btn-inline-edit", "点击试卷文字直接修改", "top"],
+        ["btn-bw-preview", "模拟学校黑白速印机效果", "top"]
       ];
       tipDefs.forEach(function (t) {
         const el = document.getElementById(t[0]);
@@ -12307,13 +12330,13 @@ math[display="block"] {
       const nativeTitle = document.getElementById("print-native-title");
       if (a4Title && a4Desc && nativeTitle) {
         if (isLandscape) {
-          a4Title.textContent = "A4 横版等比缩印（强烈推荐）";
-          a4Desc.textContent = "普通 A4 打印机 / 另存 PDF / Microsoft Print to PDF / WPS PDF 绝不歪转 90°、绝不裁掉右半栏、严格按 " + (state.lastTotalPages || 2) + " 页出纸。";
-          nativeTitle.textContent = "原大 " + (s.page_size === "A3" ? "A3" : "B4") + " 横版（印卷机专印 / 存 PDF）";
+          a4Title.textContent = "A4 横版等比缩印";
+          a4Desc.textContent = "普通 A4 打印机直接选这项，不歪不裁刚好 " + (state.lastTotalPages || 2) + " 页";
+          nativeTitle.textContent = "原大 " + (s.page_size === "A3" ? "A3" : "B4") + " 横版（速印机 / 存 PDF）";
         } else {
-          a4Title.textContent = "A4 竖版直接打印（强烈推荐）";
-          a4Desc.textContent = "按标准 A4 竖纸 1:1 直接输出，零缩放、零裁切，普通打印机与另存 PDF 均可直接使用。";
-          nativeTitle.textContent = "原尺寸 A4 竖版（另存为 PDF）";
+          a4Title.textContent = "A4 竖版直接打印";
+          a4Desc.textContent = "普通 A4 打印机直接选这项，1:1 竖版出纸零裁切";
+          nativeTitle.textContent = "原尺寸 A4 竖版（另存 PDF）";
         }
       }
       openModal("print-prep-modal");
@@ -12532,11 +12555,11 @@ math[display="block"] {
 
   const TOUR_STEPS = [
     {
-      title: "1. 拖入试卷，或先试 4 学科样卷",
-      mobileTitle: "1. 导入试卷，或先试 4 学科样卷",
-      desc: "拖入 Word（.docx）或文本自动排版，原图公式不丢；点「下一步」用内置数理化卷体验现场排雷。",
-      mobileDesc: "点上方绿色按钮导入试卷，或滑动试用 4 学科样卷；点「下一步」体验现场一键排雷。",
-      nextLabel: "下一步 · 实战排雷",
+      title: "1. 拖入试卷，或试用 4 学科样卷",
+      mobileTitle: "1. 导入试卷，或试用 4 学科样卷",
+      desc: "拖入 Word（.docx）自动排好原图与公式；点「下一步」用数理化卷体验现场排雷。",
+      mobileDesc: "点上方虚线框导入试卷，或滑动切换 4 学科样卷；点「下一步」现场排雷。",
+      nextLabel: "下一步 · 现场排雷",
       placement: "right-start",
       getTarget: function () {
         if (window.innerWidth <= 900) return document.querySelector(".inspector-top") || document.getElementById("dropzone");
@@ -12560,10 +12583,10 @@ math[display="block"] {
       }
     },
     {
-      title: "2. 教研体检雷达 · 现场一键排雷",
-      desc: "已切至数理化样卷并检出 3 处命题瑕疵，点下方按钮即可现场修复（随时可撤销）：",
-      mobileDesc: "已切至数理化样卷并检出 3 处瑕疵，点下方按钮即可现场修复：",
-      nextLabel: "下一步 · 看版式",
+      title: "2. 教研体检 · 现场一键排雷",
+      desc: "数理化样卷检出 3 处常见瑕疵，点下方按钮直接修复，随时可撤销：",
+      mobileDesc: "检出 3 处常见瑕疵，点下方按钮现场修复：",
+      nextLabel: "下一步 · 调版式",
       placement: "right-start",
       hasLiveFix: true,
       getTarget: function () { return document.getElementById("audit-radar-hero") || document.getElementById("panel-audit"); },
@@ -12573,8 +12596,8 @@ math[display="block"] {
       }
     },
     {
-      title: "3. 版式、考试日历与卷号",
-      desc: "切换 B4/A3/A4 与作文方格纸；点日历自动填学年学期，填 6 位编号印至卷头右上角。",
+      title: "3. 纸张版式、行距与卷号",
+      desc: "一键切 B4/A3/A4 与 3 档行距；选日历填学期，填 6 位编号印至首页右上角。",
       nextLabel: "下一步 · 调题序",
       placement: "right-start",
       getTarget: function () { return document.querySelector(".inspector-scroll") || document.getElementById("panel-layout"); },
@@ -12583,16 +12606,16 @@ math[display="block"] {
       }
     },
     {
-      title: "4. 拖拽调题序、分值矩阵与 ⌘K",
-      desc: "底部控制坞可拖拽重排大题（自动顺延题号）、核对分值矩阵；按 ⌘K 秒搜指令与大题。",
-      nextLabel: "下一步 · 存 PDF",
+      title: "4. 拖拽调题序、分值核账与 ⌘K",
+      desc: "底部工具坞支持拖拽重排大题、查看分值矩阵；按 ⌘K 秒搜指令与大题。",
+      nextLabel: "下一步 · 打印导出",
       placement: "top",
       getTarget: function () { return document.querySelector(".canvas-dock") || document.getElementById("btn-cmdk-trigger"); },
       onEnter: function () {}
     },
     {
-      title: "5. 防旋转存 PDF & 原生 Word",
-      desc: "普通 A4 打印机选「A4 横版等比缩印」零歪转零裁切；导出 .docx 含真公式与原图零乱码。",
+      title: "5. 防歪存 PDF & 原生 Word",
+      desc: "普通 A4 打印机选「A4 横版等比缩印」不歪不裁刚好 2 页；导出 .docx 保留真公式与原图。",
       nextLabel: "开始使用青卷",
       placement: "bottom-end",
       getTarget: function () {
