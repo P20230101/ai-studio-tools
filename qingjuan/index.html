@@ -340,6 +340,30 @@ summary:focus-visible,
   color: var(--color-ink);
 }
 
+.btn-sidebar-toggle {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease);
+}
+.btn-sidebar-toggle:hover {
+  background: var(--color-track);
+  color: var(--color-ink);
+}
+.btn-sidebar-toggle.is-collapsed {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-color: var(--color-primary-border);
+}
+
 .topbar-sep {
   width: 1px;
   height: 22px;
@@ -482,6 +506,10 @@ summary:focus-visible,
   background-color: #f3f2ee;
   background-image: radial-gradient(rgba(45, 42, 36, 0.085) 1px, transparent 1px);
   background-size: 22px 22px;
+  transition: grid-template-columns 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.workspace.sidebar-collapsed {
+  grid-template-columns: 0px minmax(0, 1fr);
 }
 
 .sidebar {
@@ -496,6 +524,13 @@ summary:focus-visible,
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
+  transition: opacity 160ms ease;
+}
+.workspace.sidebar-collapsed .sidebar {
+  width: 0;
+  border-right: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .inspector-top {
@@ -688,16 +723,55 @@ summary:focus-visible,
   flex-shrink: 0;
 }
 
-/* Layout Tab Flat Hairline Sections (Zero Box-in-Box) */
+/* Layout Tab Flat Hairline Sections + Clean Fold for Low-Frequency Settings */
+.layout-more-fold {
+  border: none;
+  border-top: 1px solid var(--color-hairline);
+  padding-top: 14px;
+  background: transparent;
+}
+.layout-more-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-ink-2);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--ease), color var(--ease);
+}
+.layout-more-summary::-webkit-details-marker {
+  display: none;
+}
+.layout-more-summary:hover {
+  background: var(--color-track);
+  color: var(--color-ink);
+}
+.layout-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 14px;
+}
 .layout-group-card {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 18px 0 0;
+  padding: 16px 0 0;
   border: none;
   border-top: 1px solid var(--color-hairline);
   border-radius: 0;
   background: transparent;
+}
+.layout-more-body > .adv-meta-card {
+  border-top: none;
+  padding-top: 0;
 }
 .layout-group-title {
   font-size: 12px;
@@ -1665,16 +1739,21 @@ details[open] > summary .chev-ico {
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
-  min-width: 204px;
+  min-width: 218px;
   background: var(--color-surface);
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-pop);
+  border: 1px solid rgba(23, 25, 28, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.05);
   padding: 6px;
   display: none;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   z-index: 35;
+}
+.menu-divider {
+  height: 1px;
+  background: var(--color-hairline);
+  margin: 4px 6px;
 }
 .more-export-menu.open {
   display: flex;
@@ -1802,7 +1881,7 @@ details[open] > summary .chev-ico {
   flex-direction: column;
   align-items: center;
   flex-shrink: 0;
-  gap: 28px;
+  gap: 36px;
   transform-origin: top center;
   transition: transform 150ms ease;
 }
@@ -2149,48 +2228,83 @@ math[display="block"] {
   background: #f8fafc;
 }
 
-/* Chinese Composition Square Grid Paper */
+/* Authentic National-Standard Chinese Composition Square Grid Paper (20xN) */
 .composition-grid-page {
   font-size: 10.5pt;
-  line-height: 1.4;
+  line-height: 1.35;
+  padding: 14mm 16mm 12mm !important;
 }
 .comp-grid-title {
   font-family: "Times New Roman", "SimHei", "Heiti SC", sans-serif;
-  font-size: 15.5pt;
+  font-size: 15pt;
   font-weight: 700;
   text-align: center;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
+  letter-spacing: 0.04em;
 }
-.comp-grid-sub {
-  text-align: center;
-  font-size: 9.5pt;
-  color: #334155;
-  margin: 0 0 10px;
+.comp-grid-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 10pt;
+  color: #1e293b;
 }
-.comp-grid-wrap {
+.comp-grid-topic-wrap {
   flex: 1;
   display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.comp-grid-topic-line {
+  display: inline-block;
+  width: 240px;
+  border-bottom: 1px solid #1e293b;
+  height: 14px;
+}
+.comp-grid-sub {
+  font-size: 8.5pt;
+  color: #64748b;
+  white-space: nowrap;
+}
+.comp-grid-frame {
+  border: 1.5px solid #1e293b;
+  padding: 6px 6px 3px;
+  background: #ffffff;
+}
+.comp-grid-wrap {
+  display: flex;
   flex-direction: column;
-  gap: 3px;
 }
 .comp-grid-row {
   display: grid;
   grid-template-columns: repeat(20, 1fr);
-  border-left: 1px solid #1e293b;
-  border-top: 1px solid #1e293b;
+  border: 1px solid #334155;
+  background: #ffffff;
 }
 .comp-grid-cell {
   aspect-ratio: 1 / 1;
-  border-right: 1px solid #1e293b;
-  border-bottom: 1px solid #1e293b;
+  border-right: 1px solid #475569;
+  box-sizing: border-box;
 }
-.comp-grid-ruler {
-  text-align: right;
-  font-size: 8.5pt;
+.comp-grid-cell:last-child {
+  border-right: none;
+}
+.comp-grid-track {
+  height: 9.5px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 2px;
+}
+.comp-grid-mark {
+  font-size: 7.5pt;
+  font-weight: 600;
   color: #475569;
-  line-height: 1.15;
-  margin-top: -1px;
-  margin-bottom: 2px;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2502,9 +2616,9 @@ math[display="block"] {
 
 .modal-card {
   background: var(--color-surface);
-  border: 1px solid var(--color-hairline);
-  border-radius: 10px;
-  box-shadow: var(--shadow-modal);
+  border: 1px solid rgba(23, 25, 28, 0.07);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.05);
   width: min(680px, 100%);
   max-height: 90vh;
   display: flex;
@@ -2514,37 +2628,82 @@ math[display="block"] {
 }
 
 .modal-head {
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--color-hairline);
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid #f0efea;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 .modal-title {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--color-ink);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 .modal-body {
-  padding: 16px 18px;
+  padding: 16px 22px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.16) transparent;
+}
+.modal-body::-webkit-scrollbar,
+.reorder-list-wrap::-webkit-scrollbar,
+.matrix-table-wrap::-webkit-scrollbar,
+.checklist-body::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.modal-body::-webkit-scrollbar-track,
+.reorder-list-wrap::-webkit-scrollbar-track,
+.matrix-table-wrap::-webkit-scrollbar-track,
+.checklist-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.modal-body::-webkit-scrollbar-thumb,
+.reorder-list-wrap::-webkit-scrollbar-thumb,
+.matrix-table-wrap::-webkit-scrollbar-thumb,
+.checklist-body::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+}
+.modal-body::-webkit-scrollbar-thumb:hover,
+.reorder-list-wrap::-webkit-scrollbar-thumb:hover,
+.matrix-table-wrap::-webkit-scrollbar-thumb:hover,
+.checklist-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.28);
 }
 .modal-foot {
-  padding: 12px 18px;
-  border-top: 1px solid var(--color-hairline);
-  background: var(--color-surface-subtle);
+  padding: 12px 22px 15px;
+  border-top: 1px solid #f0efea;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+}
+.btn-modal-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+.btn-modal-close:hover {
+  background: var(--color-track);
+  color: var(--color-ink);
 }
 
 .paste-area {
@@ -2804,148 +2963,178 @@ math[display="block"] {
 }
 
 /* =========================================================
-   DndKit Section Reorder Panel (Swiss Editorial Sortable Cards)
+   DndKit Section Reorder Panel (Refined Warm-Surface Tactile Cards)
    ========================================================= */
 .reorder-modal-card {
-  width: min(560px, 94vw);
-  max-height: 86vh;
+  width: min(520px, 94vw);
+  max-height: 84vh;
   display: flex;
   flex-direction: column;
 }
-.reorder-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 18px;
-  background: var(--color-surface-subtle);
-  border-bottom: 1px solid var(--color-hairline);
-  flex-wrap: wrap;
+.reorder-head-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
 }
-.reorder-tip {
+.reorder-count-sub {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #8a877e;
+  font-variant-numeric: tabular-nums;
+}
+.reorder-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.reorder-renumber-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12px;
+  font-weight: 500;
   color: var(--color-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.reorder-renumber-toggle input {
+  accent-color: var(--color-primary);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
 }
 .reorder-list-wrap {
   flex: 1;
   overflow-y: auto;
-  padding: 14px 18px 18px;
-  background: var(--color-bg);
+  padding: 12px 22px 18px;
+  background: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.16) transparent;
 }
 .reorder-card-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 .reorder-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--color-hairline);
-  background: var(--color-surface);
+  gap: 13px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: #f7f6f2;
   box-shadow: none;
   user-select: none;
+  transition: background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 .reorder-card:hover {
-  border-color: var(--color-primary);
+  background: #ffffff;
+  border-color: rgba(15, 118, 110, 0.22);
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.11), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
-.reorder-grip {
-  width: 28px;
-  height: 36px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-border-strong);
-  flex-shrink: 0;
-  transition: background-color var(--ease), color var(--ease);
-}
-.reorder-grip:hover {
-  background: var(--color-track);
-  color: var(--color-ink-2);
+.reorder-card[data-dnd-dragging="true"] {
+  background: #ffffff !important;
+  border-color: rgba(15, 118, 110, 0.35) !important;
+  box-shadow: 0 14px 32px -6px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 118, 110, 0.25) !important;
 }
 .reorder-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 6px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
+  color: #ffffff;
   flex-shrink: 0;
+  letter-spacing: 0;
 }
-.reorder-badge-emerald { background: #ecfdf5; color: #0f766e; border: 1px solid #a7f3d0; }
-.reorder-badge-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-.reorder-badge-indigo { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
-.reorder-badge-rose { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+.reorder-badge-emerald { background: #0f766e; }
+.reorder-badge-terracotta { background: #d95338; }
+.reorder-badge-blue { background: #3b82f6; }
+.reorder-badge-amber { background: #d97706; }
+.reorder-badge-plum { background: #7c3aed; }
 
 .reorder-body {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 .reorder-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  color: #17191c;
+  line-height: 1.35;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .reorder-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
   font-size: 12px;
-  color: var(--color-muted);
+  font-weight: 400;
+  color: #7c7970;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-variant-numeric: tabular-nums;
 }
-.reorder-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
-  background: var(--color-track);
-  color: var(--color-ink-2);
-}
-.reorder-pill-score {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-}
-.reorder-arrows {
+.reorder-right {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
 }
+.reorder-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.22;
+  transition: opacity 150ms ease;
+}
+.reorder-card:hover .reorder-arrows,
+.reorder-card:focus-within .reorder-arrows {
+  opacity: 1;
+}
 .reorder-arrow-btn {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 6px;
-  border: 1px solid var(--color-hairline);
-  background: var(--color-surface);
-  color: var(--color-ink-2);
+  border: none;
+  background: transparent;
+  color: #64625b;
   display: inline-grid;
   place-items: center;
   cursor: pointer;
-  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+  transition: background-color 140ms ease, color 140ms ease;
 }
 .reorder-arrow-btn:hover:not(:disabled) {
-  border-color: var(--color-primary);
-  background: var(--color-primary-soft);
+  background: rgba(15, 118, 110, 0.09);
   color: var(--color-primary);
 }
 .reorder-arrow-btn:disabled {
-  opacity: 0.34;
+  opacity: 0.25;
   cursor: not-allowed;
+}
+.reorder-grip {
+  width: 26px;
+  height: 32px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #aba89e;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.reorder-card:hover .reorder-grip,
+.reorder-grip:hover {
+  color: #4b4943;
 }
 
 /* =========================================================
@@ -2962,9 +3151,9 @@ math[display="block"] {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 18px;
-  background: var(--color-surface-subtle);
-  border-bottom: 1px solid var(--color-hairline);
+  padding: 12px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid #f0efea;
   flex-wrap: wrap;
 }
 .matrix-kpi-strip {
@@ -3022,8 +3211,10 @@ math[display="block"] {
 .matrix-table-wrap {
   flex: 1;
   overflow: auto;
-  padding: 0 18px 14px;
+  padding: 0 22px 14px;
   background: var(--color-surface);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.16) transparent;
 }
 .matrix-table {
   width: 100%;
@@ -3308,13 +3499,35 @@ math[display="block"] {
   display: block;
 }
 
-/* Responsive Breakpoints (1220px / 900px / 480px) */
+/* Responsive Breakpoints (1220px Narrow Split-Pane / 900px Mobile / 420px) */
 @media (max-width: 1220px) {
+  .workspace {
+    grid-template-columns: 268px minmax(0, 1fr);
+  }
+  .workspace.sidebar-collapsed {
+    grid-template-columns: 0px minmax(0, 1fr);
+  }
+  .sidebar {
+    width: 268px;
+  }
+  .inspector-top {
+    padding: 12px 12px 10px;
+  }
+  .inspector-tabs {
+    margin: 2px 12px 0;
+  }
+  .inspector-scroll {
+    padding: 14px 12px 20px;
+  }
+  .style-thumb {
+    width: 74px;
+    height: 46px;
+  }
   .topbar-doc-title {
-    max-width: 140px;
+    max-width: 132px;
   }
   .cmdk-trigger-btn {
-    width: 196px;
+    width: 172px;
   }
   .dock-meta {
     display: none;
@@ -3341,6 +3554,7 @@ math[display="block"] {
   .topbar-vsep,
   .topbar-doc-title,
   .sample-badge,
+  .btn-sidebar-toggle,
   .topbar-actions .desktop-only,
   .btn.mobile-menu-btn,
   .mobile-quick-bar {
@@ -3620,6 +3834,9 @@ math[display="block"] {
   <!-- Flagship Single-Layer Frosted Topbar (58px Apple / Linear) -->
   <header class="topbar">
     <div class="topbar-left">
+      <button type="button" class="btn-sidebar-toggle desktop-only" id="btn-toggle-sidebar" aria-label="收起左侧栏" aria-expanded="true" title="收起 / 展开左侧栏">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+      </button>
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><rect width="256" height="256" rx="56" fill="#0F766E"/><rect x="44" y="56" width="76" height="144" rx="14" fill="#FFFFFF"/><rect x="136" y="56" width="76" height="144" rx="14" fill="#FFFFFF"/><rect x="58" y="76" width="48" height="14" rx="7" fill="#0F766E"/><rect x="58" y="106" width="38" height="12" rx="6" fill="#0F766E"/><rect x="58" y="132" width="48" height="12" rx="6" fill="#0F766E"/><rect x="58" y="158" width="32" height="12" rx="6" fill="#0F766E"/><rect x="150" y="76" width="48" height="48" rx="12" fill="#F59E0B"/><rect x="150" y="140" width="48" height="12" rx="6" fill="#0F766E"/><rect x="150" y="164" width="32" height="12" rx="6" fill="#0F766E"/></svg>
@@ -3666,6 +3883,7 @@ math[display="block"] {
             <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             导出纯净网页（发群查看）
           </button>
+          <div class="menu-divider" role="separator"></div>
           <button type="button" class="menu-item-btn" id="btn-share-guide" role="menuitem">
             <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             分享给同事 / 微信转发说明
@@ -3992,93 +4210,101 @@ math[display="block"] {
             </button>
           </div>
 
-          <!-- Direct Open Header & Date/OTP Settings (Zero Buried Accordions) -->
-          <div class="adv-meta-card">
-            <div class="adv-meta-group">
-              <div class="adv-meta-head">
-                <span class="adv-meta-label">考试日期（同步卷头学期）</span>
-                <button type="button" class="btn-link-muted" id="btn-sync-exam-date">同步副标题</button>
+          <!-- Low-Frequency Fine-Tuning Cleanly Folded (Auto-Opens for Chinese Paper / Tour Step 3) -->
+          <details class="layout-more-fold" id="adv-details">
+            <summary class="layout-more-summary">
+              <span>更多卷头、作文纸与水印设置</span>
+              <svg class="ico-sm chev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="layout-more-body">
+              <div class="adv-meta-card">
+                <div class="adv-meta-group">
+                  <div class="adv-meta-head">
+                    <span class="adv-meta-label">考试日期（同步卷头学期）</span>
+                    <button type="button" class="btn-link-muted" id="btn-sync-exam-date">同步副标题</button>
+                  </div>
+                  <div class="adv-meta-row">
+                    <div id="adv-date-badge"></div>
+                  </div>
+                </div>
+                <div class="adv-meta-group">
+                  <div class="adv-meta-head">
+                    <span class="adv-meta-label">试卷编号（印于首页右上角）</span>
+                    <button type="button" class="btn-link-muted" id="btn-clear-paper-code">清除</button>
+                  </div>
+                  <div class="adv-otp-wrap">
+                    <div id="adv-paper-code-otp"></div>
+                  </div>
+                </div>
               </div>
-              <div class="adv-meta-row">
-                <div id="adv-date-badge"></div>
-              </div>
-            </div>
-            <div class="adv-meta-group">
-              <div class="adv-meta-head">
-                <span class="adv-meta-label">试卷编号（印于首页右上角）</span>
-                <button type="button" class="btn-link-muted" id="btn-clear-paper-code">清除</button>
-              </div>
-              <div class="adv-otp-wrap">
-                <div id="adv-paper-code-otp"></div>
-              </div>
-            </div>
-          </div>
 
-          <div class="layout-group-card">
-            <div class="adv-select-row">
-              <label for="sel-comp-grid">语文作文方格纸</label>
-              <select class="adv-select" id="sel-comp-grid">
-                <option value="0" selected>无</option>
-                <option value="400">400 字方格纸</option>
-                <option value="600">600 字方格纸</option>
-                <option value="800">800 字方格纸</option>
-              </select>
-            </div>
-            <div class="adv-select-row">
-              <label for="sel-watermark">卷面水印 / AB卷</label>
-              <select class="adv-select" id="sel-watermark">
-                <option value="" selected>无水印</option>
-                <option value="A 卷">A 卷</option>
-                <option value="B 卷">B 卷</option>
-                <option value="内部教研用卷">内部教研用卷</option>
-                <option value="绝密 · 启用前">绝密 · 启用前</option>
-              </select>
-            </div>
-            <div class="adv-select-row">
-              <label for="sel-img-scale">插图显示大小</label>
-              <select class="adv-select" id="sel-img-scale">
-                <option value="0.8">偏小（省空间）</option>
-                <option value="1" selected>标准（推荐）</option>
-                <option value="1.25">偏大（更清晰）</option>
-              </select>
-            </div>
-          </div>
+              <div class="layout-group-card">
+                <div class="adv-select-row">
+                  <label for="sel-comp-grid">语文作文方格纸</label>
+                  <select class="adv-select" id="sel-comp-grid">
+                    <option value="0" selected>无</option>
+                    <option value="400">400 字方格纸</option>
+                    <option value="600">600 字方格纸</option>
+                    <option value="800">800 字方格纸</option>
+                  </select>
+                </div>
+                <div class="adv-select-row">
+                  <label for="sel-watermark">卷面水印 / AB卷</label>
+                  <select class="adv-select" id="sel-watermark">
+                    <option value="" selected>无水印</option>
+                    <option value="A 卷">A 卷</option>
+                    <option value="B 卷">B 卷</option>
+                    <option value="内部教研用卷">内部教研用卷</option>
+                    <option value="绝密 · 启用前">绝密 · 启用前</option>
+                  </select>
+                </div>
+                <div class="adv-select-row">
+                  <label for="sel-img-scale">插图显示大小</label>
+                  <select class="adv-select" id="sel-img-scale">
+                    <option value="0.8">偏小（省空间）</option>
+                    <option value="1" selected>标准（推荐）</option>
+                    <option value="1.25">偏大（更清晰）</option>
+                  </select>
+                </div>
+              </div>
 
-          <div class="layout-group-card">
-            <div class="adv-spec-note" id="adv-paper-spec">当前纸张规格：JIS-B4（364×257 mm · 双栏）</div>
-            <div class="slider-field">
-              <div class="slider-meta">
-                <label for="slider-font-size">正文字号</label>
-                <span class="slider-val" id="val-font">五号偏大 (11.5pt)</span>
+              <div class="layout-group-card">
+                <div class="adv-spec-note" id="adv-paper-spec">当前纸张规格：JIS-B4（364×257 mm · 双栏）</div>
+                <div class="slider-field">
+                  <div class="slider-meta">
+                    <label for="slider-font-size">正文字号</label>
+                    <span class="slider-val" id="val-font">五号偏大 (11.5pt)</span>
+                  </div>
+                  <input type="range" id="slider-font-size" min="9.5" max="13.0" step="0.1" value="11.5" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-meta">
+                    <label for="slider-leading">行距舒朗度</label>
+                    <span class="slider-val" id="val-leading">行距：舒朗</span>
+                  </div>
+                  <input type="range" id="slider-leading" min="0.65" max="1.15" step="0.02" value="0.88" />
+                </div>
+                <div class="slider-field" id="gutter-field">
+                  <div class="slider-meta">
+                    <label for="slider-gutter">双栏中缝间距</label>
+                    <span class="slider-val" id="val-gutter">22 毫米</span>
+                  </div>
+                  <input type="range" id="slider-gutter" min="12" max="30" step="1" value="22" />
+                </div>
+                <div class="toggle-grid">
+                  <label class="toggle"><input type="checkbox" id="opt-student-bar" /><span>考生信息栏</span></label>
+                  <label class="toggle"><input type="checkbox" id="opt-seal-line" /><span>装订密封线</span></label>
+                  <label class="toggle"><input type="checkbox" id="opt-top-rule" checked /><span>首页顶部横线</span></label>
+                  <label class="toggle"><input type="checkbox" id="opt-score-table" checked /><span>四列得分表</span></label>
+                  <label class="toggle"><input type="checkbox" id="opt-footer" checked /><span>底部页码</span></label>
+                  <label class="toggle"><input type="checkbox" id="opt-part-break" checked /><span>大板块自动分栏</span></label>
+                  <label class="toggle span-2"><input type="checkbox" id="opt-section-bold" /><span>大题标题黑体加粗</span></label>
+                  <label class="toggle span-2"><input type="checkbox" id="opt-answer-sheet" /><span>末尾附带配套答题卡（随 PDF / Word 导出）</span></label>
+                  <label class="toggle span-2"><input type="checkbox" id="opt-autofix" checked /><span>导入时自动修复残缺括号、重号与误拆</span></label>
+                </div>
               </div>
-              <input type="range" id="slider-font-size" min="9.5" max="13.0" step="0.1" value="11.5" />
             </div>
-            <div class="slider-field">
-              <div class="slider-meta">
-                <label for="slider-leading">行距舒朗度</label>
-                <span class="slider-val" id="val-leading">行距：舒朗</span>
-              </div>
-              <input type="range" id="slider-leading" min="0.65" max="1.15" step="0.02" value="0.88" />
-            </div>
-            <div class="slider-field" id="gutter-field">
-              <div class="slider-meta">
-                <label for="slider-gutter">双栏中缝间距</label>
-                <span class="slider-val" id="val-gutter">22 毫米</span>
-              </div>
-              <input type="range" id="slider-gutter" min="12" max="30" step="1" value="22" />
-            </div>
-            <div class="toggle-grid">
-              <label class="toggle"><input type="checkbox" id="opt-student-bar" /><span>考生信息栏</span></label>
-              <label class="toggle"><input type="checkbox" id="opt-seal-line" /><span>装订密封线</span></label>
-              <label class="toggle"><input type="checkbox" id="opt-top-rule" checked /><span>首页顶部横线</span></label>
-              <label class="toggle"><input type="checkbox" id="opt-score-table" checked /><span>四列得分表</span></label>
-              <label class="toggle"><input type="checkbox" id="opt-footer" checked /><span>底部页码</span></label>
-              <label class="toggle"><input type="checkbox" id="opt-part-break" checked /><span>大板块自动分栏</span></label>
-              <label class="toggle span-2"><input type="checkbox" id="opt-section-bold" /><span>大题标题黑体加粗</span></label>
-              <label class="toggle span-2"><input type="checkbox" id="opt-answer-sheet" /><span>末尾附带配套答题卡（随 PDF / Word 导出）</span></label>
-              <label class="toggle span-2"><input type="checkbox" id="opt-autofix" checked /><span>导入时自动修复残缺括号、重号与误拆</span></label>
-            </div>
-          </div>
+          </details>
         </section>
 
         <!-- TAB 3: 体检 (Full-Height Expert Exam Audit Radar + One-Click Fix) -->
@@ -4276,7 +4502,7 @@ math[display="block"] {
           </button>
         </div>
         <div class="print-tip-bar">
-          打印设置：勾选「背景图形」、取消「页眉和页脚」、边距选「无」或「默认」。
+          打印窗口里将「目标打印机」选为「另存为 PDF」，即可弹出窗口自选任意保存位置（建议勾选「背景图形」、取消「页眉和页脚」）。
         </div>
       </div>
       <div class="modal-foot">
@@ -4396,26 +4622,25 @@ math[display="block"] {
   <div class="modal-backdrop qj-modal-backdrop" id="reorder-modal" role="dialog" aria-modal="true" aria-labelledby="reorder-modal-title">
     <div class="modal-card reorder-modal-card">
       <div class="modal-head">
-        <div class="modal-title" id="reorder-modal-title">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
-          调整大题顺序
+        <div class="reorder-head-left">
+          <span class="modal-title" id="reorder-modal-title">调整大题顺序</span>
+          <span class="reorder-count-sub" id="reorder-count-label">共 0 题</span>
         </div>
-        <button type="button" class="btn-icon" id="btn-close-reorder" aria-label="关闭调题序面板">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div class="reorder-toolbar">
-        <span class="reorder-tip">拖动左侧圆点把手，或点击右侧 ↑ ↓ 按钮移动大题</span>
-        <label class="toggle">
-          <input type="checkbox" id="opt-reorder-renumber" checked />
-          <span>自动顺延题号（一、二、三…）</span>
-        </label>
+        <div class="reorder-head-right">
+          <label class="reorder-renumber-toggle">
+            <input type="checkbox" id="opt-reorder-renumber" checked />
+            <span>自动顺延题号</span>
+          </label>
+          <button type="button" class="btn-modal-close" id="btn-close-reorder" aria-label="关闭调题序面板">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
       </div>
       <div class="reorder-list-wrap">
         <div class="reorder-card-list" id="dnd-section-list"></div>
       </div>
       <div class="modal-foot">
-        <span class="paste-hint">重排后会立即同步预览、分页与 Word 导出，支持随时撤销</span>
+        <span class="paste-hint">拖动右侧把手或点箭头调整，随时可撤销</span>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn btn-outline btn-sm" id="btn-reorder-undo" style="display:none;">撤销上次重排</button>
           <button type="button" class="btn btn-primary btn-sm" id="btn-done-reorder">完成</button>
@@ -5251,6 +5476,35 @@ math[display="block"] {
       if (a.parentNode) a.parentNode.removeChild(a);
       URL.revokeObjectURL(url);
     }, 30000);
+  }
+
+  async function saveBlobWithPicker(content, filename, mimeType, pickerTypes) {
+    const part = content instanceof Uint8Array
+      ? content
+      : (content instanceof ArrayBuffer ? new Uint8Array(content) : content);
+    const blob = part instanceof Blob ? part : new Blob([part], { type: mimeType });
+
+    if (typeof window.showSaveFilePicker === "function") {
+      try {
+        const opts = { suggestedName: filename };
+        if (Array.isArray(pickerTypes) && pickerTypes.length > 0) {
+          opts.types = pickerTypes;
+        }
+        const handle = await window.showSaveFilePicker(opts);
+        const writable = await handle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        return { status: "saved_picker", name: handle.name || filename };
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          return { status: "cancelled", name: filename };
+        }
+        // Fallback smoothly if blocked by file:// origin or embedded iframe sandbox
+      }
+    }
+
+    downloadBlob(blob, filename, mimeType);
+    return { status: "fallback_download", name: filename };
   }
 
   /* =========================================================
@@ -8528,29 +8782,43 @@ math[display="block"] {
     return '<section class="paper-sheet sheet-a4 answer-sheet-page">' + chunks.join("") + "</section>";
   }
 
+  function isChineseSubjectExam(doc) {
+    const text = String((doc && doc.title) || "") + " " + String((doc && doc.subtitle) || "");
+    return /语文|作文|阅读与写作|现代文|古诗|习作/.test(text);
+  }
+
   function renderCompositionGridHtml(doc, totalChars) {
     const count = parseInt(totalChars, 10) || 0;
     if (count <= 0) return "";
     const colsPerRow = 20;
     const totalRows = Math.ceil(count / colsPerRow);
-    // 400 -> 1 page (20 rows), 600 -> 1 page (30 rows), 800 -> 2 pages (20+20 rows)
-    const rowsPerPage = count === 800 ? 20 : totalRows;
+    // Max 20 rows (400 chars) per A4 portrait page so every cell stays a true ~8.5mm x 8.5mm square
+    const rowsPerPage = 20;
     const sheets = [];
     let rowIdx = 0;
     let pageIdx = 0;
     const pageTotal = Math.ceil(totalRows / rowsPerPage);
+    const baseTitle = isChineseSubjectExam(doc)
+      ? (escapeHtml(doc.title) + " · 作文答题纸")
+      : ("语文作文方格纸（" + count + " 字）");
 
     while (rowIdx < totalRows) {
       pageIdx++;
       const endRow = Math.min(totalRows, rowIdx + rowsPerPage);
       const chunks = [];
-      chunks.push('<div class="top-rule"></div>');
       chunks.push(
-        '<h2 class="comp-grid-title">' + escapeHtml(doc.title || "试卷") +
-        " · 语文作文方格纸（" + count + " 字" + (pageTotal > 1 ? (" · 第 " + pageIdx + "/" + pageTotal + " 页") : "") + "）</h2>"
+        '<h2 class="comp-grid-title">' + baseTitle +
+        (pageTotal > 1 ? ("（第 " + pageIdx + "/" + pageTotal + " 页）") : "") + "</h2>"
       );
       if (pageIdx === 1) {
-        chunks.push('<div class="comp-grid-sub">每行 20 格 · 标点占一格 · 书写工整清晰</div>');
+        chunks.push(
+          '<div class="comp-grid-meta-row">' +
+          '<span class="comp-grid-topic-wrap">题目：<span class="comp-grid-topic-line"></span></span>' +
+          '<span class="comp-grid-sub">每行 20 格 · 标点占一格</span>' +
+          "</div>"
+        );
+      } else {
+        chunks.push('<div class="comp-grid-meta-row" style="justify-content:flex-end;"><span class="comp-grid-sub">接上页 · 每行 20 格</span></div>');
       }
       const gridRows = [];
       for (let r = rowIdx; r < endRow; r++) {
@@ -8558,12 +8826,13 @@ math[display="block"] {
         for (let c = 0; c < colsPerRow; c++) cells += '<span class="comp-grid-cell"></span>';
         gridRows.push('<div class="comp-grid-row">' + cells + "</div>");
         const charNum = (r + 1) * colsPerRow;
-        if (charNum % 100 === 0 || charNum === count) {
-          gridRows.push('<div class="comp-grid-ruler">' + charNum + " 字</div>");
-        }
+        const markHtml = (charNum % 100 === 0 || charNum === count)
+          ? ('<span class="comp-grid-mark">&#9650; ' + charNum + "字</span>")
+          : "";
+        gridRows.push('<div class="comp-grid-track">' + markHtml + "</div>");
       }
-      chunks.push('<div class="comp-grid-wrap">' + gridRows.join("") + "</div>");
-      chunks.push('<div class="page-footer">作文方格纸 · 共 ' + count + " 格</div>");
+      chunks.push('<div class="comp-grid-frame"><div class="comp-grid-wrap">' + gridRows.join("") + "</div></div>");
+      chunks.push('<div class="page-footer">语文作文方格纸 · 第 ' + pageIdx + " 页 共 " + pageTotal + " 页（共 " + count + " 字）</div>");
       sheets.push('<section class="paper-sheet sheet-a4 composition-grid-page">' + chunks.join("") + "</section>");
       rowIdx = endRow;
     }
@@ -9899,42 +10168,109 @@ math[display="block"] {
       "</w:sectPr>";
 
     if (compGridCount > 0) {
-      // Close main exam section and open an independent A4 portrait section for Chinese composition grid
+      // Close main exam section and open an independent A4 portrait section for authentic Chinese composition grid
       bodyParts.push("<w:p><w:pPr>" + finalSectPr + "</w:pPr></w:p>");
       const totalRows = Math.ceil(compGridCount / 20);
-      const cellW = Math.floor(a4ContentW / 20);
-      const gridColWs = [];
-      for (let c = 0; c < 20; c++) gridColWs.push(cellW);
+      const rowsPerPage = 20;
+      const totalGridPages = Math.ceil(totalRows / rowsPerPage);
+      const cellW = 476; // 20 * 476 = 9520 DXA (~168mm), paired with exact 476 DXA row height = true 1:1 square
+      const totalTblW = cellW * 20;
+      const gridColsXml = "<w:tblGrid>" + Array(20).fill('<w:gridCol w:w="' + cellW + '"/>').join("") + "</w:tblGrid>";
+      const compHeadingText = isChineseSubjectExam(doc)
+        ? ((doc.title || "试卷") + " · 作文答题纸")
+        : ("语文作文方格纸（" + compGridCount + " 字）");
 
-      bodyParts.push(makeParagraph("", { bottomBorder: 12, before: 0, after: 60, line: 80 }));
-      bodyParts.push(makeParagraph(
-        makeTextRun((doc.title || "试卷") + " · 语文作文方格纸（" + compGridCount + " 字）", { eastAsia: "黑体", bold: true, sz: 30 }),
-        { align: "center", before: 0, after: 40, line: 260 }
-      ));
-      bodyParts.push(makeParagraph(
-        makeTextRun("每行 20 格 · 标点占一格 · 书写工整清晰", { color: "475569", sz: 18 }),
-        { align: "center", before: 0, after: 80, line: 220 }
-      ));
+      const compTblPr =
+        "<w:tblPr>" +
+        '<w:tblW w:w="' + totalTblW + '" w:type="dxa"/>' +
+        '<w:jc w:val="center"/>' +
+        "<w:tblBorders>" +
+        '<w:top w:val="single" w:sz="12" w:space="0" w:color="1E293B"/>' +
+        '<w:left w:val="single" w:sz="12" w:space="0" w:color="1E293B"/>' +
+        '<w:bottom w:val="single" w:sz="12" w:space="0" w:color="1E293B"/>' +
+        '<w:right w:val="single" w:sz="12" w:space="0" w:color="1E293B"/>' +
+        '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="334155"/>' +
+        '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="475569"/>' +
+        "</w:tblBorders>" +
+        '<w:tblLayout w:type="fixed"/>' +
+        "<w:tblCellMar>" +
+        '<w:top w:w="0" w:type="dxa"/><w:left w:w="20" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="40" w:type="dxa"/>' +
+        "</w:tblCellMar>" +
+        "</w:tblPr>";
 
-      const emptyCells = [];
-      for (let c = 0; c < 20; c++) emptyCells.push({ runsXml: "" });
+      const squareRowCellsXml = Array.from({ length: 20 }, function (_, ci) {
+        const leftSz = ci === 0 ? 10 : 4;
+        const rightSz = ci === 19 ? 10 : 4;
+        const leftCol = ci === 0 ? "1E293B" : "475569";
+        const rightCol = ci === 19 ? "1E293B" : "475569";
+        return (
+          '<w:tc><w:tcPr><w:tcW w:w="' + cellW + '" w:type="dxa"/>' +
+          '<w:tcBorders>' +
+          '<w:top w:val="single" w:sz="4" w:space="0" w:color="334155"/>' +
+          '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="334155"/>' +
+          '<w:left w:val="single" w:sz="' + leftSz + '" w:space="0" w:color="' + leftCol + '"/>' +
+          '<w:right w:val="single" w:sz="' + rightSz + '" w:space="0" w:color="' + rightCol + '"/>' +
+          '</w:tcBorders></w:tcPr>' +
+          makeParagraph("", { before: 0, after: 0, line: 200 }) + "</w:tc>"
+        );
+      }).join("");
 
-      const gridRowHeight = compGridCount === 600 ? 350 : 410;
-      let blockRows = [];
-      for (let r = 0; r < totalRows; r++) {
-        blockRows.push({ height: gridRowHeight, cells: emptyCells });
-        const charNum = (r + 1) * 20;
-        if (charNum % 100 === 0 || charNum === compGridCount) {
-          bodyParts.push(makeTable(blockRows, gridColWs, { align: "center", borders: "grid", borderSz: 4, cellPadY: 10, cellPadX: 10 }));
-          bodyParts.push(makeParagraph(
-            makeTextRun(charNum + " 字", { color: "475569", sz: 16 }),
-            { align: "right", before: 15, after: 35, line: 180 }
-          ));
-          blockRows = [];
-        }
+      function buildCompSpacerRow(labelText) {
+        const labelRuns = labelText
+          ? makeTextRun(labelText, { color: "475569", sz: 14 })
+          : "";
+        return (
+          '<w:tr><w:trPr><w:trHeight w:val="140" w:hRule="exact"/><w:cantSplit/></w:trPr>' +
+          '<w:tc><w:tcPr><w:tcW w:w="' + totalTblW + '" w:type="dxa"/><w:gridSpan w:val="20"/>' +
+          '<w:tcBorders>' +
+          '<w:top w:val="single" w:sz="4" w:space="0" w:color="334155"/>' +
+          '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="334155"/>' +
+          '<w:left w:val="single" w:sz="10" w:space="0" w:color="1E293B"/>' +
+          '<w:right w:val="single" w:sz="10" w:space="0" w:color="1E293B"/>' +
+          '</w:tcBorders><w:vAlign w:val="center"/></w:tcPr>' +
+          makeParagraph(labelRuns, { align: "right", before: 0, after: 0, line: 120 }) +
+          "</w:tc></w:tr>"
+        );
       }
-      if (blockRows.length > 0) {
-        bodyParts.push(makeTable(blockRows, gridColWs, { align: "center", borders: "grid", borderSz: 4, cellPadY: 10, cellPadX: 10 }));
+
+      for (let pg = 0; pg < totalGridPages; pg++) {
+        if (pg > 0) {
+          bodyParts.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+        }
+        const pgSuffix = totalGridPages > 1 ? ("（第 " + (pg + 1) + "/" + totalGridPages + " 页）") : "";
+        bodyParts.push(makeParagraph(
+          makeTextRun(compHeadingText + pgSuffix, { eastAsia: "黑体", bold: true, sz: 28 }),
+          { align: "center", before: 0, after: 40, line: 240 }
+        ));
+        if (pg === 0) {
+          bodyParts.push(makeParagraph(
+            makeTextRun("题目：______________________________", { eastAsia: "宋体", bold: true, sz: 20 }) +
+            makeTextRun("     每行 20 格 · 标点占一格", { color: "64748B", sz: 17 }),
+            { align: "center", before: 0, after: 80, line: 220 }
+          ));
+        } else {
+          bodyParts.push(makeParagraph(
+            makeTextRun("接上页 · 每行 20 格 · 标点占一格", { color: "64748B", sz: 17 }),
+            { align: "right", before: 0, after: 60, line: 200 }
+          ));
+        }
+
+        const startR = pg * rowsPerPage;
+        const endR = Math.min(totalRows, startR + rowsPerPage);
+        const tblRowsXml = [];
+        for (let r = startR; r < endR; r++) {
+          tblRowsXml.push(
+            '<w:tr><w:trPr><w:trHeight w:val="476" w:hRule="exact"/><w:cantSplit/></w:trPr>' +
+            squareRowCellsXml + "</w:tr>"
+          );
+          const charNum = (r + 1) * 20;
+          const isMark = (charNum % 100 === 0 || charNum === compGridCount);
+          const isLastRowOfPage = (r === endR - 1);
+          if (!isLastRowOfPage || isMark) {
+            tblRowsXml.push(buildCompSpacerRow(isMark ? ("\u25B2 " + charNum + "字") : ""));
+          }
+        }
+        bodyParts.push("<w:tbl>" + compTblPr + gridColsXml + tblRowsXml.join("") + "</w:tbl>");
       }
       finalSectPr = a4PortraitSectPr;
     }
@@ -10235,12 +10571,19 @@ math[display="block"] {
       ".exam-data-table { width: 100%; border-collapse: collapse; margin: 6px 0 9px; font-size: 0.91em; line-height: 1.45; break-inside: avoid; }",
       ".exam-data-table th, .exam-data-table td { border: 1px solid #000; padding: 4px 6px; text-align: center; vertical-align: middle; }",
       ".exam-data-table th { font-weight: 700; background: #f8fafc; }",
-      ".comp-grid-title { font-family: 'Times New Roman', SimHei, sans-serif; font-size: 15.5pt; font-weight: 700; text-align: center; margin: 0 0 6px; }",
-      ".comp-grid-sub { text-align: center; font-size: 9.5pt; color: #334155; margin: 0 0 10px; }",
-      ".comp-grid-wrap { flex: 1; display: flex; flex-direction: column; gap: 3px; }",
-      ".comp-grid-row { display: grid; grid-template-columns: repeat(20, 1fr); border-left: 1px solid #1e293b; border-top: 1px solid #1e293b; }",
-      ".comp-grid-cell { aspect-ratio: 1 / 1; border-right: 1px solid #1e293b; border-bottom: 1px solid #1e293b; }",
-      ".comp-grid-ruler { text-align: right; font-size: 8.5pt; color: #475569; line-height: 1.15; margin-top: -1px; margin-bottom: 2px; }",
+      ".composition-grid-page { padding: 14mm 16mm 12mm !important; }",
+      ".comp-grid-title { font-family: 'Times New Roman', SimHei, sans-serif; font-size: 15pt; font-weight: 700; text-align: center; margin: 0 0 8px; letter-spacing: 0.04em; }",
+      ".comp-grid-meta-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 8px; font-size: 10pt; color: #1e293b; }",
+      ".comp-grid-topic-wrap { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 4px; font-weight: 600; }",
+      ".comp-grid-topic-line { display: inline-block; width: 240px; border-bottom: 1px solid #1e293b; height: 14px; }",
+      ".comp-grid-sub { font-size: 8.5pt; color: #64748b; white-space: nowrap; }",
+      ".comp-grid-frame { border: 1.5px solid #1e293b; padding: 6px 6px 3px; background: #fff; }",
+      ".comp-grid-wrap { display: flex; flex-direction: column; }",
+      ".comp-grid-row { display: grid; grid-template-columns: repeat(20, 1fr); border: 1px solid #334155; background: #fff; }",
+      ".comp-grid-cell { aspect-ratio: 1 / 1; border-right: 1px solid #475569; box-sizing: border-box; }",
+      ".comp-grid-cell:last-child { border-right: none; }",
+      ".comp-grid-track { height: 9.5px; display: flex; align-items: center; justify-content: flex-end; padding: 0 2px; }",
+      ".comp-grid-mark { font-size: 7.5pt; font-weight: 600; color: #475569; line-height: 1; }",
       ".paper-watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; overflow: hidden; z-index: 2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }",
       ".paper-watermark span { font-family: SimHei, sans-serif; font-size: 56pt; font-weight: 700; letter-spacing: 0.25em; color: rgba(15,23,42,0.055); transform: rotate(-28deg); white-space: nowrap; }",
       ".orig-pair { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; white-space: nowrap; }",
@@ -11289,6 +11632,10 @@ math[display="block"] {
     state.activeStep = 1;
     renderAll();
     fitPreviewToWidth();
+    const advFold = document.getElementById("adv-details");
+    if (advFold && state.style.composition_grid > 0) {
+      advFold.open = true;
+    }
     const diagDetails = document.getElementById("diag-details");
     if (diagDetails && id === "sample_stem_science") {
       diagDetails.open = true;
@@ -11429,11 +11776,13 @@ math[display="block"] {
   }
 
   function badgeColorForSection(sec, idx) {
-    const t = String((sec && sec.title) || "") + " " + String((sec && sec.kind) || "");
-    if (/作文|写作|书面表达|writing/.test(t)) return "reorder-badge-rose";
-    if (/阅读|对话|完形|reading|dialogue|cloze/.test(t)) return "reorder-badge-indigo";
-    if (/填空|计算|实验|解答|fill|grid/.test(t)) return "reorder-badge-amber";
-    const cycle = ["reorder-badge-emerald", "reorder-badge-amber", "reorder-badge-indigo", "reorder-badge-rose"];
+    const cycle = [
+      "reorder-badge-emerald",
+      "reorder-badge-terracotta",
+      "reorder-badge-blue",
+      "reorder-badge-amber",
+      "reorder-badge-plum"
+    ];
     return cycle[idx % cycle.length];
   }
 
@@ -11508,6 +11857,8 @@ math[display="block"] {
     }
 
     const flat = flattenExamSections(state.doc);
+    const countLabel = document.getElementById("reorder-count-label");
+    if (countLabel) countLabel.textContent = "共 " + flat.length + " 题";
     if (flat.length === 0) {
       listEl.innerHTML = '<div class="diag-empty">当前试卷暂无可排序的大题。</div>';
       return;
@@ -11516,24 +11867,28 @@ math[display="block"] {
     const showPartTag = (state.doc.parts || []).length > 1;
     listEl.innerHTML = flat.map(function (row, idx) {
       const badgeCls = badgeColorForSection(row.sec, idx);
-      const scoreBadge = row.score > 0 ? ('<span class="reorder-pill reorder-pill-score">' + formatScoreNum(row.score) + " 分</span>") : "";
-      const partBadge = showPartTag ? ('<span class="reorder-pill">' + escapeHtml(row.partTitle) + "</span>") : "";
-      const itemPillLabel = row.itemCount > 0
+      const itemLabel = row.itemCount > 0
         ? (row.itemCount + " 小题")
         : ((row.sec && row.sec.passages && row.sec.passages.length) ? "图文 / 短文题" : "综合题");
+      const metaParts = [];
+      if (showPartTag && row.partTitle) metaParts.push(row.partTitle);
+      metaParts.push(itemLabel);
+      if (row.score > 0) metaParts.push(formatScoreNum(row.score) + " 分");
       return [
         '<div class="reorder-card" data-dnd-item="true" data-dnd-id="' + escapeHtml(row.uid) + '" data-flat-idx="' + idx + '" tabindex="0">',
-        '  <span class="reorder-grip" data-dnd-handle="true" aria-label="拖动排序把手" title="按住上下拖动">',
-        '    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
-        "  </span>",
         '  <span class="reorder-badge ' + badgeCls + '">' + escapeHtml(row.cnNum) + "</span>",
         '  <div class="reorder-body">',
         '    <div class="reorder-title">' + escapeHtml(row.title) + "</div>",
-        '    <div class="reorder-meta">' + partBadge + '<span class="reorder-pill">' + itemPillLabel + "</span>" + scoreBadge + "</div>",
+        '    <div class="reorder-meta">' + escapeHtml(metaParts.join(" · ")) + "</div>",
         "  </div>",
-        '  <div class="reorder-arrows">',
-        '    <button type="button" class="reorder-arrow-btn" data-move-dir="-1" data-move-idx="' + idx + '" aria-label="上移此大题"' + (idx === 0 ? " disabled" : "") + '><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>',
-        '    <button type="button" class="reorder-arrow-btn" data-move-dir="1" data-move-idx="' + idx + '" aria-label="下移此大题"' + (idx === flat.length - 1 ? " disabled" : "") + '><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>',
+        '  <div class="reorder-right">',
+        '    <div class="reorder-arrows">',
+        '      <button type="button" class="reorder-arrow-btn" data-move-dir="-1" data-move-idx="' + idx + '" aria-label="上移此大题"' + (idx === 0 ? " disabled" : "") + '><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>',
+        '      <button type="button" class="reorder-arrow-btn" data-move-dir="1" data-move-idx="' + idx + '" aria-label="下移此大题"' + (idx === flat.length - 1 ? " disabled" : "") + '><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>',
+        "    </div>",
+        '    <span class="reorder-grip" data-dnd-handle="true" aria-label="拖动排序把手" title="按住上下拖动">',
+        '      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>',
+        "    </span>",
         "  </div>",
         "</div>"
       ].join("");
@@ -11940,6 +12295,20 @@ math[display="block"] {
       const el = document.getElementById(id);
       if (el) el.addEventListener("click", fn);
     }
+
+    // Desktop 1-Click Collapse/Expand Sidebar
+    onClick("btn-toggle-sidebar", function () {
+      const ws = document.querySelector(".workspace");
+      const btn = document.getElementById("btn-toggle-sidebar");
+      if (!ws) return;
+      const collapsed = ws.classList.toggle("sidebar-collapsed");
+      if (btn) {
+        btn.classList.toggle("is-collapsed", collapsed);
+        btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        btn.setAttribute("aria-label", collapsed ? "展开左侧栏" : "收起左侧栏");
+      }
+      setTimeout(function () { fitPreviewToWidth(); }, 220);
+    });
 
     // 3-Segment Inspector Tab Switcher
     document.querySelectorAll(".inspector-tab-btn[data-inspector-tab]").forEach(function (btn) {
@@ -12369,7 +12738,7 @@ math[display="block"] {
     document.getElementById("print-prep-modal").addEventListener("click", function (e) {
       if (e.target.id === "print-prep-modal") closeModal("print-prep-modal");
     });
-    function doExportWord() {
+    async function doExportWord() {
       closeAllPopovers();
       if (IS_WECHAT) {
         showWechatGuide("导出 Word (.docx)");
@@ -12380,19 +12749,34 @@ math[display="block"] {
       try {
         const docxBytes = buildDocxUint8Array(state.doc, state.style);
         const fname = sanitizeFilename(state.doc.title) + ".docx";
-        downloadBlob(
+        const res = await saveBlobWithPicker(
           docxBytes,
           fname,
-          "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          [{
+            description: "Word 文档 (.docx)",
+            accept: { "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"] }
+          }]
         );
+        if (res.status === "cancelled") {
+          showToast("已取消保存", { type: "info" });
+          return;
+        }
         const compN = parseInt(state.style.composition_grid, 10) || 0;
         const compNote = compN > 0 ? ("（含独立 A4 " + compN + " 字作文方格纸）") : "";
-        showToast("已导出标准 Word 文档 (.docx)：" + fname + compNote);
+        if (res.status === "saved_picker") {
+          showToast("已保存到您选择的位置：" + res.name + compNote, { type: "success" });
+        } else {
+          showToast("已保存到系统「下载」文件夹：" + res.name + compNote, {
+            type: "success",
+            description: "用 Edge/Chrome 打开线上网址可弹出「另存为」自选目录"
+          });
+        }
       } catch (err) {
-        showToast("导出 Word 失败：" + (err && err.message ? err.message : String(err)));
+        showToast("导出 Word 失败：" + (err && err.message ? err.message : String(err)), { type: "error" });
       }
     }
-    function doExportCleanHtml() {
+    async function doExportCleanHtml() {
       closeAllPopovers();
       if (IS_WECHAT) {
         showWechatGuide("保存独立网页 (.html)");
@@ -12400,18 +12784,50 @@ math[display="block"] {
       }
       const html = "\uFEFF" + buildCleanHtmlExport(state.doc, state.style);
       const fname = sanitizeFilename(state.doc.title) + ".html";
-      downloadBlob(html, fname, "text/html;charset=utf-8");
-      showToast("已导出纯净网页版：" + fname);
+      const res = await saveBlobWithPicker(
+        html,
+        fname,
+        "text/html;charset=utf-8",
+        [{ description: "纯净网页 (.html)", accept: { "text/html": [".html"] } }]
+      );
+      if (res.status === "cancelled") {
+        showToast("已取消保存", { type: "info" });
+        return;
+      }
+      if (res.status === "saved_picker") {
+        showToast("已保存到您选择的位置：" + res.name, { type: "success" });
+      } else {
+        showToast("已保存到系统「下载」文件夹：" + res.name, {
+          type: "success",
+          description: "用 Edge/Chrome 打开线上网址可弹出「另存为」自选目录"
+        });
+      }
     }
-    function doExportJson() {
+    async function doExportJson() {
       closeAllPopovers();
       if (IS_WECHAT) {
         showWechatGuide("保存备份文件 (.json)");
         return;
       }
       const fname = sanitizeFilename(state.doc.title) + "_备份.json";
-      downloadBlob(JSON.stringify(state.doc, null, 2), fname, "application/json;charset=utf-8");
-      showToast("已导出试卷备份文件：" + fname);
+      const res = await saveBlobWithPicker(
+        JSON.stringify(state.doc, null, 2),
+        fname,
+        "application/json;charset=utf-8",
+        [{ description: "青卷备份文件 (.json)", accept: { "application/json": [".json"] } }]
+      );
+      if (res.status === "cancelled") {
+        showToast("已取消保存", { type: "info" });
+        return;
+      }
+      if (res.status === "saved_picker") {
+        showToast("已保存到您选择的位置：" + res.name, { type: "success" });
+      } else {
+        showToast("已保存到系统「下载」文件夹：" + res.name, {
+          type: "success",
+          description: "用 Edge/Chrome 打开线上网址可弹出「另存为」自选目录"
+        });
+      }
     }
     function doToggleInlineEdit() {
       closeAllPopovers();
@@ -12603,6 +13019,8 @@ math[display="block"] {
       getTarget: function () { return document.querySelector(".inspector-scroll") || document.getElementById("panel-layout"); },
       onEnter: function () {
         switchInspectorTab("layout");
+        const advFold = document.getElementById("adv-details");
+        if (advFold) advFold.open = true;
       }
     },
     {
@@ -12788,6 +13206,7 @@ math[display="block"] {
   window.__examStudio = {
     getState: function () { return state; },
     getUiKitCtrl: function () { return uiKitCtrl; },
+    saveBlobWithPicker: saveBlobWithPicker,
     buildDocxUint8Array: buildDocxUint8Array,
     buildCleanHtmlExport: buildCleanHtmlExport,
     parseDocxArrayBuffer: parseDocxArrayBuffer,
