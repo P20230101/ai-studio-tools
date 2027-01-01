@@ -1,0 +1,19 @@
+{
+  "name": "青卷 · 通用智能出卷与教研工作台",
+  "short_name": "青卷",
+  "description": "通用智能出卷与教研工作台，支持离线使用与高清试卷导出",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0f766e",
+  "background_color": "#f8fafc",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
