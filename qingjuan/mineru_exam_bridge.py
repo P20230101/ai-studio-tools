@@ -242,28 +242,39 @@ def _build_color_ink_mask_cv2(bgr: "_np.ndarray") -> "_np.ndarray":
     hsv = _cv2.cvtColor(bgr, _cv2.COLOR_BGR2HSV)
     h_ch, s_ch, v_ch = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
 
-    # Absolute RGB chroma = max(B,G,R) - min(B,G,R).
-    # Crucial on warm/reddish/yellowed paper: dividing dark black printed text by a tinted
-    # background yields tiny chroma (<= 18) but artificially high HSV saturation (chroma/V).
-    # Requiring chroma >= 34 protects 100% of black printed text & its anti-aliased edges.
+    # Absolute RGB chroma = max(B,G,R) - min(B,G,R) + channel dominance.
+    # Crucial on real smartphone photos: dark/faded red gel pen has clear R dominance
+    # (R - max(G,B) >= 20) even when HSV saturation drops to ~28, while black printed text
+    # stays neutral (chroma <= 18) and is 100% protected.
+    b_ch = bgr[:, :, 0].astype(_np.int16)
+    g_ch = bgr[:, :, 1].astype(_np.int16)
+    r_ch = bgr[:, :, 2].astype(_np.int16)
     max_c = _np.max(bgr, axis=2).astype(_np.int16)
     min_c = _np.min(bgr, axis=2).astype(_np.int16)
     chroma = max_c - min_c
+    red_dom = r_ch - _np.maximum(g_ch, b_ch)
+    blue_dom = b_ch - _np.maximum(r_ch, g_ch)
 
-    # Red / pink / crimson correction ink (hue wraps at 0/179 in OpenCV)
-    red_mask = ((h_ch <= 14) | (h_ch >= 164)) & (s_ch >= 50) & (v_ch >= 55) & (chroma >= 34)
+    # Red / crimson / maroon / pink correction ink (bright OR dark/faded real gel pen)
+    red_mask = (
+        (((h_ch <= 16) | (h_ch >= 160)) & (s_ch >= 38) & (v_ch >= 45) & (chroma >= 26))
+        | ((red_dom >= 20) & (s_ch >= 26) & (v_ch >= 42))
+    )
     # Blue / cyan / purple ballpoint or gel pen ink
-    blue_mask = (h_ch >= 90) & (h_ch <= 155) & (s_ch >= 48) & (v_ch >= 50) & (chroma >= 34)
+    blue_mask = (
+        ((h_ch >= 90) & (h_ch <= 155) & (s_ch >= 38) & (v_ch >= 45) & (chroma >= 26))
+        | ((blue_dom >= 20) & (s_ch >= 26) & (v_ch >= 42))
+    )
     # Highlighter / green / yellow / orange markers
-    hi_mask = (h_ch >= 15) & (h_ch <= 89) & (s_ch >= 70) & (v_ch >= 95) & (chroma >= 45)
+    hi_mask = (h_ch >= 17) & (h_ch <= 89) & (s_ch >= 68) & (v_ch >= 95) & (chroma >= 45)
 
     mask = _np.where(red_mask | blue_mask | hi_mask, 255, 0).astype(_np.uint8)
     if _np.any(mask):
-        # Slightly expand mask to cover anti-aliased colored fringes around pen strokes
+        # Expand mask slightly to cover real-photo JPEG/anti-aliased pink/blue fringes
         dilate_k = _cv2.getStructuringElement(_cv2.MORPH_ELLIPSE, (3, 3))
-        mask = _cv2.dilate(mask, dilate_k, iterations=1)
-        # Never dilate into core dark black printed text pixels (protects text touching red marks)
-        dark_print_core = (max_c <= 85) & (chroma <= 22)
+        mask = _cv2.dilate(mask, dilate_k, iterations=2)
+        # Never dilate into core neutral dark black printed text pixels
+        dark_print_core = (max_c <= 82) & (chroma <= 18)
         mask[dark_print_core] = 0
     return mask
 
