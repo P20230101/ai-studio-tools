@@ -825,32 +825,47 @@ def run_mineru_parse_file(
             cleaned_source_imgs = [cleaned_img]
 
         out_md = tmp_root / "out.md"
-        cmd = [
-            "cmd",
-            "/c",
-            str(MINERU_CMD),
-            "parse",
-            str(effective_src_path),
-            "-o",
-            str(out_md),
-            "--json",
-            "--tier",
-            safe_tier,
-            "--wait",
-            str(SUBPROCESS_WAIT_SECONDS),
-        ]
-        if use_remote and BRIDGE_ALLOW_REMOTE:
-            cmd.append("--remote")
+        def _run_mineru_cli(target_tier: str) -> subprocess.CompletedProcess:
+            cli_cmd = [
+                "cmd",
+                "/c",
+                str(MINERU_CMD),
+                "parse",
+                str(effective_src_path),
+                "-o",
+                str(out_md),
+                "--json",
+                "--tier",
+                target_tier,
+                "--wait",
+                str(SUBPROCESS_WAIT_SECONDS),
+            ]
+            if use_remote and BRIDGE_ALLOW_REMOTE:
+                cli_cmd.append("--remote")
+            return subprocess.run(
+                cli_cmd,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=SUBPROCESS_TIMEOUT_SECONDS,
+            )
 
-        proc = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=SUBPROCESS_TIMEOUT_SECONDS,
-        )
+        proc = _run_mineru_cli(safe_tier)
+        if proc.returncode != 0 and safe_tier != "basic":
+            # Graceful local fallback: if standard/advanced model isn't installed locally, retry with local basic tier
+            safe_tier = "basic"
+            proc = _run_mineru_cli("basic")
         if proc.returncode != 0:
+            if RAPIDOCR_AVAILABLE or _is_umi_ocr_available():
+                return _run_fallback_ocr_parse_file(
+                    src_path=src_path,
+                    original_filename=original_filename,
+                    tier=safe_tier,
+                    use_remote=use_remote,
+                    clean_mode=safe_clean_mode,
+                    t0=t0,
+                )
             err_msg = (proc.stderr or proc.stdout or "").strip()
             raise RuntimeError(f"MinerU 解析失败（exit {proc.returncode}）：{err_msg[:300]}")
 
@@ -1132,7 +1147,7 @@ class MinerUBridgeHandler(BaseHTTPRequestHandler):
                     "rapidocrAvailable": RAPIDOCR_AVAILABLE,
                     "mineruInstalled": MINERU_CMD.exists(),
                     "mineruCmd": str(MINERU_CMD),
-                    "defaultTier": "standard",
+                    "defaultTier": "basic",
                     "clean_modes": sorted(ALLOWED_CLEAN_MODES),
                     "opencv_available": OPENCV_AVAILABLE,
                     "remoteEnabled": BRIDGE_ALLOW_REMOTE,
