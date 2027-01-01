@@ -171,7 +171,7 @@ def _estimate_skew_angle_cv2(gray: "_np.ndarray") -> float:
     if lines is None or len(lines) < 3:
         return 0.0
     angles: list[float] = []
-    for line in lines[:, 0, :]:
+    for line in lines.reshape(-1, 4):
         x1, y1, x2, y2 = int(line[0]), int(line[1]), int(line[2]), int(line[3])
         dx = x2 - x1
         dy = y2 - y1
@@ -238,22 +238,33 @@ def _normalize_illumination_cv2(bgr: "_np.ndarray") -> "_np.ndarray":
 
 
 def _build_color_ink_mask_cv2(bgr: "_np.ndarray") -> "_np.ndarray":
-    """Detect red/blue/purple/highlighter pen strokes in HSV while protecting dark printed black ink."""
+    """Detect red/blue/purple/highlighter pen strokes in HSV + absolute chroma while protecting dark printed black ink."""
     hsv = _cv2.cvtColor(bgr, _cv2.COLOR_BGR2HSV)
     h_ch, s_ch, v_ch = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
 
+    # Absolute RGB chroma = max(B,G,R) - min(B,G,R).
+    # Crucial on warm/reddish/yellowed paper: dividing dark black printed text by a tinted
+    # background yields tiny chroma (<= 18) but artificially high HSV saturation (chroma/V).
+    # Requiring chroma >= 34 protects 100% of black printed text & its anti-aliased edges.
+    max_c = _np.max(bgr, axis=2).astype(_np.int16)
+    min_c = _np.min(bgr, axis=2).astype(_np.int16)
+    chroma = max_c - min_c
+
     # Red / pink / crimson correction ink (hue wraps at 0/179 in OpenCV)
-    red_mask = ((h_ch <= 14) | (h_ch >= 164)) & (s_ch >= 42) & (v_ch >= 35)
+    red_mask = ((h_ch <= 14) | (h_ch >= 164)) & (s_ch >= 50) & (v_ch >= 55) & (chroma >= 34)
     # Blue / cyan / purple ballpoint or gel pen ink
-    blue_mask = (h_ch >= 90) & (h_ch <= 155) & (s_ch >= 40) & (v_ch >= 30)
+    blue_mask = (h_ch >= 90) & (h_ch <= 155) & (s_ch >= 48) & (v_ch >= 50) & (chroma >= 34)
     # Highlighter / green / yellow / orange markers
-    hi_mask = (h_ch >= 15) & (h_ch <= 89) & (s_ch >= 65) & (v_ch >= 80)
+    hi_mask = (h_ch >= 15) & (h_ch <= 89) & (s_ch >= 70) & (v_ch >= 95) & (chroma >= 45)
 
     mask = _np.where(red_mask | blue_mask | hi_mask, 255, 0).astype(_np.uint8)
     if _np.any(mask):
         # Slightly expand mask to cover anti-aliased colored fringes around pen strokes
         dilate_k = _cv2.getStructuringElement(_cv2.MORPH_ELLIPSE, (3, 3))
         mask = _cv2.dilate(mask, dilate_k, iterations=1)
+        # Never dilate into core dark black printed text pixels (protects text touching red marks)
+        dark_print_core = (max_c <= 85) & (chroma <= 22)
+        mask[dark_print_core] = 0
     return mask
 
 
@@ -332,14 +343,21 @@ def _clean_exam_image_fallback(rgb_img: Image.Image, mode: str) -> Image.Image:
     if mode in ("erase_color_ink", "erase_all_handwriting"):
         hsv_img = norm_img.convert("HSV")
         if _np is not None:
+            rgb_arr = _np.asarray(norm_img, dtype=_np.int16)
+            max_c = _np.max(rgb_arr, axis=2)
+            min_c = _np.min(rgb_arr, axis=2)
+            chroma = max_c - min_c
             hsv_arr = _np.asarray(hsv_img, dtype=_np.uint8)
             h_ch, s_ch, v_ch = hsv_arr[:, :, 0], hsv_arr[:, :, 1], hsv_arr[:, :, 2]
-            # PIL HSV hue is 0..255 (mapping 0..360 deg)
-            red_mask = ((h_ch <= 20) | (h_ch >= 232)) & (s_ch >= 42) & (v_ch >= 35)
-            blue_mask = (h_ch >= 128) & (h_ch <= 220) & (s_ch >= 40) & (v_ch >= 30)
-            hi_mask = (h_ch >= 21) & (h_ch <= 127) & (s_ch >= 65) & (v_ch >= 80)
+            # PIL HSV hue is 0..255 (mapping 0..360 deg); require chroma >= 34 to protect black printed ink
+            red_mask = ((h_ch <= 20) | (h_ch >= 232)) & (s_ch >= 50) & (v_ch >= 55) & (chroma >= 34)
+            blue_mask = (h_ch >= 128) & (h_ch <= 220) & (s_ch >= 48) & (v_ch >= 50) & (chroma >= 34)
+            hi_mask = (h_ch >= 21) & (h_ch <= 127) & (s_ch >= 70) & (v_ch >= 95) & (chroma >= 45)
             mask_arr = _np.where(red_mask | blue_mask | hi_mask, 255, 0).astype(_np.uint8)
             mask_img = Image.fromarray(mask_arr, mode="L").filter(ImageFilter.MaxFilter(3))
+            mask_arr2 = _np.array(mask_img, dtype=_np.uint8)
+            mask_arr2[(max_c <= 85) & (chroma <= 22)] = 0
+            mask_img = Image.fromarray(mask_arr2, mode="L")
         else:
             h_band, s_band, v_band = hsv_img.split()
             h_data = h_band.tobytes()
