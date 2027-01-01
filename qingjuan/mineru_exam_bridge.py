@@ -1085,6 +1085,23 @@ class MinerUBridgeHandler(BaseHTTPRequestHandler):
             self._send_json(403, {"ok": False, "error": "禁止非本机来源访问本地识图服务"})
             return
         parsed = urlparse(self.path)
+        if parsed.path in ("/", "/index.html"):
+            repo_root = Path(__file__).resolve().parent.parent
+            candidates = [
+                repo_root / "studio-app" / "dist" / "index.html",
+                Path(__file__).resolve().parent / "index.html",
+                Path(os.environ.get("LOCALAPPDATA", "")) / "QingjuanOCR" / "index.html",
+            ]
+            html_file = next((p for p in candidates if p.is_file()), None)
+            if html_file is not None:
+                body = html_file.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                self.wfile.write(body)
+                return
         if parsed.path in ("/health", "/api/mineru/health"):
             active_engine, available_engines = _detect_ocr_engines()
             self._send_json(
