@@ -55,7 +55,7 @@ Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
 
 SHA256_HEX_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 ALLOWED_LOCAL_ORIGIN_RE = re.compile(
-    r"^(?:null|https?://(?:localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?|https://p20230101\.github\.io)$",
+    r"^(?:https?://(?:localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?|https://p20230101\.github\.io)$",
     re.IGNORECASE,
 )
 
